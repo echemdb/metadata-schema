@@ -152,6 +152,8 @@ electrodes:
         - Description Step 2.
         - ...
       url: https://www.preparation.html # Link to a page with a standard preparation procedure.
+      comment: The paper also describes procedure (ii). It does not say which one was used for this curve. # curator notes on the metadata, not a description of the object
+    comment: The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.
 electrochemicalCell:
   type: glass electrolysis cell
   components: # list of components in contact with the electrolyte

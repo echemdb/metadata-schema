@@ -8,6 +8,7 @@ prefixes:
 
 imports:
   - linkml:types
+  - ./comment
 
 default_range: string
 
@@ -23,6 +24,8 @@ enums:
 classes:
   Quantity:
     description: A physical quantity with a value, unit, and optional uncertainty.
+    slots:
+      - comment
     attributes:
       value:
         range: float
@@ -44,11 +47,6 @@ classes:
         range: Uncertainty
         description: Uncertainty information for a measured quantity.
         inlined: true
-      comment:
-        range: string
-        description: Additional notes about the measurement or quantity.
-        examples:
-          - value: "Measured at room temperature"
       calculation:
         range: string
         description: Method or formula used to calculate this quantity.
@@ -57,6 +55,8 @@ classes:
 
   Uncertainty:
     description: Uncertainty information for a measured quantity.
+    slots:
+      - comment
     attributes:
       value:
         range: float
@@ -80,11 +80,6 @@ classes:
         description: Lower bound (-) for asymmetric uncertainties.
         examples:
           - value: "0.01"
-      comment:
-        range: string
-        description: Additional information about the uncertainty estimation.
-        examples:
-          - value: "Standard deviation from 3 replicate measurements"
       type:
         range: UncertaintyType
         description: Type of uncertainty (absolute or relative).

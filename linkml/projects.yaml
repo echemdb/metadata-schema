@@ -9,12 +9,15 @@ prefixes:
 imports:
   - linkml:types
   - ./general/url
+  - ./general/comment
 
 default_range: string
 
 classes:
   Project:
     description: Information about a research project or funding source.
+    slots:
+      - comment
     attributes:
       name:
         range: string

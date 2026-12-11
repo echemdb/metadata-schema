@@ -11,6 +11,7 @@ imports:
   - ./quantity
   - ./purity
   - ./chemical_identifiers
+  - ./comment
 
 default_range: string
 
@@ -34,6 +35,8 @@ enums:
 classes:
   Component:
     description: A chemical component of the electrolyte solution.
+    slots:
+      - comment
     attributes:
       name:
         range: string
@@ -87,11 +90,6 @@ classes:
         inlined: true
         examples:
           - value: "{value: 50, unit: ml / min}"
-      comment:
-        range: string
-        description: Additional notes or observations about this component.
-        examples:
-          - value: "Freshly prepared solution"
       pressure:
         range: Quantity
         description: Pressure for gaseous components.
@@ -101,6 +99,8 @@ classes:
 
   ComponentSource:
     description: Information about the source and quality of the chemical component.
+    slots:
+      - comment
     attributes:
       supplier:
         range: string

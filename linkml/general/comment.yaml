@@ -1,0 +1,23 @@
+id: https://echemdb.github.io/metadata-schema/general/comment
+name: comment
+description: Shared slot for notes of the curator about the metadata of an object.
+
+prefixes:
+  echemdb: https://echemdb.github.io/metadata-schema/
+  linkml: https://w3id.org/linkml/
+
+imports:
+  - linkml:types
+
+default_range: string
+
+slots:
+  comment:
+    range: string
+    description: >-
+      Notes of the curator about the metadata of this object, such as open points,
+      information that the source leaves unclear, or assumptions made during curation.
+      It does not describe the object itself.
+    examples:
+      - value: "The paper also describes procedure (ii). It does not say which one was used for this curve."
+      - value: "The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier."

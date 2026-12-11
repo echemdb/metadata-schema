@@ -9,6 +9,7 @@ prefixes:
 imports:
   - linkml:types
   - ./general/url
+  - ./general/comment
 
 default_range: string
 
@@ -28,6 +29,8 @@ enums:
 classes:
   Curation:
     description: Details on the curation process of the data.
+    slots:
+      - comment
     attributes:
       process:
         range: Process
@@ -38,6 +41,8 @@ classes:
 
   Process:
     description: A person involved in the data curation process.
+    slots:
+      - comment
     attributes:
       role:
         range: CurationRole

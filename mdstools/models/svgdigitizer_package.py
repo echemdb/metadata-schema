@@ -76,7 +76,12 @@ linkml_meta = LinkMLMeta(
         "default_range": "string",
         "description": "Data package schema for svgdigitizer output.",
         "id": "https://echemdb.github.io/metadata-schema/svgdigitizer_package",
-        "imports": ["linkml:types", "./figure_description", "./general/url"],
+        "imports": [
+            "linkml:types",
+            "./figure_description",
+            "./general/url",
+            "./general/comment",
+        ],
         "name": "svgdigitizer_package",
         "prefixes": {
             "echemdb": {
@@ -155,6 +160,35 @@ class Quantity(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/quantity"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     value: Optional[float] = Field(
         default=None,
         description="""Numerical value of the quantity.""",
@@ -184,16 +218,6 @@ class Quantity(ConfiguredBaseModel):
         description="""Uncertainty information for a measured quantity.""",
         json_schema_extra={"linkml_meta": {"domain_of": ["Quantity"]}},
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes about the measurement or quantity.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Quantity", "Uncertainty", "FigureDescription"],
-                "examples": [{"value": "Measured at room temperature"}],
-            }
-        },
-    )
     calculation: Optional[str] = Field(
         default=None,
         description="""Method or formula used to calculate this quantity.""",
@@ -215,6 +239,35 @@ class Uncertainty(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/quantity"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     value: Optional[float] = Field(
         default=None,
         description="""Symmetric uncertainty value (±).""",
@@ -255,18 +308,6 @@ class Uncertainty(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional information about the uncertainty estimation.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Quantity", "Uncertainty", "FigureDescription"],
-                "examples": [
-                    {"value": "Standard deviation from 3 replicate measurements"}
-                ],
-            }
-        },
-    )
     type: Optional[UncertaintyType] = Field(
         default=None,
         description="""Type of uncertainty (absolute or relative).""",
@@ -288,6 +329,35 @@ class FigureDescription(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/figure_description"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: FigureDescriptionType = Field(
         default=...,
         description="""Source or origin of the data, such as digitized, raw, simulated, or processed.""",
@@ -323,16 +393,6 @@ class FigureDescription(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes about the figure or data.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Quantity", "Uncertainty", "FigureDescription"],
-                "examples": [{"value": "Data below 0 V was cut off by the x-axis."}],
-            }
-        },
-    )
     fields: Optional[list[DataField]] = Field(
         default=None,
         description="""Description of data fields/columns in the figure.""",
@@ -364,6 +424,35 @@ class Software(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/figure_description"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name of the software.""",
@@ -405,6 +494,35 @@ class DataField(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/figure_description"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name of the data field. Use single letters for specific systems. Otherwise use descriptive names like 't_rel', 'E_WE', or 'j_WE'.""",
@@ -578,6 +696,35 @@ class SvgdigitizerEchemdbMetadata(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     echemdbSchemaVersion: Optional[str] = Field(
         default=None,
         description="""Version of the echemdb metadata schema this data conforms to.""",
@@ -622,6 +769,35 @@ class SvgdigitizerExperimental(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     tags: Optional[list[str]] = Field(
         default=None,
         description="""List of tags describing the experiment or measurement.""",
@@ -645,6 +821,35 @@ class SvgdigitizerSource(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Quantity",
+                    "Uncertainty",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "SvgdigitizerEchemdbMetadata",
+                    "SvgdigitizerExperimental",
+                    "SvgdigitizerSource",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     figure: Optional[str] = Field(
         default=None,
         description="""Figure identifier in the source publication.""",

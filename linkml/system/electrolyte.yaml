@@ -11,6 +11,7 @@ imports:
   - ../general/quantity
   - ../general/component
   - ../general/preparation_procedure
+  - ../general/comment
 
 default_range: string
 
@@ -30,6 +31,8 @@ enums:
 classes:
   Electrolyte:
     description: The properties and components of the electrolyte solution.
+    slots:
+      - comment
     attributes:
       type:
         range: ElectrolyteType
@@ -61,14 +64,11 @@ classes:
         inlined: true
         examples:
           - value: "{description: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}"
-      comment:
-        range: string
-        description: Additional notes or observations about the electrolyte.
-        examples:
-          - value: "Electrolyte was not replaced between measurements."
 
   ElectrolyteContainer:
     description: Container used to prepare or store the electrolyte before the measurement.
+    slots:
+      - comment
     attributes:
       description:
         range: string
@@ -83,6 +83,8 @@ classes:
 
   ElectrolyteContainerComponent:
     description: A component of the electrolyte container.
+    slots:
+      - comment
     attributes:
       name:
         range: string
@@ -96,8 +98,3 @@ classes:
           - value: "PTFE"
           - value: "glass"
           - value: "borosilicate glass"
-      comment:
-        range: string
-        description: Additional notes.
-        examples:
-          - value: "Cleaned with aqua regia"

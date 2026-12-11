@@ -8,6 +8,7 @@ prefixes:
 
 imports:
   - linkml:types
+  - ./general/comment
 
 default_range: string
 
@@ -16,6 +17,8 @@ classes:
     description: >-
       Description of the raw data file format, including CSV dialect,
       field mapping from original headers to standardized names, and units for each field.
+    slots:
+      - comment
     attributes:
       dialect:
         range: Dialect
@@ -31,6 +34,8 @@ classes:
 
   Dialect:
     description: CSV dialect specification describing the format of the source data file.
+    slots:
+      - comment
     attributes:
       delimiter:
         range: string
@@ -76,6 +81,8 @@ classes:
 
   FieldUnit:
     description: Unit specification for a data field, following astropy's string unit notation.
+    slots:
+      - comment
     attributes:
       name:
         range: string
