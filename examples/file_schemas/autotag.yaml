@@ -118,8 +118,8 @@ projects: # Descriptor of projects linked to the data.
     grantNumber: XXX # In case of numbers, add as string such as `00231`
 system:
   type: electrochemical
-  electrolytes:
-    - name: electrolyte1
+  electrolytes: # one entry per electrolyte; a divided cell (e.g. H-cell) has several, such as catholyte and anolyte
+    - name: catholyte # unique within the list; preferably descriptive, e.g. KOH, HClO4, catholyte, anolyte
       type: aqueous # aqueous = aq, non-aqueous=naq, solid=s, gas=g
       electrolyteContainer:
           description: glass flask # keys need to be defined for local data structuring. Usually anyway not provided in the literature.
@@ -216,6 +216,20 @@ system:
         value: 13
         uncertainty:
           value: 0.1
+    - name: anolyte
+      type: aqueous
+      components:
+        - name: KOH
+          type: base
+          concentration:
+            value: 1
+            unit: mol / l
+        - name: water
+          type: solvent
+          purity:
+            grade: ultrapure water
+      ph:
+        value: 14
   electrodes:
     - name: RHE
       function: reference electrode
