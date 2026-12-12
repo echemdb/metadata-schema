@@ -13,6 +13,7 @@ imports:
   - ./source
   - ./figure_description
   - ./experimental
+  - ./general/comment
 
 default_range: string
 
@@ -20,6 +21,8 @@ classes:
   MinimumEchemdb:
     tree_root: true
     description: Minimum set of metadata to describe an electrochemical system for echemdb.
+    slots:
+      - comment
     attributes:
       echemdbSchemaVersion:
         range: string

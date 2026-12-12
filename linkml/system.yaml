@@ -12,6 +12,7 @@ imports:
   - ./system/electrolyte
   - ./system/electrochemical_cell
   - ./system/atmosphere
+  - ./general/comment
 
 default_range: string
 
@@ -25,6 +26,8 @@ enums:
 classes:
   System:
     description: Description of the experimental system including electrodes, electrolyte, and environmental conditions.
+    slots:
+      - comment
     attributes:
       type:
         range: SystemType

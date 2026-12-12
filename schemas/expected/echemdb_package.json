@@ -30,7 +30,7 @@
       "description": "Atmospheric conditions and gas composition during the experiment.",
       "properties": {
         "comment": {
-          "description": "Additional notes about the atmosphere.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -95,6 +95,13 @@
             "null"
           ]
         },
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "inchi": {
           "description": "InChI (International Chemical Identifier) string.",
           "type": [
@@ -136,7 +143,7 @@
           "description": "Standard chemical identifiers (CAS, SMILES, InChI, etc.) for unambiguous identification."
         },
         "comment": {
-          "description": "Additional notes or observations about this component.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -239,6 +246,13 @@
       "additionalProperties": false,
       "description": "Information about the source and quality of the chemical component.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "lot": {
           "description": "LOT or batch number provided by the manufacturer or supplier for traceability.",
           "type": [
@@ -306,6 +320,13 @@
       "additionalProperties": false,
       "description": "How a parameter was actively controlled during the measurement, including a reference to the controlling instrument.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "Additional details about how the parameter was controlled.",
           "type": [
@@ -328,6 +349,13 @@
       "additionalProperties": false,
       "description": "Base class for a controlled operation characterised by one or more quantities, sharing a single control block.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "control": {
           "anyOf": [
             {
@@ -355,7 +383,7 @@
           ]
         },
         "comment": {
-          "description": "Additional notes about the measurement or quantity.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -407,6 +435,13 @@
       "additionalProperties": false,
       "description": "Details on the curation process of the data.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "process": {
           "description": "List of people involved in creating, recording, or curating this data.",
           "items": {
@@ -436,6 +471,13 @@
       "additionalProperties": false,
       "description": "Description of a data field (column) compatible with frictionless table-schema and extended with echemdb-specific properties for physical quantities.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "A description of that field.",
           "type": [
@@ -504,6 +546,13 @@
       "additionalProperties": false,
       "description": "echemdb-specific metadata for electrochemical data.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "curation": {
           "$ref": "#/$defs/Curation",
           "description": "Details on the curation process."
@@ -612,6 +661,13 @@
             "null"
           ]
         },
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "components": {
           "description": "Physical components and parts of the cell that are in contact with the electrolyte.",
           "items": {
@@ -659,6 +715,13 @@
       "additionalProperties": false,
       "description": "A component or part of the electrochemical cell.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "Detailed description of the component.",
           "type": [
@@ -686,6 +749,13 @@
       "additionalProperties": false,
       "description": "Source information for the electrochemical cell.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "url": {
           "description": "URL to product page or technical documentation.",
           "format": "uri",
@@ -703,6 +773,13 @@
       "additionalProperties": false,
       "description": "An electrode used in the electrochemical cell, such as working, reference, counter, or collector electrode.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "crystallographicOrientation": {
           "description": "Miller indices of the surface orientation or 'poly' for polycrystalline. Always use spaces for value separation.",
           "type": [
@@ -823,6 +900,13 @@
       "additionalProperties": false,
       "description": "Information about the source and supplier of the electrode.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "lot": {
           "description": "LOT or batch number.",
           "type": [
@@ -880,7 +964,7 @@
       "description": "The properties and components of the electrolyte solution.",
       "properties": {
         "comment": {
-          "description": "Additional notes or observations about the electrolyte.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -944,6 +1028,13 @@
       "additionalProperties": false,
       "description": "Container used to prepare or store the electrolyte before the measurement.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "components": {
           "description": "Components of the electrolyte container.",
           "items": {
@@ -970,7 +1061,7 @@
       "description": "A component of the electrolyte container.",
       "properties": {
         "comment": {
-          "description": "Additional notes.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -1009,6 +1100,13 @@
       "additionalProperties": false,
       "description": "Details about the configuration of the experimental setup.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "Detailed description of the experimental setup and conditions.",
           "type": [
@@ -1074,7 +1172,7 @@
       "description": "Description of the data to a figure or plot including data type and measurement details.",
       "properties": {
         "comment": {
-          "description": "Additional notes about the figure or data.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -1155,6 +1253,13 @@
       "additionalProperties": false,
       "description": "Forced flow of the electrolyte.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "control": {
           "anyOf": [
             {
@@ -1185,6 +1290,13 @@
       "additionalProperties": false,
       "description": "The instruments used to perform the experiment.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "manufacturer": {
           "description": "Manufacturer of the instrument.",
           "type": [
@@ -1228,6 +1340,13 @@
       "additionalProperties": false,
       "description": "Forced-convection modes inducing mass transport during the measurement.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "flow": {
           "anyOf": [
             {
@@ -1280,6 +1399,13 @@
       "additionalProperties": false,
       "description": "Parameters describing how the measurement was operated, such as thermal control of the electrolyte and forced mass transport at the electrode.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "massTransport": {
           "anyOf": [
             {
@@ -1310,6 +1436,13 @@
       "additionalProperties": false,
       "description": "Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "Step-by-step description of preparation procedure.",
           "items": {
@@ -1337,6 +1470,13 @@
       "additionalProperties": false,
       "description": "A person involved in the data curation process.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "date": {
           "description": "Date when the person performed their role (ISO 8601 format: YYYY-MM-DD).",
           "format": "date",
@@ -1372,6 +1512,13 @@
       "additionalProperties": false,
       "description": "Purity specifications of a chemical component.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "container": {
           "description": "Name or identifier of the container in which the chemical is stored.",
           "type": [
@@ -1461,7 +1608,7 @@
           ]
         },
         "comment": {
-          "description": "Additional notes about the measurement or quantity.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -1502,6 +1649,13 @@
       "additionalProperties": false,
       "description": "Rotation of a rotating (disc) electrode.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "control": {
           "anyOf": [
             {
@@ -1532,6 +1686,13 @@
       "additionalProperties": false,
       "description": "Physical dimensions and shape of the electrode.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "Detailed description of the electrode shape.",
           "type": [
@@ -1587,6 +1748,13 @@
       "additionalProperties": false,
       "description": "Software used to create the data.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "name": {
           "description": "Name of the software.",
           "type": "string"
@@ -1628,7 +1796,7 @@
           "type": "string"
         },
         "comment": {
-          "description": "Additional notes about the source.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -1683,6 +1851,13 @@
       "additionalProperties": false,
       "description": "Stirring of the electrolyte.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "control": {
           "anyOf": [
             {
@@ -1723,6 +1898,13 @@
             }
           ],
           "description": "Atmospheric conditions during the experiment."
+        },
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "electrochemicalCell": {
           "anyOf": [
@@ -1782,6 +1964,13 @@
           ],
           "description": "Amplitude of the ultrasound source, e.g. as horn displacement or as a percentage of the maximum."
         },
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "control": {
           "anyOf": [
             {
@@ -1824,7 +2013,7 @@
       "description": "Uncertainty information for a measured quantity.",
       "properties": {
         "comment": {
-          "description": "Additional information about the uncertainty estimation.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"

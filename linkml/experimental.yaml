@@ -11,12 +11,15 @@ imports:
   - ./general/url
   - ./experimental/instrumentation
   - ./experimental/operation
+  - ./general/comment
 
 default_range: string
 
 classes:
   Experimental:
     description: Details about the configuration of the experimental setup.
+    slots:
+      - comment
     attributes:
       tags:
         range: string

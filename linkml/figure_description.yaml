@@ -10,6 +10,7 @@ imports:
   - linkml:types
   - ./general/quantity
   - ./general/url
+  - ./general/comment
 
 default_range: string
 
@@ -37,6 +38,8 @@ enums:
 classes:
   FigureDescription:
     description: Description of the data to a figure or plot including data type and measurement details.
+    slots:
+      - comment
     attributes:
       type:
         range: FigureDescriptionType
@@ -61,11 +64,6 @@ classes:
         examples:
           - value: "DEMS"
           - value: "Raman"
-      comment:
-        range: string
-        description: Additional notes about the figure or data.
-        examples:
-          - value: "Data below 0 V was cut off by the x-axis."
       fields:
         range: DataField
         description: Description of data fields/columns in the figure.
@@ -86,6 +84,8 @@ classes:
 
   Software:
     description: Software used to create the data.
+    slots:
+      - comment
     attributes:
       name:
         range: string
@@ -109,6 +109,8 @@ classes:
     description: >-
       Description of a data field (column) compatible with frictionless table-schema
       and extended with echemdb-specific properties for physical quantities.
+    slots:
+      - comment
     attributes:
       name:
         range: string

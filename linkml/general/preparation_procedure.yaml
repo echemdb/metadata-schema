@@ -9,12 +9,15 @@ prefixes:
 imports:
   - linkml:types
   - url
+  - ./comment
 
 default_range: string
 
 classes:
   PreparationProcedure:
     description: Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement.
+    slots:
+      - comment
     attributes:
       url:
         range: HttpUrl

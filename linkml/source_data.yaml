@@ -14,6 +14,7 @@ imports:
   - ./experimental
   - ./figure_description
   - ./data_description
+  - ./general/comment
 
 default_range: string
 
@@ -24,6 +25,8 @@ classes:
       Metadata schema for source data files in echemdb, combining system description,
       curation, source provenance, experimental details, figure description,
       and data format description.
+    slots:
+      - comment
     attributes:
       echemdbSchemaVersion:
         range: string
