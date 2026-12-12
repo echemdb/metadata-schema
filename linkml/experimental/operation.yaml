@@ -11,6 +11,7 @@ prefixes:
 imports:
   - linkml:types
   - ../general/quantity
+  - ../general/comment
 
 default_range: string
 
@@ -19,6 +20,8 @@ classes:
     description: >-
       Parameters describing how the measurement was operated, such as thermal
       control of the electrolyte and forced mass transport at the electrode.
+    slots:
+      - comment
     attributes:
       temperature:
         range: ControlledQuantity
@@ -33,6 +36,8 @@ classes:
     description: >-
       How a parameter was actively controlled during the measurement, including
       a reference to the controlling instrument.
+    slots:
+      - comment
     attributes:
       instrument:
         range: string
@@ -61,6 +66,8 @@ classes:
     description: >-
       Base class for a controlled operation characterised by one or more
       quantities, sharing a single control block.
+    slots:
+      - comment
     attributes:
       control:
         range: Control
@@ -69,6 +76,8 @@ classes:
 
   MassTransport:
     description: Forced-convection modes inducing mass transport during the measurement.
+    slots:
+      - comment
     attributes:
       rotation:
         range: Rotation

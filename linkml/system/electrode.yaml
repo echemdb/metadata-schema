@@ -12,6 +12,7 @@ imports:
   - ../general/purity
   - ../general/url
   - ../general/preparation_procedure
+  - ../general/comment
 
 default_range: string
 
@@ -29,6 +30,8 @@ enums:
 classes:
   Electrode:
     description: An electrode used in the electrochemical cell, such as working, reference, counter, or collector electrode.
+    slots:
+      - comment
     attributes:
       name:
         range: string
@@ -103,6 +106,8 @@ classes:
 
   ElectrodeSource:
     description: Information about the source and supplier of the electrode.
+    slots:
+      - comment
     attributes:
       manufacturer:
         range: string
@@ -136,6 +141,8 @@ classes:
 
   Shape:
     description: Physical dimensions and shape of the electrode.
+    slots:
+      - comment
     attributes:
       type:
         range: string

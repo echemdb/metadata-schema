@@ -9,12 +9,15 @@ prefixes:
 imports:
   - linkml:types
   - ./general/url
+  - ./general/comment
 
 default_range: string
 
 classes:
   Source:
     description: Information about the source publication or dataset.
+    slots:
+      - comment
     attributes:
       citationKey:
         range: string
@@ -53,11 +56,6 @@ classes:
         description: BibTeX bibliographic data.
         examples:
           - value: "@article{electrobear_2024_electrochemistry_563, title={...}, ...}"
-      comment:
-        range: string
-        description: Additional notes about the source.
-        examples:
-          - value: "The data in the figures of this work are blurry."
       curve:
         range: string
         description: Specific curve or trace identifier within a figure.

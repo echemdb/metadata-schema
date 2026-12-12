@@ -11,12 +11,15 @@ imports:
   - ../general/quantity
   - ../general/component
   - ../general/url
+  - ../general/comment
 
 default_range: string
 
 classes:
   Atmosphere:
     description: Atmospheric conditions and gas composition during the experiment.
+    slots:
+      - comment
     attributes:
       type:
         range: string
@@ -46,8 +49,3 @@ classes:
         description: Detailed description of the atmospheric conditions.
         examples:
           - value: "Argon purged for 30 minutes before measurement"
-      comment:
-        range: string
-        description: Additional notes about the atmosphere.
-        examples:
-          - value: "Slight overpressure maintained throughout experiment"

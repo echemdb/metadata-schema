@@ -84,6 +84,7 @@ linkml_meta = LinkMLMeta(
             "./figure_description",
             "./projects",
             "./system",
+            "./general/comment",
         ],
         "name": "autotag",
         "prefixes": {
@@ -270,6 +271,59 @@ class Curation(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/curation"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     process: list[Process] = Field(
         default=...,
         description="""List of people involved in creating, recording, or curating this data.""",
@@ -286,6 +340,59 @@ class Process(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/curation"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     role: CurationRole = Field(
         default=...,
         description="""Role of the person in the data curation process.""",
@@ -353,6 +460,59 @@ class Eln(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/eln"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     url: str = Field(
         default=...,
         description="""URL to the electronic lab notebook entry.""",
@@ -386,6 +546,59 @@ class Instrumentation(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: Optional[str] = Field(
         default=None,
         description="""Type or category of instrument.""",
@@ -476,6 +689,59 @@ class Quantity(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/quantity"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     value: Optional[float] = Field(
         default=None,
         description="""Numerical value of the quantity.""",
@@ -505,24 +771,6 @@ class Quantity(ConfiguredBaseModel):
         description="""Uncertainty information for a measured quantity.""",
         json_schema_extra={"linkml_meta": {"domain_of": ["Quantity"]}},
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes about the measurement or quantity.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [{"value": "Measured at room temperature"}],
-            }
-        },
-    )
     calculation: Optional[str] = Field(
         default=None,
         description="""Method or formula used to calculate this quantity.""",
@@ -544,6 +792,59 @@ class Uncertainty(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/quantity"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     value: Optional[float] = Field(
         default=None,
         description="""Symmetric uncertainty value (±).""",
@@ -584,26 +885,6 @@ class Uncertainty(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional information about the uncertainty estimation.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [
-                    {"value": "Standard deviation from 3 replicate measurements"}
-                ],
-            }
-        },
-    )
     type: Optional[UncertaintyType] = Field(
         default=None,
         description="""Type of uncertainty (absolute or relative).""",
@@ -641,6 +922,59 @@ class OperationParameters(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     temperature: Optional[ControlledQuantity] = Field(
         default=None,
         description="""Temperature of the electrolyte and how it was controlled.""",
@@ -664,6 +998,59 @@ class Control(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     instrument: Optional[str] = Field(
         default=None,
         description="""Name of the controlling instrument. Must match the name of an entry under experimental.instrumentation (Instrumentation.name).""",
@@ -714,6 +1101,59 @@ class ControlledQuantity(Quantity):
             "linkml_meta": {"domain_of": ["ControlledQuantity", "ControlledOperation"]}
         },
     )
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     value: Optional[float] = Field(
         default=None,
         description="""Numerical value of the quantity.""",
@@ -743,24 +1183,6 @@ class ControlledQuantity(Quantity):
         description="""Uncertainty information for a measured quantity.""",
         json_schema_extra={"linkml_meta": {"domain_of": ["Quantity"]}},
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes about the measurement or quantity.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [{"value": "Measured at room temperature"}],
-            }
-        },
-    )
     calculation: Optional[str] = Field(
         default=None,
         description="""Method or formula used to calculate this quantity.""",
@@ -785,6 +1207,59 @@ class ControlledOperation(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     control: Optional[Control] = Field(
         default=None,
         description="""How the operation was controlled.""",
@@ -805,6 +1280,59 @@ class MassTransport(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     rotation: Optional[Rotation] = Field(
         default=None,
         description="""Rotating (disc) electrode, e.g. RDE or RRDE.""",
@@ -850,6 +1378,59 @@ class Rotation(ControlledOperation):
             }
         },
     )
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     control: Optional[Control] = Field(
         default=None,
         description="""How the operation was controlled.""",
@@ -880,6 +1461,59 @@ class Flow(ControlledOperation):
             }
         },
     )
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     control: Optional[Control] = Field(
         default=None,
         description="""How the operation was controlled.""",
@@ -907,6 +1541,59 @@ class Stirring(ControlledOperation):
             "linkml_meta": {
                 "domain_of": ["Rotation", "Flow", "Stirring"],
                 "examples": [{"value": "{value: 400, unit: 1 / min}"}],
+            }
+        },
+    )
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
             }
         },
     )
@@ -960,6 +1647,59 @@ class Ultrasound(ControlledOperation):
             }
         },
     )
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     control: Optional[Control] = Field(
         default=None,
         description="""How the operation was controlled.""",
@@ -978,6 +1718,59 @@ class Experimental(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/experimental"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     tags: Optional[list[str]] = Field(
         default=None,
         description="""Keywords or tags describing the experiment, such as BCV, ORR, COOR, XPS, or MS.""",
@@ -1059,6 +1852,59 @@ class FigureDescription(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/figure_description"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: FigureDescriptionType = Field(
         default=...,
         description="""Source or origin of the data, such as digitized, raw, simulated, or processed.""",
@@ -1108,24 +1954,6 @@ class FigureDescription(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes about the figure or data.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [{"value": "Data below 0 V was cut off by the x-axis."}],
-            }
-        },
-    )
     fields: Optional[list[DataField]] = Field(
         default=None,
         description="""Description of data fields/columns in the figure.""",
@@ -1157,6 +1985,59 @@ class Software(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/figure_description"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name of the software.""",
@@ -1219,6 +2100,59 @@ class DataField(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/figure_description"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name of the data field. Use single letters for specific systems. Otherwise use descriptive names like 't_rel', 'E_WE', or 'j_WE'.""",
@@ -1368,6 +2302,59 @@ class Project(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/projects"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Short name or identifier of the project.""",
@@ -1469,6 +2456,59 @@ class Purity(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/purity"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     grade: Optional[str] = Field(
         default=None,
         description="""Quality grade designation.""",
@@ -1584,6 +2624,59 @@ class PreparationProcedure(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     url: Optional[str] = Field(
         default=None,
         description="""URL to detailed preparation protocol or procedure, such as an article DOI.""",
@@ -1640,6 +2733,59 @@ class Electrode(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrode"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name or identifier for the electrode.""",
@@ -1816,6 +2962,59 @@ class ElectrodeSource(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrode"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     manufacturer: Optional[str] = Field(
         default=None,
         description="""Name of the electrode manufacturer.""",
@@ -1903,6 +3102,59 @@ class Shape(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrode"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: Optional[str] = Field(
         default=None,
         description="""Type or shape of electrode.""",
@@ -1988,6 +3240,59 @@ class Component(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/component"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name or identifier of the chemical component (trivial name, formula, or IUPAC name).""",
@@ -2107,24 +3412,6 @@ class Component(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes or observations about this component.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [{"value": "Freshly prepared solution"}],
-            }
-        },
-    )
     pressure: Optional[Quantity] = Field(
         default=None,
         description="""Pressure for gaseous components.""",
@@ -2146,6 +3433,59 @@ class ComponentSource(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/component"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     supplier: Optional[str] = Field(
         default=None,
         description="""Name of the company that supplied the chemical.""",
@@ -2221,6 +3561,59 @@ class Electrolyte(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrolyte"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name of the electrolyte, unique within the system. Preferably descriptive, e.g. after its main component (KOH, HClO4), or its role in a divided cell (catholyte, anolyte).""",
@@ -2320,26 +3713,6 @@ class Electrolyte(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes or observations about the electrolyte.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [
-                    {"value": "Electrolyte was not replaced between measurements."}
-                ],
-            }
-        },
-    )
 
 
 class ElectrolyteContainer(ConfiguredBaseModel):
@@ -2351,6 +3724,59 @@ class ElectrolyteContainer(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrolyte"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     description: Optional[str] = Field(
         default=None,
         description="""The vessel in which the supplying electrolyte was prepared or stored before the measurement.""",
@@ -2396,6 +3822,59 @@ class ElectrolyteContainerComponent(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrolyte"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: Optional[str] = Field(
         default=None,
         description="""A unique identifier.""",
@@ -2445,24 +3924,6 @@ class ElectrolyteContainerComponent(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [{"value": "Cleaned with aqua regia"}],
-            }
-        },
-    )
 
 
 class ElectrochemicalCell(ConfiguredBaseModel):
@@ -2476,6 +3937,59 @@ class ElectrochemicalCell(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: Optional[str] = Field(
         default=None,
         description="""Type of electrochemical cell, such as H-cell, beaker glass, flow cell.""",
@@ -2567,6 +4081,59 @@ class ElectrochemicalCellComponent(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     name: str = Field(
         default=...,
         description="""Name or identifier of the component.""",
@@ -2631,6 +4198,59 @@ class ElectrochemicalCellSource(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     url: Optional[str] = Field(
         default=None,
         description="""URL to product page or technical documentation.""",
@@ -2666,6 +4286,59 @@ class ChemicalIdentifiers(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     cas: Optional[str] = Field(
         default=None,
         description="""CAS Registry Number (Chemical Abstracts Service identifier).""",
@@ -2717,6 +4390,59 @@ class Atmosphere(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/atmosphere"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: Optional[str] = Field(
         default=None,
         description="""Type of atmospheric condition, such as inert (Ar saturated), ambient, UHV (ultra high vacuum).""",
@@ -2813,26 +4539,6 @@ class Atmosphere(ConfiguredBaseModel):
             }
         },
     )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Additional notes about the atmosphere.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Quantity",
-                    "Uncertainty",
-                    "FigureDescription",
-                    "Component",
-                    "Electrolyte",
-                    "ElectrolyteContainerComponent",
-                    "Atmosphere",
-                ],
-                "examples": [
-                    {"value": "Slight overpressure maintained throughout " "experiment"}
-                ],
-            }
-        },
-    )
 
 
 class System(ConfiguredBaseModel):
@@ -2844,6 +4550,59 @@ class System(ConfiguredBaseModel):
         {"from_schema": "https://echemdb.github.io/metadata-schema/system"}
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     type: SystemType = Field(
         default=...,
         description="""Type of experimental system.""",
@@ -2903,6 +4662,59 @@ class Autotag(ConfiguredBaseModel):
         }
     )
 
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Shape",
+                    "Component",
+                    "ComponentSource",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrolyteContainerComponent",
+                    "ElectrochemicalCell",
+                    "ElectrochemicalCellComponent",
+                    "ElectrochemicalCellSource",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
     echemdbSchemaVersion: Optional[str] = Field(
         default=None,
         description="""Version of the echemdb metadata schema this data conforms to.""",

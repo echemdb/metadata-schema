@@ -29,6 +29,13 @@
       "additionalProperties": false,
       "description": "Description of a data field (column) compatible with frictionless table-schema and extended with echemdb-specific properties for physical quantities.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "description": {
           "description": "A description of that field.",
           "type": [
@@ -107,7 +114,7 @@
       "description": "Description of the data to a figure or plot including data type and measurement details.",
       "properties": {
         "comment": {
-          "description": "Additional notes about the figure or data.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -196,7 +203,7 @@
           ]
         },
         "comment": {
-          "description": "Additional notes about the measurement or quantity.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"
@@ -237,6 +244,13 @@
       "additionalProperties": false,
       "description": "Software used to create the data.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "name": {
           "description": "Name of the software.",
           "type": "string"
@@ -266,6 +280,13 @@
       "additionalProperties": false,
       "description": "Simplified echemdb metadata for digitized data.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "echemdbSchemaVersion": {
           "description": "Version of the echemdb metadata schema this data conforms to.",
           "type": [
@@ -310,6 +331,13 @@
       "additionalProperties": false,
       "description": "Experimental tags or keywords for svgdigitizer.",
       "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "tags": {
           "description": "List of tags describing the experiment or measurement.",
           "items": {
@@ -401,6 +429,13 @@
             "null"
           ]
         },
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "curve": {
           "description": "Specific curve identifier within the figure.",
           "type": [
@@ -443,7 +478,7 @@
       "description": "Uncertainty information for a measured quantity.",
       "properties": {
         "comment": {
-          "description": "Additional information about the uncertainty estimation.",
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
           "type": [
             "string",
             "null"

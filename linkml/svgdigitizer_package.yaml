@@ -10,6 +10,7 @@ imports:
   - linkml:types
   - ./figure_description
   - ./general/url
+  - ./general/comment
 
 default_range: string
 
@@ -45,6 +46,8 @@ classes:
 
   SvgdigitizerEchemdbMetadata:
     description: Simplified echemdb metadata for digitized data.
+    slots:
+      - comment
     attributes:
       echemdbSchemaVersion:
         range: string
@@ -67,6 +70,8 @@ classes:
 
   SvgdigitizerExperimental:
     description: Experimental tags or keywords for svgdigitizer.
+    slots:
+      - comment
     attributes:
       tags:
         range: string
@@ -79,6 +84,8 @@ classes:
 
   SvgdigitizerSource:
     description: Source publication information for digitized data.
+    slots:
+      - comment
     attributes:
       figure:
         range: string

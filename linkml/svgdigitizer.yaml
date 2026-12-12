@@ -15,6 +15,7 @@ imports:
   - ./projects
   - ./source
   - ./system
+  - ./general/comment
 
 default_range: string
 
@@ -24,6 +25,8 @@ classes:
     description: >-
       Metadata schema for the input YAML file used by svgdigitizer
       to create echemdb compatible data packages.
+    slots:
+      - comment
     attributes:
       echemdbSchemaVersion:
         range: string

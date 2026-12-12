@@ -13,6 +13,7 @@ imports:
   - ./figure_description
   - ./system
   - ./source
+  - ./general/comment
 
 default_range: string
 
@@ -48,6 +49,8 @@ classes:
 
   EchemdbMetadata:
     description: echemdb-specific metadata for electrochemical data.
+    slots:
+      - comment
     attributes:
       echemdbSchemaVersion:
         range: string

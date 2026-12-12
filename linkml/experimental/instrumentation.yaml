@@ -8,12 +8,15 @@ prefixes:
 
 imports:
   - linkml:types
+  - ../general/comment
 
 default_range: string
 
 classes:
   Instrumentation:
     description: The instruments used to perform the experiment.
+    slots:
+      - comment
     attributes:
       type:
         range: string

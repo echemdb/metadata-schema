@@ -10,12 +10,15 @@ imports:
   - linkml:types
   - ./quantity
   - ./url
+  - ./comment
 
 default_range: string
 
 classes:
   Purity:
     description: Purity specifications of a chemical component.
+    slots:
+      - comment
     attributes:
       grade:
         range: string

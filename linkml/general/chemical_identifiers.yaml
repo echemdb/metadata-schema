@@ -8,12 +8,15 @@ prefixes:
 
 imports:
   - linkml:types
+  - ./comment
 
 default_range: string
 
 classes:
   ChemicalIdentifiers:
     description: Standard chemical identifiers for unambiguous identification of compounds.
+    slots:
+      - comment
     attributes:
       cas:
         range: string

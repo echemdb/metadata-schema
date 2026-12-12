@@ -9,12 +9,15 @@ prefixes:
 imports:
   - linkml:types
   - ./general/url
+  - ./general/comment
 
 default_range: string
 
 classes:
   Eln:
     description: Electronic lab notebook (ELN) reference for the experiment.
+    slots:
+      - comment
     attributes:
       url:
         range: HttpUrl

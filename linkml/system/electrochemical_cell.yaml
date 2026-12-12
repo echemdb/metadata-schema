@@ -10,12 +10,15 @@ imports:
   - linkml:types
   - ../general/url
   - ../general/preparation_procedure
+  - ../general/comment
 
 default_range: string
 
 classes:
   ElectrochemicalCell:
     description: Description of the electrochemical cell setup and configuration.
+    slots:
+      - comment
     attributes:
       type:
         range: string
@@ -47,6 +50,8 @@ classes:
 
   ElectrochemicalCellComponent:
     description: A component or part of the electrochemical cell.
+    slots:
+      - comment
     attributes:
       name:
         range: string
@@ -68,6 +73,8 @@ classes:
 
   ElectrochemicalCellSource:
     description: Source information for the electrochemical cell.
+    slots:
+      - comment
     attributes:
       url:
         range: HttpUrl
