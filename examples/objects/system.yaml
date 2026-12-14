@@ -2,12 +2,23 @@
 type: electrochemical
 electrolyte:
   type: aqueous # aqueous, non-aqueous, solid
-  electrolyteContainer:
-      description: Glass flask. # keys need to be defined for local data structuring. Usually anyway not provided in the literature.
-      components:
-        - name: borosilicate glass
-          type: flask
-          comment: some comment
+  electrolyteContainer: # the vessels in which the electrolyte was prepared or stored. A reservoir that is part of the cell system, such as in a flow cell, belongs to electrochemicalCell.parts.
+      description: Prepared in a volumetric flask and stored in a bottle.
+      parts:
+        - name: volumetric flask # as named in the publication
+          type: flask # generic category, such as flask, bottle
+          description: 500 ml flask with a stopper.
+          components: # what the part is made of, one entry per material
+            - name: flask
+              material: borosilicate glass # as named in the publication
+            - name: stopper
+              material: PP
+              comment: some comment
+        - name: bottle
+          type: bottle
+          components:
+            - name: bottle
+              material: PFA
   components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and water. Often the electrolyte is purged with a gas, which should also be added as component
     - name: Name # This is a standard component entry. Some entries are related to certain types of components.
       concentration:
@@ -156,19 +167,43 @@ electrodes:
     comment: The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.
 electrochemicalCell:
   type: glass electrolysis cell
-  components: # list of components in contact with the electrolyte
-    - name: glass
-      part: cell
-      description: Open beaker
-    - name: nafion
-      part: membrane
+  parts: # list of the parts of the cell in contact with the electrolyte
+    - name: cell body # as named in the publication
+      type: vessel # generic category, such as vessel, seal, capillary, tubing, reservoir, frit, membrane, window
+      description: Open beaker with five ports.
+      components: # what the part is made of, one entry per material
+        - name: cell body
+          material: borosilicate glass # as named in the publication, such as Teflon, Kel-F
+    - name: O-ring
+      type: seal
+      description: Seals the cell body against the working electrode.
+      components: # a part made of several materials
+        - name: core
+          material: Viton
+        - name: coating
+          material: Teflon
+    - name: degasser
+      type: gas inlet
+      description: Saturates the electrolyte with N2.
+      components:
+        - name: tube
+          material: glass
+        - name: membrane
+          material: Nafion
+          description: Cation exchange membrane.
+          source:
+            manufacturer: Chemours
+            supplier: Chemicals & More Inc.
+            model: N117
+            lot: LOT-2024-117
+            url: https://your-membrane-supplier.com/product/n117
   cellDescription: A description of the cell. # freetext description
   preparationProcedure:
     description: # Short description of the cell preparation, such as cleaning.
       - Storing in highly concentrated KOH.
       - Boiling in Milli-Q water.
   source:
-    url: https://doi.org/10.1016/0039-6028 # DOI or URL where the design is published
+    url: https://doi.org/10.1016/0039-6028 # DOI of the publication that describes the cell, or the product page of a commercial cell
 atmosphere:
     type: inert chamber # glove box, UHV, laboratory, conditions
     components:

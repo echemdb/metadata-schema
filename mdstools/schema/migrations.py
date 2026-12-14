@@ -174,6 +174,89 @@ def _cleaning_procedure_to_preparation_procedure(data: dict) -> dict:
     return result
 
 
+def _components_to_parts(data: dict) -> dict:
+    r"""Breaking change: group cell and container components into parts.
+
+    Convert the flat ``system.electrochemicalCell.components`` list
+    (``name``, ``part``, ``description``, ``comment``) into
+    ``system.electrochemicalCell.parts``: ``name``, ``description`` and
+    ``comment`` carry over, ``part`` becomes the generic ``type`` of the part.
+
+    Convert ``electrolyteContainer.components`` (``name``, ``type``,
+    ``comment``) of the electrolyte into ``electrolyteContainer.parts`` with
+    the same fields. Both ``system.electrolyte`` and the list
+    ``system.electrolytes`` are handled.
+
+    The conversion is structural: no ``components`` (materials) are created
+    for the new parts, since the old layout has no field for the material.
+
+    Pure ``dict -> dict``: the input is not mutated. Idempotent: documents
+    without the old ``components`` are returned unchanged.
+
+    :raises ValueError: if ``components`` and ``parts`` are both present
+        (ambiguous; needs manual resolution).
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _components_to_parts as move
+        >>> before = {"system": {"electrochemicalCell": {"components": [
+        ...     {"name": "cell body", "part": "vessel", "description": "Glass."}]}}}
+        >>> after = move(before)
+        >>> after["system"]["electrochemicalCell"]
+        {'parts': [{'name': 'cell body', 'type': 'vessel', 'description': 'Glass.'}]}
+        >>> move(after) == after      # idempotent
+        True
+
+    The container of the electrolyte keeps its fields::
+
+        >>> container = {"system": {"electrolyte": {"electrolyteContainer": {
+        ...     "description": "Glass flask.",
+        ...     "components": [{"name": "borosilicate glass", "type": "flask"}]}}}}
+        >>> move(container)["system"]["electrolyte"]["electrolyteContainer"]
+        {'description': 'Glass flask.', 'parts': [{'name': 'borosilicate glass', 'type': 'flask'}]}
+
+    """
+    result = deepcopy(data)
+
+    system = result.get("system")
+    if not isinstance(system, dict):
+        return result
+
+    def convert(owner, where, rename):
+        if not isinstance(owner, dict) or "components" not in owner:
+            return
+        components = owner.pop("components")
+        if "parts" in owner:
+            raise ValueError(
+                f"cannot migrate {where}: it has both components and parts; "
+                "resolve this manually before migrating."
+            )
+        if not components:
+            return
+        owner["parts"] = [
+            {rename.get(key, key): value for key, value in component.items()}
+            for component in components
+        ]
+
+    convert(
+        system.get("electrochemicalCell"),
+        "system.electrochemicalCell",
+        {"part": "type"},
+    )
+
+    electrolytes = [system.get("electrolyte")]
+    if isinstance(system.get("electrolytes"), list):
+        electrolytes.extend(system["electrolytes"])
+    for electrolyte in electrolytes:
+        if isinstance(electrolyte, dict):
+            convert(
+                electrolyte.get("electrolyteContainer"),
+                "the electrolyteContainer of an electrolyte",
+                {},
+            )
+    return result
+
+
 #: Registered migrations, in ascending ``to_version`` order.
 #: The temperature move is unreleased; its concrete version is stamped in when
 #: the release is cut (see the ``finalize_migrations`` helper, added later).
@@ -193,5 +276,13 @@ MIGRATIONS: list[Migration] = [
             "system.electrochemicalCell.preparationProcedure.description"
         ),
         apply=_cleaning_procedure_to_preparation_procedure,
+    ),
+    Migration(
+        to_version=UNRELEASED,
+        description=(
+            "Replace system.electrochemicalCell.components and "
+            "electrolyteContainer.components with parts"
+        ),
+        apply=_components_to_parts,
     ),
 ]
