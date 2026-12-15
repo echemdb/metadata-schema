@@ -1,0 +1,81 @@
+# Fixture: minimum_echemdb metadata in the 0.9.x layout, i.e. with the steps of each
+# `preparationProcedure` in the field `description`. It fails validation against the
+# current schema and must validate after the migration renames the field to `steps`.
+echemdbSchemaVersion: 0.9.1
+curation:
+  process:
+    - role: curator
+      name: Albert Engstfeld
+      orcid: https://orcid.org/0000-0002-9686-3948
+system:
+  type: electrochemical
+  electrolyte:
+    type: aqueous
+    components:
+      - name: NaCl
+        concentration:
+          value: 0.1
+          unit: mol / l
+        type: salt
+      - name: H2O
+        type: solvent
+        proportion:
+          value: 100
+          unit: volume percent
+    preparationProcedure:
+      description: # old field, renamed by the migration
+        - Purged with Ar for 30 min.
+    ph:
+      value: 13
+      uncertainty:
+        value: 0.1
+  electrodes:
+    - name: RE
+      function: reference electrode
+      redoxSystem: RHE
+      material: Pt
+      type: wire
+    - name: WE
+      function: working electrode
+      type: single crystal
+      material: Ni
+      crystallographicOrientation: "111"
+      geometricElectrolyteContactArea:
+        value: 1
+        unit: cm-2
+      preparationProcedure:
+        description: # old field, renamed by the migration
+          - Flame annealed.
+          - Cooled in Ar.
+        url: https://doi.org/10.1002/chem.201803418
+  electrochemicalCell:
+    type: flow cell attached to UHV system
+    preparationProcedure:
+      description: # old field, renamed by the migration
+        - Storing in highly concentrated KOH.
+        - Boiling in Milli-Q water.
+    source:
+      url: https://doi.org/10.1002/chem.201803418
+source:
+  citationKey: engstfeld_2018_polycrystalline_17743
+  url: https://doi.org/10.1002/chem.201803418
+  figure: 4b
+  curve: blue
+  techniques:
+    - XPS
+    - STM
+experimental:
+  tags:
+    - BCV
+    - ORR
+  operationParameters:
+    temperature:
+      value: 298.15
+      unit: K
+figureDescription:
+  type: raw
+  measurementType: CV
+  comment: Comment about the data.
+  scanRate:
+    value: 50
+    unit: mV / s

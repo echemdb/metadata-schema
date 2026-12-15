@@ -42,7 +42,7 @@ classes:
         description: Procedures used to prepare the cell, such as cleaning, before the measurement.
         inlined: true
         examples:
-          - value: "{description: ['Cleaned with aqua regia', 'Rinsed with ultrapure water', 'Dried in Ar stream']}"
+          - value: "{steps: ['Cleaned with aqua regia', 'Rinsed with ultrapure water', 'Dried in Ar stream']}"
       source:
         range: ElectrochemicalCellSource
         description: Source and supplier information for the cell.

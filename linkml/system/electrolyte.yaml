@@ -63,7 +63,7 @@ classes:
         description: Procedures used to prepare the electrolyte, such as purification or degassing, before the measurement.
         inlined: true
         examples:
-          - value: "{description: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}"
+          - value: "{steps: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}"
 
   ElectrolyteContainer:
     description: Container used to prepare or store the electrolyte before the measurement.

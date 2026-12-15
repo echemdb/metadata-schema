@@ -174,6 +174,69 @@ def _cleaning_procedure_to_preparation_procedure(data: dict) -> dict:
     return result
 
 
+def _preparation_description_to_steps(data: dict) -> dict:
+    r"""Breaking change: rename ``preparationProcedure.description`` to ``steps``.
+
+    The field is a list with one item per step, unlike every other
+    ``description`` of the schema, which is a single text. The preparation
+    procedures of the electrodes, the electrochemical cell and the electrolyte
+    (``system.electrolyte`` and the list ``system.electrolytes``) are handled.
+    A single string becomes a list with one step.
+
+    Pure ``dict -> dict``: the input is not mutated. Idempotent: procedures
+    without a ``description`` are returned unchanged.
+
+    :raises ValueError: if a procedure has both ``description`` and ``steps``
+        (ambiguous; needs manual resolution).
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import (
+        ...     _preparation_description_to_steps as rename)
+        >>> before = {"system": {"electrodes": [{"name": "WE",
+        ...     "preparationProcedure": {"description": ["Polished.", "Rinsed."]}}]}}
+        >>> after = rename(before)
+        >>> after["system"]["electrodes"][0]["preparationProcedure"]
+        {'steps': ['Polished.', 'Rinsed.']}
+        >>> rename(after) == after      # idempotent
+        True
+
+    """
+    result = deepcopy(data)
+
+    system = result.get("system")
+    if not isinstance(system, dict):
+        return result
+
+    owners = [system.get("electrochemicalCell"), system.get("electrolyte")]
+    for key in ("electrodes", "electrolytes"):
+        if isinstance(system.get(key), list):
+            owners.extend(system[key])
+
+    for owner in owners:
+        procedure = (
+            owner.get("preparationProcedure") if isinstance(owner, dict) else None
+        )
+        if not isinstance(procedure, dict) or "description" not in procedure:
+            continue
+        if "steps" in procedure:
+            raise ValueError(
+                "cannot migrate a preparationProcedure that has both description "
+                "and steps; resolve this manually before migrating."
+            )
+        steps = procedure["description"]
+        if isinstance(steps, str):
+            steps = [steps]
+        # Rebuild the mapping to keep the position of the renamed key.
+        items = [
+            ("steps", steps) if key == "description" else (key, value)
+            for key, value in procedure.items()
+        ]
+        procedure.clear()
+        procedure.update(items)
+    return result
+
+
 #: Registered migrations, in ascending ``to_version`` order.
 #: The temperature move is unreleased; its concrete version is stamped in when
 #: the release is cut (see the ``finalize_migrations`` helper, added later).
@@ -193,5 +256,10 @@ MIGRATIONS: list[Migration] = [
             "system.electrochemicalCell.preparationProcedure.description"
         ),
         apply=_cleaning_procedure_to_preparation_procedure,
+    ),
+    Migration(
+        to_version=UNRELEASED,
+        description="Rename preparationProcedure.description to steps",
+        apply=_preparation_description_to_steps,
     ),
 ]

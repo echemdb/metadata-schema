@@ -921,22 +921,12 @@ class PreparationProcedure(ConfiguredBaseModel):
             }
         },
     )
-    description: Optional[list[str]] = Field(
+    steps: Optional[list[str]] = Field(
         default=None,
-        description="""Step-by-step description of preparation procedure.""",
+        description="""Steps of the preparation procedure, in the order in which they were performed.""",
         json_schema_extra={
             "linkml_meta": {
-                "domain_of": [
-                    "PreparationProcedure",
-                    "Electrode",
-                    "Shape",
-                    "ElectrolyteContainer",
-                    "ElectrochemicalCellComponent",
-                    "Atmosphere",
-                    "DataField",
-                    "Control",
-                    "Experimental",
-                ],
+                "domain_of": ["PreparationProcedure"],
                 "examples": [
                     {
                         "value": "['Polished with 0.05 um alumina', 'Rinsed with "
@@ -1058,7 +1048,6 @@ class Electrode(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -1436,7 +1425,6 @@ class Shape(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -1899,8 +1887,8 @@ class Electrolyte(ConfiguredBaseModel):
                 "domain_of": ["Electrode", "Electrolyte", "ElectrochemicalCell"],
                 "examples": [
                     {
-                        "value": "{description: ['Prepared from ultrapure water and "
-                        "suprapur HClO4', 'Purged with Ar for 30 min']}"
+                        "value": "{steps: ['Prepared from ultrapure water and suprapur "
+                        "HClO4', 'Purged with Ar for 30 min']}"
                     }
                 ],
             }
@@ -1975,7 +1963,6 @@ class ElectrolyteContainer(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -2238,8 +2225,8 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                 "domain_of": ["Electrode", "Electrolyte", "ElectrochemicalCell"],
                 "examples": [
                     {
-                        "value": "{description: ['Cleaned with aqua regia', 'Rinsed "
-                        "with ultrapure water', 'Dried in Ar stream']}"
+                        "value": "{steps: ['Cleaned with aqua regia', 'Rinsed with "
+                        "ultrapure water', 'Dried in Ar stream']}"
                     }
                 ],
             }
@@ -2359,7 +2346,6 @@ class ElectrochemicalCellComponent(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -2705,7 +2691,6 @@ class Atmosphere(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -3351,7 +3336,6 @@ class DataField(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -3711,7 +3695,6 @@ class Control(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",
@@ -4452,7 +4435,6 @@ class Experimental(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "PreparationProcedure",
                     "Electrode",
                     "Shape",
                     "ElectrolyteContainer",

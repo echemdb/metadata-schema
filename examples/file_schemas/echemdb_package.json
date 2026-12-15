@@ -48,7 +48,7 @@
                                 "crystallographicOrientation": "0001",
                                 "material": "Ru",
                                 "preparationProcedure": {
-                                    "description": [
+                                    "steps": [
                                         "Sputtering and flash annealing under UHV conditions with repeated cycles of oxygen adsorption and desorption."
                                     ]
                                 },

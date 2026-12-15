@@ -147,7 +147,7 @@ electrodes:
       value: 1
       unit: cm-2
     preparationProcedure:
-      description: # Short description of the sample preparation.
+      steps: # Steps of the sample preparation.
         - Description step 1.
         - Description Step 2.
         - ...
@@ -164,7 +164,7 @@ electrochemicalCell:
       part: membrane
   cellDescription: A description of the cell. # freetext description
   preparationProcedure:
-    description: # Short description of the cell preparation, such as cleaning.
+    steps: # Steps of the cell preparation, such as cleaning.
       - Storing in highly concentrated KOH.
       - Boiling in Milli-Q water.
   source:
