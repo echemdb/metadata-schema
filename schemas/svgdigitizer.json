@@ -617,10 +617,10 @@
             "null"
           ]
         },
-        "components": {
-          "description": "Physical components and parts of the cell that are in contact with the electrolyte.",
+        "parts": {
+          "description": "Parts of the cell that are in contact with the electrolyte, each with the materials it is made of. This includes reservoirs and tubing that are part of the cell system, such as in a flow cell. A vessel in which the electrolyte was only prepared or stored belongs to the electrolyteContainer of the electrolyte.",
           "items": {
-            "$ref": "#/$defs/ElectrochemicalCellComponent"
+            "$ref": "#/$defs/Part"
           },
           "type": [
             "array",
@@ -660,40 +660,6 @@
       "title": "ElectrochemicalCell",
       "type": "object"
     },
-    "ElectrochemicalCellComponent": {
-      "additionalProperties": false,
-      "description": "A component or part of the electrochemical cell.",
-      "properties": {
-        "comment": {
-          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "description": {
-          "description": "Detailed description of the component.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "name": {
-          "description": "Name or identifier of the component.",
-          "type": "string"
-        },
-        "part": {
-          "description": "Part number or designation.",
-          "type": "string"
-        }
-      },
-      "required": [
-        "name",
-        "part"
-      ],
-      "title": "ElectrochemicalCellComponent",
-      "type": "object"
-    },
     "ElectrochemicalCellSource": {
       "additionalProperties": false,
       "description": "Source information for the electrochemical cell.",
@@ -706,7 +672,7 @@
           ]
         },
         "url": {
-          "description": "URL to product page or technical documentation.",
+          "description": "URL of the publication that describes the cell, preferably as a DOI link, or of the product page or technical documentation of a commercial cell.",
           "format": "uri",
           "pattern": "^https?://.*$",
           "type": [
@@ -975,7 +941,7 @@
     },
     "ElectrolyteContainer": {
       "additionalProperties": false,
-      "description": "Container used to prepare or store the electrolyte before the measurement.",
+      "description": "Vessels used to prepare or store the electrolyte before the measurement. A reservoir that is part of the cell system, such as in a flow cell, is a part of the electrochemical cell instead.",
       "properties": {
         "comment": {
           "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
@@ -984,54 +950,25 @@
             "null"
           ]
         },
-        "components": {
-          "description": "Components of the electrolyte container.",
+        "description": {
+          "description": "The vessels in which the supplying electrolyte was prepared or stored before the measurement.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "parts": {
+          "description": "Vessels in which the electrolyte was prepared or stored, each with the materials it is made of.",
           "items": {
-            "$ref": "#/$defs/ElectrolyteContainerComponent"
+            "$ref": "#/$defs/Part"
           },
           "type": [
             "array",
             "null"
           ]
-        },
-        "description": {
-          "description": "The vessel in which the supplying electrolyte was prepared or stored before the measurement.",
-          "type": [
-            "string",
-            "null"
-          ]
         }
       },
       "title": "ElectrolyteContainer",
-      "type": "object"
-    },
-    "ElectrolyteContainerComponent": {
-      "additionalProperties": false,
-      "description": "A component of the electrolyte container.",
-      "properties": {
-        "comment": {
-          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "name": {
-          "description": "A unique identifier.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "type": {
-          "description": "The type of the container, i.e., a flask.",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "title": "ElectrolyteContainerComponent",
       "type": "object"
     },
     "ElectrolyteType": {
@@ -1403,6 +1340,151 @@
         }
       },
       "title": "OperationParameters",
+      "type": "object"
+    },
+    "Part": {
+      "additionalProperties": false,
+      "description": "A functional part of an object, such as the cell body, an O-ring or a capillary of a cell, or a flask in which the electrolyte was prepared. A part consists of one or more components, one for each material.",
+      "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "components": {
+          "description": "Components of the part, one for each material. A part made of a single material has one component, a Teflon-covered Viton O-ring has two.",
+          "items": {
+            "$ref": "#/$defs/PartComponent"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Detailed description of the part, such as its function or dimensions.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Name of the part, preferably as used in the source.",
+          "type": "string"
+        },
+        "type": {
+          "description": "Generic category of the part, which makes parts comparable across sources. Typical values: vessel, seal, capillary, tubing, reservoir, gas inlet, holder, frit, membrane, window, flask, bottle.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "title": "Part",
+      "type": "object"
+    },
+    "PartComponent": {
+      "additionalProperties": false,
+      "description": "A component of a part, made of a single material.",
+      "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "description": {
+          "description": "Detailed description of the component.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "material": {
+          "description": "Material of the component, as named in the source (not normalized).",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "name": {
+          "description": "Name of the component.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PartComponentSource"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Source and supplier information for the component."
+        }
+      },
+      "title": "PartComponent",
+      "type": "object"
+    },
+    "PartComponentSource": {
+      "additionalProperties": false,
+      "description": "Information about the source and supplier of a component of a part.",
+      "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lot": {
+          "description": "LOT or batch number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer": {
+          "description": "Name of the manufacturer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "description": "Model, product or part number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supplier": {
+          "description": "Name of the supplier.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "URL to the product page or datasheet.",
+          "format": "uri",
+          "pattern": "^https?://.*$",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "PartComponentSource",
       "type": "object"
     },
     "PreparationProcedure": {

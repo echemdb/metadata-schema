@@ -11,6 +11,7 @@ imports:
   - ../general/quantity
   - ../general/component
   - ../general/preparation_procedure
+  - ../general/part
   - ../general/comment
 
 default_range: string
@@ -66,35 +67,19 @@ classes:
           - value: "{steps: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}"
 
   ElectrolyteContainer:
-    description: Container used to prepare or store the electrolyte before the measurement.
+    description: >-
+      Vessels used to prepare or store the electrolyte before the measurement. A reservoir that is
+      part of the cell system, such as in a flow cell, is a part of the electrochemical cell instead.
     slots:
       - comment
     attributes:
       description:
         range: string
-        description: The vessel in which the supplying electrolyte was prepared or stored before the measurement.
+        description: The vessels in which the supplying electrolyte was prepared or stored before the measurement.
         examples:
-          - value: "500 ml PTFE bottle"
-      components:
-        range: ElectrolyteContainerComponent
-        description: Components of the electrolyte container.
+          - value: "Prepared in a volumetric flask and stored in a bottle."
+      parts:
+        range: Part
+        description: Vessels in which the electrolyte was prepared or stored, each with the materials it is made of.
         multivalued: true
         inlined_as_list: true
-
-  ElectrolyteContainerComponent:
-    description: A component of the electrolyte container.
-    slots:
-      - comment
-    attributes:
-      name:
-        range: string
-        description: A unique identifier.
-        examples:
-          - value: "Bottle"
-      type:
-        range: string
-        description: The type of the container, i.e., a flask.
-        examples:
-          - value: "PTFE"
-          - value: "glass"
-          - value: "borosilicate glass"

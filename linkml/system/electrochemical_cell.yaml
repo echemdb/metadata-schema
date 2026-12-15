@@ -10,6 +10,7 @@ imports:
   - linkml:types
   - ../general/url
   - ../general/preparation_procedure
+  - ../general/part
   - ../general/comment
 
 default_range: string
@@ -27,9 +28,13 @@ classes:
           - value: "H-cell"
           - value: "beaker glass"
           - value: "flow cell"
-      components:
-        range: ElectrochemicalCellComponent
-        description: Physical components and parts of the cell that are in contact with the electrolyte.
+      parts:
+        range: Part
+        description: >-
+          Parts of the cell that are in contact with the electrolyte, each with the materials it is
+          made of. This includes reservoirs and tubing that are part of the cell system, such as in
+          a flow cell. A vessel in which the electrolyte was only prepared or stored belongs to the
+          electrolyteContainer of the electrolyte.
         multivalued: true
         inlined_as_list: true
       cellDescription:
@@ -48,29 +53,6 @@ classes:
         description: Source and supplier information for the cell.
         inlined: true
 
-  ElectrochemicalCellComponent:
-    description: A component or part of the electrochemical cell.
-    slots:
-      - comment
-    attributes:
-      name:
-        range: string
-        required: true
-        description: Name or identifier of the component.
-        examples:
-          - value: "Cell body"
-      part:
-        range: string
-        required: true
-        description: Part number or designation.
-        examples:
-          - value: "EC-CELL-100"
-      description:
-        range: string
-        description: Detailed description of the component.
-        examples:
-          - value: "Borosilicate glass cell with multiple ports"
-
   ElectrochemicalCellSource:
     description: Source information for the electrochemical cell.
     slots:
@@ -78,6 +60,9 @@ classes:
     attributes:
       url:
         range: HttpUrl
-        description: URL to product page or technical documentation.
+        description: >-
+          URL of the publication that describes the cell, preferably as a DOI link, or of the
+          product page or technical documentation of a commercial cell.
         examples:
+          - value: "https://doi.org/10.1002/chem.201803418"
           - value: "https://your-cell-supplier.com/product/h-cell"

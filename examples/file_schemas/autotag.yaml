@@ -120,13 +120,16 @@ system:
   type: electrochemical
   electrolyte:
     type: aqueous # aqueous = aq, non-aqueous=naq, solid=s, gas=g
-    electrolyteContainer:
-        description: glass flask # keys need to be defined for local data structuring. Usually anyway not provided in the literature.
-        components:
-          - name: borosilicate glass
+    electrolyteContainer: # the vessels in which the electrolyte was prepared or stored
+        description: glass flask
+        parts:
+          - name: volumetric flask
             type: flask
-            comment: some comment
-    components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and H2O. Often the electrolyte is purged with a gas, which should also be added as component
+            components:
+              - name: flask
+                material: borosilicate glass
+                comment: some comment
+    components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and water. Often the electrolyte is purged with a gas, which should also be added as component
       - name: Name # This is a standard component entry. Some entries are related to certain types of components.
         concentration:
           value: 1
@@ -272,11 +275,17 @@ system:
         url: https://www.preparation.html # Link to a page with a standard preparation procedure.
   electrochemicalCell:
     type: glass electrolysis cell
-    components: # list of components in contact with the electrolyte
-      - name: glass
-        part: cell
-      - name: nafion
-        part: membrane
+    parts: # list of the parts of the cell in contact with the electrolyte
+      - name: cell body
+        type: vessel
+        components:
+          - name: cell body
+            material: glass
+      - name: membrane
+        type: membrane
+        components:
+          - name: membrane
+            material: Nafion
     cellDescription: A classical electrochemical cell. # freetext description
     preparationProcedure:
       steps: # Steps of the cell preparation, such as cleaning.
