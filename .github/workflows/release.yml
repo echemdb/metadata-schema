@@ -11,7 +11,7 @@ jobs:
       contents: write
     steps:
       - name: checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Release
         uses: softprops/action-gh-release@v2
         with:

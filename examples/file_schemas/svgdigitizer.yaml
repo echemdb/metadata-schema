@@ -161,7 +161,7 @@ system:
           lot: '654654'
         purity:
           grade: 5N
-      - name: water
+      - name: H2O
         type: solvent
         proportion:
           value: 50
