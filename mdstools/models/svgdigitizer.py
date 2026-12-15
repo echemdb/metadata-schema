@@ -5166,7 +5166,7 @@ class Svgdigitizer(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": ["Svgdigitizer"],
-                "examples": [{"value": "0.9.1"}],
+                "examples": [{"value": "0.10.0"}],
             }
         },
     )

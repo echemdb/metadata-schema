@@ -341,7 +341,7 @@ MIGRATIONS: list[Migration] = [
         apply=_cleaning_procedure_to_preparation_procedure,
     ),
     Migration(
-        to_version=UNRELEASED,
+        to_version="0.10.0",
         description=(
             "Replace system.electrochemicalCell.components and "
             "electrolyteContainer.components with parts"
@@ -349,7 +349,7 @@ MIGRATIONS: list[Migration] = [
         apply=_components_to_parts,
     ),
     Migration(
-        to_version=UNRELEASED,
+        to_version="0.10.0",
         description="Rename preparationProcedure.description to steps",
         apply=_preparation_description_to_steps,
     ),
