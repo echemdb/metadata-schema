@@ -1,0 +1,161 @@
+# Class: SvgdigitizerExperimental 
+
+
+_Experimental tags or keywords for svgdigitizer._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/svgdigitizer_package/SvgdigitizerExperimental](https://echemdb.github.io/metadata-schema/svgdigitizer_package/SvgdigitizerExperimental)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class SvgdigitizerExperimental
+    click SvgdigitizerExperimental href "../SvgdigitizerExperimental/"
+      SvgdigitizerExperimental : comment
+        
+      SvgdigitizerExperimental : tags
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [tags](tags.md) | * <br/> [String](String.md) | List of tags describing the experiment or measurement | `BCV`,  `ORR`,  `HER` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [SvgdigitizerEchemdbMetadata](SvgdigitizerEchemdbMetadata.md) | [experimental](experimental.md) | range | [SvgdigitizerExperimental](SvgdigitizerExperimental.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/svgdigitizer_package/SvgdigitizerExperimental |
+| native | https://echemdb.github.io/metadata-schema/svgdigitizer_package/SvgdigitizerExperimental |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: SvgdigitizerExperimental
+description: Experimental tags or keywords for svgdigitizer.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+slots:
+- comment
+attributes:
+  tags:
+    name: tags
+    description: List of tags describing the experiment or measurement.
+    examples:
+    - value: BCV
+    - value: ORR
+    - value: HER
+    from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+    rank: 1000
+    domain_of:
+    - SvgdigitizerExperimental
+    range: string
+    multivalued: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: SvgdigitizerExperimental
+description: Experimental tags or keywords for svgdigitizer.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+attributes:
+  tags:
+    name: tags
+    description: List of tags describing the experiment or measurement.
+    examples:
+    - value: BCV
+    - value: ORR
+    - value: HER
+    from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+    rank: 1000
+    owner: SvgdigitizerExperimental
+    domain_of:
+    - SvgdigitizerExperimental
+    range: string
+    multivalued: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+    rank: 1000
+    owner: SvgdigitizerExperimental
+    domain_of:
+    - SvgdigitizerEchemdbMetadata
+    - SvgdigitizerExperimental
+    - SvgdigitizerSource
+    - Quantity
+    - Uncertainty
+    - FigureDescription
+    - Software
+    - DataField
+    range: string
+
+```
+</details>

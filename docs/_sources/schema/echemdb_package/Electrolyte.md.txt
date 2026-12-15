@@ -1,0 +1,361 @@
+# Class: Electrolyte 
+
+
+_The properties and components of the electrolyte solution._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/echemdb_package/Electrolyte](https://echemdb.github.io/metadata-schema/echemdb_package/Electrolyte)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Electrolyte
+    click Electrolyte href "../Electrolyte/"
+      Electrolyte : comment
+        
+      Electrolyte : components
+        
+          
+    
+        
+        
+        Electrolyte --> "*" Component : components
+        click Component href "../Component/"
+    
+
+        
+      Electrolyte : electrolyteContainer
+        
+          
+    
+        
+        
+        Electrolyte --> "0..1" ElectrolyteContainer : electrolyteContainer
+        click ElectrolyteContainer href "../ElectrolyteContainer/"
+    
+
+        
+      Electrolyte : ph
+        
+          
+    
+        
+        
+        Electrolyte --> "0..1" Quantity : ph
+        click Quantity href "../Quantity/"
+    
+
+        
+      Electrolyte : preparationProcedure
+        
+          
+    
+        
+        
+        Electrolyte --> "0..1" PreparationProcedure : preparationProcedure
+        click PreparationProcedure href "../PreparationProcedure/"
+    
+
+        
+      Electrolyte : type
+        
+          
+    
+        
+        
+        Electrolyte --> "1" ElectrolyteType : type
+        click ElectrolyteType href "../ElectrolyteType/"
+    
+
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [type](type.md) | 1 <br/> [ElectrolyteType](ElectrolyteType.md) | Type of electrolyte defined by the solvent | `aqueous`,  `non-aqueous`,  `ionic liquid`,  `solid` |
+| [electrolyteContainer](electrolyteContainer.md) | 0..1 <br/> [ElectrolyteContainer](ElectrolyteContainer.md) | Container used to prepare or store the electrolyte before the measurement |  |
+| [components](components.md) | * <br/> [Component](Component.md) | Chemical components of the electrolyte including solvents, salts, acids, base... |  |
+| [ph](ph.md) | 0..1 <br/> [Quantity](Quantity.md) | pH value of the electrolyte solution | `{value: 1, unit: ''}` |
+| [preparationProcedure](preparationProcedure.md) | 0..1 <br/> [PreparationProcedure](PreparationProcedure.md) | Procedures used to prepare the electrolyte, such as purification or degassing... | `{steps: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [System](System.md) | [electrolyte](electrolyte.md) | range | [Electrolyte](Electrolyte.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/echemdb_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/echemdb_package/Electrolyte |
+| native | https://echemdb.github.io/metadata-schema/echemdb_package/Electrolyte |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Electrolyte
+description: The properties and components of the electrolyte solution.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+slots:
+- comment
+attributes:
+  type:
+    name: type
+    description: Type of electrolyte defined by the solvent.
+    examples:
+    - value: aqueous
+    - value: non-aqueous
+    - value: ionic liquid
+    - value: solid
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    domain_of:
+    - Instrumentation
+    - Uncertainty
+    - FigureDescription
+    - DataField
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    range: ElectrolyteType
+    required: true
+  electrolyteContainer:
+    name: electrolyteContainer
+    description: Container used to prepare or store the electrolyte before the measurement.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    rank: 1000
+    domain_of:
+    - Electrolyte
+    range: ElectrolyteContainer
+    inlined: true
+  components:
+    name: components
+    description: Chemical components of the electrolyte including solvents, salts,
+      acids, bases, and gases.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    domain_of:
+    - Part
+    - Electrolyte
+    - Atmosphere
+    range: Component
+    multivalued: true
+    inlined_as_list: true
+  ph:
+    name: ph
+    description: pH value of the electrolyte solution.
+    examples:
+    - value: '{value: 1, unit: ''''}'
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    rank: 1000
+    domain_of:
+    - Electrolyte
+    range: Quantity
+    inlined: true
+  preparationProcedure:
+    name: preparationProcedure
+    description: Procedures used to prepare the electrolyte, such as purification
+      or degassing, before the measurement.
+    examples:
+    - value: '{steps: [''Prepared from ultrapure water and suprapur HClO4'', ''Purged
+        with Ar for 30 min'']}'
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    domain_of:
+    - Electrode
+    - Electrolyte
+    - ElectrochemicalCell
+    range: PreparationProcedure
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Electrolyte
+description: The properties and components of the electrolyte solution.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+attributes:
+  type:
+    name: type
+    description: Type of electrolyte defined by the solvent.
+    examples:
+    - value: aqueous
+    - value: non-aqueous
+    - value: ionic liquid
+    - value: solid
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    owner: Electrolyte
+    domain_of:
+    - Instrumentation
+    - Uncertainty
+    - FigureDescription
+    - DataField
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    range: ElectrolyteType
+    required: true
+  electrolyteContainer:
+    name: electrolyteContainer
+    description: Container used to prepare or store the electrolyte before the measurement.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    rank: 1000
+    owner: Electrolyte
+    domain_of:
+    - Electrolyte
+    range: ElectrolyteContainer
+    inlined: true
+  components:
+    name: components
+    description: Chemical components of the electrolyte including solvents, salts,
+      acids, bases, and gases.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    owner: Electrolyte
+    domain_of:
+    - Part
+    - Electrolyte
+    - Atmosphere
+    range: Component
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  ph:
+    name: ph
+    description: pH value of the electrolyte solution.
+    examples:
+    - value: '{value: 1, unit: ''''}'
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    rank: 1000
+    owner: Electrolyte
+    domain_of:
+    - Electrolyte
+    range: Quantity
+    inlined: true
+  preparationProcedure:
+    name: preparationProcedure
+    description: Procedures used to prepare the electrolyte, such as purification
+      or degassing, before the measurement.
+    examples:
+    - value: '{steps: [''Prepared from ultrapure water and suprapur HClO4'', ''Purged
+        with Ar for 30 min'']}'
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    owner: Electrolyte
+    domain_of:
+    - Electrode
+    - Electrolyte
+    - ElectrochemicalCell
+    range: PreparationProcedure
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: Electrolyte
+    domain_of:
+    - EchemdbMetadata
+    - Curation
+    - Process
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    range: string
+
+```
+</details>

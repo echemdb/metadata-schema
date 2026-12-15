@@ -1,0 +1,201 @@
+# Class: ControlledOperation 
+
+
+_Base class for a controlled operation characterised by one or more quantities, sharing a single control block._
+
+
+
+
+* __NOTE__: this is an abstract class and should not be instantiated directly
+
+
+URI: [https://echemdb.github.io/metadata-schema/echemdb_package/ControlledOperation](https://echemdb.github.io/metadata-schema/echemdb_package/ControlledOperation)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class ControlledOperation
+    click ControlledOperation href "../ControlledOperation/"
+      ControlledOperation <|-- Rotation
+        click Rotation href "../Rotation/"
+      ControlledOperation <|-- Flow
+        click Flow href "../Flow/"
+      ControlledOperation <|-- Stirring
+        click Stirring href "../Stirring/"
+      ControlledOperation <|-- Ultrasound
+        click Ultrasound href "../Ultrasound/"
+      
+      ControlledOperation : comment
+        
+      ControlledOperation : control
+        
+          
+    
+        
+        
+        ControlledOperation --> "0..1" Control : control
+        click Control href "../Control/"
+    
+
+        
+      
+```
+
+
+
+
+
+## Inheritance
+* **ControlledOperation**
+    * [Rotation](Rotation.md)
+    * [Flow](Flow.md)
+    * [Stirring](Stirring.md)
+    * [Ultrasound](Ultrasound.md)
+
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [control](control.md) | 0..1 <br/> [Control](Control.md) | How the operation was controlled |  |
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/echemdb_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/echemdb_package/ControlledOperation |
+| native | https://echemdb.github.io/metadata-schema/echemdb_package/ControlledOperation |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: ControlledOperation
+description: Base class for a controlled operation characterised by one or more quantities,
+  sharing a single control block.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+abstract: true
+slots:
+- comment
+attributes:
+  control:
+    name: control
+    description: How the operation was controlled.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    domain_of:
+    - ControlledQuantity
+    - ControlledOperation
+    range: Control
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: ControlledOperation
+description: Base class for a controlled operation characterised by one or more quantities,
+  sharing a single control block.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+abstract: true
+attributes:
+  control:
+    name: control
+    description: How the operation was controlled.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    owner: ControlledOperation
+    domain_of:
+    - ControlledQuantity
+    - ControlledOperation
+    range: Control
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: ControlledOperation
+    domain_of:
+    - EchemdbMetadata
+    - Curation
+    - Process
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    range: string
+
+```
+</details>

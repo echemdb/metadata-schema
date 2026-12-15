@@ -1,0 +1,209 @@
+# Class: Software 
+
+
+_Software used to create the data._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/svgdigitizer_package/Software](https://echemdb.github.io/metadata-schema/svgdigitizer_package/Software)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Software
+    click Software href "../Software/"
+      Software : comment
+        
+      Software : name
+        
+      Software : url
+        
+      Software : version
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [name](name.md) | 1 <br/> [String](String.md) | Name of the software | `svgdigitizer` |
+| [version](version.md) | 1 <br/> [String](String.md) | Version of the software | `0.14.5` |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL of the software, e | `https://github.com/echemdb/svgdigitizer` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [FigureDescription](FigureDescription.md) | [software](software.md) | range | [Software](Software.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/svgdigitizer_package/Software |
+| native | https://echemdb.github.io/metadata-schema/svgdigitizer_package/Software |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Software
+description: Software used to create the data.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+slots:
+- comment
+attributes:
+  name:
+    name: name
+    description: Name of the software.
+    examples:
+    - value: svgdigitizer
+    from_schema: https://echemdb.github.io/metadata-schema/figure_description
+    rank: 1000
+    domain_of:
+    - Software
+    - DataField
+    range: string
+    required: true
+  version:
+    name: version
+    description: Version of the software.
+    examples:
+    - value: 0.14.5
+    from_schema: https://echemdb.github.io/metadata-schema/figure_description
+    rank: 1000
+    domain_of:
+    - Software
+    range: string
+    required: true
+  url:
+    name: url
+    description: URL of the software, e.g., its repository.
+    examples:
+    - value: https://github.com/echemdb/svgdigitizer
+    from_schema: https://echemdb.github.io/metadata-schema/figure_description
+    domain_of:
+    - SvgdigitizerSource
+    - Software
+    range: HttpUrl
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Software
+description: Software used to create the data.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+attributes:
+  name:
+    name: name
+    description: Name of the software.
+    examples:
+    - value: svgdigitizer
+    from_schema: https://echemdb.github.io/metadata-schema/figure_description
+    rank: 1000
+    owner: Software
+    domain_of:
+    - Software
+    - DataField
+    range: string
+    required: true
+  version:
+    name: version
+    description: Version of the software.
+    examples:
+    - value: 0.14.5
+    from_schema: https://echemdb.github.io/metadata-schema/figure_description
+    rank: 1000
+    owner: Software
+    domain_of:
+    - Software
+    range: string
+    required: true
+  url:
+    name: url
+    description: URL of the software, e.g., its repository.
+    examples:
+    - value: https://github.com/echemdb/svgdigitizer
+    from_schema: https://echemdb.github.io/metadata-schema/figure_description
+    owner: Software
+    domain_of:
+    - SvgdigitizerSource
+    - Software
+    range: HttpUrl
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+    rank: 1000
+    owner: Software
+    domain_of:
+    - SvgdigitizerEchemdbMetadata
+    - SvgdigitizerExperimental
+    - SvgdigitizerSource
+    - Quantity
+    - Uncertainty
+    - FigureDescription
+    - Software
+    - DataField
+    range: string
+
+```
+</details>

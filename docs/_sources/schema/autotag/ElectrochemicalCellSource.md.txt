@@ -1,0 +1,200 @@
+# Class: ElectrochemicalCellSource 
+
+
+_Source information for the electrochemical cell._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/autotag/ElectrochemicalCellSource](https://echemdb.github.io/metadata-schema/autotag/ElectrochemicalCellSource)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class ElectrochemicalCellSource
+    click ElectrochemicalCellSource href "../ElectrochemicalCellSource/"
+      ElectrochemicalCellSource : comment
+        
+      ElectrochemicalCellSource : url
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL of the publication that describes the cell, preferably as a DOI link, or ... | `https://doi.org/10.1002/chem.201803418`,  `https://your-cell-supplier.com/product/h-cell` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | [source](source.md) | range | [ElectrochemicalCellSource](ElectrochemicalCellSource.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/autotag
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/autotag/ElectrochemicalCellSource |
+| native | https://echemdb.github.io/metadata-schema/autotag/ElectrochemicalCellSource |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: ElectrochemicalCellSource
+description: Source information for the electrochemical cell.
+from_schema: https://echemdb.github.io/metadata-schema/autotag
+slots:
+- comment
+attributes:
+  url:
+    name: url
+    description: URL of the publication that describes the cell, preferably as a DOI
+      link, or of the product page or technical documentation of a commercial cell.
+    examples:
+    - value: https://doi.org/10.1002/chem.201803418
+    - value: https://your-cell-supplier.com/product/h-cell
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    domain_of:
+    - Eln
+    - Experimental
+    - Software
+    - Project
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    range: HttpUrl
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: ElectrochemicalCellSource
+description: Source information for the electrochemical cell.
+from_schema: https://echemdb.github.io/metadata-schema/autotag
+attributes:
+  url:
+    name: url
+    description: URL of the publication that describes the cell, preferably as a DOI
+      link, or of the product page or technical documentation of a commercial cell.
+    examples:
+    - value: https://doi.org/10.1002/chem.201803418
+    - value: https://your-cell-supplier.com/product/h-cell
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    owner: ElectrochemicalCellSource
+    domain_of:
+    - Eln
+    - Experimental
+    - Software
+    - Project
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    range: HttpUrl
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/autotag
+    rank: 1000
+    owner: ElectrochemicalCellSource
+    domain_of:
+    - Autotag
+    - Curation
+    - Process
+    - Eln
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Project
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    range: string
+
+```
+</details>

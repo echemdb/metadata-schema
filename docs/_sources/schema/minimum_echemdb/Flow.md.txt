@@ -1,0 +1,221 @@
+# Class: Flow 
+
+
+_Forced flow of the electrolyte._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/Flow](https://echemdb.github.io/metadata-schema/minimum_echemdb/Flow)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Flow
+    click Flow href "../Flow/"
+      ControlledOperation <|-- Flow
+        click ControlledOperation href "../ControlledOperation/"
+      
+      Flow : comment
+        
+      Flow : control
+        
+          
+    
+        
+        
+        Flow --> "0..1" Control : control
+        click Control href "../Control/"
+    
+
+        
+      Flow : rate
+        
+          
+    
+        
+        
+        Flow --> "0..1" Quantity : rate
+        click Quantity href "../Quantity/"
+    
+
+        
+      
+```
+
+
+
+
+
+## Inheritance
+* [ControlledOperation](ControlledOperation.md)
+    * **Flow**
+
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [rate](rate.md) | 0..1 <br/> [Quantity](Quantity.md) | Volumetric or linear flow rate of the electrolyte | `{value: 10, unit: ml / min}` |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [control](control.md) | 0..1 <br/> [Control](Control.md) | How the operation was controlled |  |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [MassTransport](MassTransport.md) | [flow](flow.md) | range | [Flow](Flow.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/Flow |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/Flow |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Flow
+description: Forced flow of the electrolyte.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+is_a: ControlledOperation
+attributes:
+  rate:
+    name: rate
+    description: Volumetric or linear flow rate of the electrolyte.
+    examples:
+    - value: '{value: 10, unit: ml / min}'
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    domain_of:
+    - Rotation
+    - Flow
+    - Stirring
+    range: Quantity
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Flow
+description: Forced flow of the electrolyte.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+is_a: ControlledOperation
+attributes:
+  rate:
+    name: rate
+    description: Volumetric or linear flow rate of the electrolyte.
+    examples:
+    - value: '{value: 10, unit: ml / min}'
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    owner: Flow
+    domain_of:
+    - Rotation
+    - Flow
+    - Stirring
+    range: Quantity
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: Flow
+    domain_of:
+    - MinimumEchemdb
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - FigureDescription
+    - Software
+    - DataField
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    range: string
+  control:
+    name: control
+    description: How the operation was controlled.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    owner: Flow
+    domain_of:
+    - ControlledQuantity
+    - ControlledOperation
+    range: Control
+    inlined: true
+
+```
+</details>

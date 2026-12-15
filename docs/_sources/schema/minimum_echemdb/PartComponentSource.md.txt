@@ -1,0 +1,301 @@
+# Class: PartComponentSource 
+
+
+_Information about the source and supplier of a component of a part._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/PartComponentSource](https://echemdb.github.io/metadata-schema/minimum_echemdb/PartComponentSource)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class PartComponentSource
+    click PartComponentSource href "../PartComponentSource/"
+      PartComponentSource : comment
+        
+      PartComponentSource : lot
+        
+      PartComponentSource : manufacturer
+        
+      PartComponentSource : model
+        
+      PartComponentSource : supplier
+        
+      PartComponentSource : url
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [manufacturer](manufacturer.md) | 0..1 <br/> [String](String.md) | Name of the manufacturer | `Chemours` |
+| [supplier](supplier.md) | 0..1 <br/> [String](String.md) | Name of the supplier | `Chemicals & More Inc.` |
+| [model](model.md) | 0..1 <br/> [String](String.md) | Model, product or part number | `N117` |
+| [lot](lot.md) | 0..1 <br/> [String](String.md) | LOT or batch number | `LOT-2024-117` |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL to the product page or datasheet | `https://your-membrane-supplier.com/product/n117` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [PartComponent](PartComponent.md) | [source](source.md) | range | [PartComponentSource](PartComponentSource.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/PartComponentSource |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/PartComponentSource |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: PartComponentSource
+description: Information about the source and supplier of a component of a part.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+slots:
+- comment
+attributes:
+  manufacturer:
+    name: manufacturer
+    description: Name of the manufacturer.
+    examples:
+    - value: Chemours
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    - Instrumentation
+    range: string
+  supplier:
+    name: supplier
+    description: Name of the supplier.
+    examples:
+    - value: Chemicals & More Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    - Instrumentation
+    range: string
+  model:
+    name: model
+    description: Model, product or part number.
+    examples:
+    - value: N117
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - ElectrodeSource
+    - PartComponentSource
+    - Instrumentation
+    range: string
+  lot:
+    name: lot
+    description: LOT or batch number.
+    examples:
+    - value: LOT-2024-117
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    range: string
+  url:
+    name: url
+    description: URL to the product page or datasheet.
+    examples:
+    - value: https://your-membrane-supplier.com/product/n117
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    - Source
+    - Software
+    - Experimental
+    range: HttpUrl
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: PartComponentSource
+description: Information about the source and supplier of a component of a part.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+attributes:
+  manufacturer:
+    name: manufacturer
+    description: Name of the manufacturer.
+    examples:
+    - value: Chemours
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponentSource
+    domain_of:
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    - Instrumentation
+    range: string
+  supplier:
+    name: supplier
+    description: Name of the supplier.
+    examples:
+    - value: Chemicals & More Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponentSource
+    domain_of:
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    - Instrumentation
+    range: string
+  model:
+    name: model
+    description: Model, product or part number.
+    examples:
+    - value: N117
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponentSource
+    domain_of:
+    - ElectrodeSource
+    - PartComponentSource
+    - Instrumentation
+    range: string
+  lot:
+    name: lot
+    description: LOT or batch number.
+    examples:
+    - value: LOT-2024-117
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponentSource
+    domain_of:
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    range: string
+  url:
+    name: url
+    description: URL to the product page or datasheet.
+    examples:
+    - value: https://your-membrane-supplier.com/product/n117
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponentSource
+    domain_of:
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    - Source
+    - Software
+    - Experimental
+    range: HttpUrl
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: PartComponentSource
+    domain_of:
+    - MinimumEchemdb
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - FigureDescription
+    - Software
+    - DataField
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    range: string
+
+```
+</details>

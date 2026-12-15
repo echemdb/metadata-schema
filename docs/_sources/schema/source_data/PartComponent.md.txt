@@ -1,0 +1,305 @@
+# Class: PartComponent 
+
+
+_A component of a part, made of a single material._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/PartComponent](https://echemdb.github.io/metadata-schema/source_data/PartComponent)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class PartComponent
+    click PartComponent href "../PartComponent/"
+      PartComponent : comment
+        
+      PartComponent : description
+        
+      PartComponent : material
+        
+      PartComponent : name
+        
+      PartComponent : source
+        
+          
+    
+        
+        
+        PartComponent --> "0..1" PartComponentSource : source
+        click PartComponentSource href "../PartComponentSource/"
+    
+
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [name](name.md) | 0..1 <br/> [String](String.md) | Name of the component | `core`,  `coating` |
+| [material](material.md) | 0..1 <br/> [String](String.md) | Material of the component, as named in the source (not normalized) | `borosilicate glass`,  `Teflon`,  `Kel-F`,  `Viton` |
+| [description](description.md) | 0..1 <br/> [String](String.md) | Detailed description of the component | `Cation exchange membrane.` |
+| [source](source.md) | 0..1 <br/> [PartComponentSource](PartComponentSource.md) | Source and supplier information for the component |  |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Part](Part.md) | [components](components.md) | range | [PartComponent](PartComponent.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/source_data
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/PartComponent |
+| native | https://echemdb.github.io/metadata-schema/source_data/PartComponent |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: PartComponent
+description: A component of a part, made of a single material.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+slots:
+- comment
+attributes:
+  name:
+    name: name
+    description: Name of the component.
+    examples:
+    - value: core
+    - value: coating
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Process
+    - Electrode
+    - Component
+    - Part
+    - PartComponent
+    - Instrumentation
+    - Software
+    - DataField
+    - FieldUnit
+    range: string
+  material:
+    name: material
+    description: Material of the component, as named in the source (not normalized).
+    examples:
+    - value: borosilicate glass
+    - value: Teflon
+    - value: Kel-F
+    - value: Viton
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Electrode
+    - PartComponent
+    range: string
+  description:
+    name: description
+    description: Detailed description of the component.
+    examples:
+    - value: Cation exchange membrane.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    - Control
+    - Experimental
+    - DataField
+    - FieldUnit
+    range: string
+  source:
+    name: source
+    description: Source and supplier information for the component.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - SourceData
+    - Electrode
+    - Component
+    - PartComponent
+    - ElectrochemicalCell
+    range: PartComponentSource
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: PartComponent
+description: A component of a part, made of a single material.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+attributes:
+  name:
+    name: name
+    description: Name of the component.
+    examples:
+    - value: core
+    - value: coating
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponent
+    domain_of:
+    - Process
+    - Electrode
+    - Component
+    - Part
+    - PartComponent
+    - Instrumentation
+    - Software
+    - DataField
+    - FieldUnit
+    range: string
+  material:
+    name: material
+    description: Material of the component, as named in the source (not normalized).
+    examples:
+    - value: borosilicate glass
+    - value: Teflon
+    - value: Kel-F
+    - value: Viton
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponent
+    domain_of:
+    - Electrode
+    - PartComponent
+    range: string
+  description:
+    name: description
+    description: Detailed description of the component.
+    examples:
+    - value: Cation exchange membrane.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponent
+    domain_of:
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    - Control
+    - Experimental
+    - DataField
+    - FieldUnit
+    range: string
+  source:
+    name: source
+    description: Source and supplier information for the component.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: PartComponent
+    domain_of:
+    - SourceData
+    - Electrode
+    - Component
+    - PartComponent
+    - ElectrochemicalCell
+    range: PartComponentSource
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: PartComponent
+    domain_of:
+    - SourceData
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - DataDescription
+    - Dialect
+    - FieldUnit
+    range: string
+
+```
+</details>

@@ -1,0 +1,177 @@
+# Slot: comment 
+
+
+_Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/comment](https://echemdb.github.io/metadata-schema/source_data/comment)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [SourceData](SourceData.md) | Metadata schema for source data files in echemdb, combining system descriptio... |  no  |
+| [Curation](Curation.md) | Details on the curation process of the data |  no  |
+| [Process](Process.md) | A person involved in the data curation process |  no  |
+| [Quantity](Quantity.md) | A physical quantity with a value, unit, and optional uncertainty |  no  |
+| [Uncertainty](Uncertainty.md) | Uncertainty information for a measured quantity |  no  |
+| [Purity](Purity.md) | Purity specifications of a chemical component |  no  |
+| [PreparationProcedure](PreparationProcedure.md) | Procedures and methods used to prepare an object, such as an electrode, a cel... |  no  |
+| [Electrode](Electrode.md) | An electrode used in the electrochemical cell, such as working, reference, co... |  no  |
+| [ElectrodeSource](ElectrodeSource.md) | Information about the source and supplier of the electrode |  no  |
+| [Shape](Shape.md) | Physical dimensions and shape of the electrode |  no  |
+| [Component](Component.md) | A chemical component of the electrolyte solution |  no  |
+| [ComponentSource](ComponentSource.md) | Information about the source and quality of the chemical component |  no  |
+| [Part](Part.md) | A functional part of an object, such as the cell body, an O-ring or a capilla... |  no  |
+| [PartComponent](PartComponent.md) | A component of a part, made of a single material |  no  |
+| [PartComponentSource](PartComponentSource.md) | Information about the source and supplier of a component of a part |  no  |
+| [Electrolyte](Electrolyte.md) | The properties and components of the electrolyte solution |  no  |
+| [ElectrolyteContainer](ElectrolyteContainer.md) | Vessels used to prepare or store the electrolyte before the measurement |  no  |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | Description of the electrochemical cell setup and configuration |  no  |
+| [ElectrochemicalCellSource](ElectrochemicalCellSource.md) | Source information for the electrochemical cell |  no  |
+| [ChemicalIdentifiers](ChemicalIdentifiers.md) | Standard chemical identifiers for unambiguous identification of compounds |  no  |
+| [Atmosphere](Atmosphere.md) | Atmospheric conditions and gas composition during the experiment |  no  |
+| [System](System.md) | Description of the experimental system including electrodes, electrolyte, and... |  no  |
+| [Source](Source.md) | Information about the source publication or dataset |  no  |
+| [Instrumentation](Instrumentation.md) | The instruments used to perform the experiment |  no  |
+| [OperationParameters](OperationParameters.md) | Parameters describing how the measurement was operated, such as thermal contr... |  no  |
+| [Control](Control.md) | How a parameter was actively controlled during the measurement, including a r... |  no  |
+| [ControlledOperation](ControlledOperation.md) | Base class for a controlled operation characterised by one or more quantities... |  no  |
+| [MassTransport](MassTransport.md) | Forced-convection modes inducing mass transport during the measurement |  no  |
+| [Experimental](Experimental.md) | Details about the configuration of the experimental setup |  no  |
+| [FigureDescription](FigureDescription.md) | Description of the data to a figure or plot including data type and measureme... |  no  |
+| [Software](Software.md) | Software used to create the data |  no  |
+| [DataField](DataField.md) | Description of a data field (column) compatible with frictionless table-schem... |  no  |
+| [DataDescription](DataDescription.md) | Description of the raw data file format, including CSV dialect, field mapping... |  no  |
+| [Dialect](Dialect.md) | CSV dialect specification describing the format of the source data file |  no  |
+| [FieldUnit](FieldUnit.md) | Unit specification for a data field, following astropy's string unit notation |  no  |
+| [ControlledQuantity](ControlledQuantity.md) | A physical quantity that was actively controlled by an instrument |  no  |
+| [Rotation](Rotation.md) | Rotation of a rotating (disc) electrode |  no  |
+| [Flow](Flow.md) | Forced flow of the electrolyte |  no  |
+| [Stirring](Stirring.md) | Stirring of the electrolyte |  no  |
+| [Ultrasound](Ultrasound.md) | Ultrasound applied to the electrolyte |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [SourceData](SourceData.md), [Curation](Curation.md), [Process](Process.md), [Quantity](Quantity.md), [Uncertainty](Uncertainty.md), [Purity](Purity.md), [PreparationProcedure](PreparationProcedure.md), [Electrode](Electrode.md), [ElectrodeSource](ElectrodeSource.md), [Shape](Shape.md), [Component](Component.md), [ComponentSource](ComponentSource.md), [Part](Part.md), [PartComponent](PartComponent.md), [PartComponentSource](PartComponentSource.md), [Electrolyte](Electrolyte.md), [ElectrolyteContainer](ElectrolyteContainer.md), [ElectrochemicalCell](ElectrochemicalCell.md), [ElectrochemicalCellSource](ElectrochemicalCellSource.md), [ChemicalIdentifiers](ChemicalIdentifiers.md), [Atmosphere](Atmosphere.md), [System](System.md), [Source](Source.md), [Instrumentation](Instrumentation.md), [OperationParameters](OperationParameters.md), [Control](Control.md), [ControlledOperation](ControlledOperation.md), [MassTransport](MassTransport.md), [Experimental](Experimental.md), [FigureDescription](FigureDescription.md), [Software](Software.md), [DataField](DataField.md), [DataDescription](DataDescription.md), [Dialect](Dialect.md), [FieldUnit](FieldUnit.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| The paper also describes procedure (ii). It does not say which one was used for this curve. |
+| The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier. |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/source_data
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/comment |
+| native | https://echemdb.github.io/metadata-schema/source_data/comment |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: comment
+description: Notes of the curator about the metadata of this object, such as open
+  points, information that the source leaves unclear, or assumptions made during curation.
+  It does not describe the object itself.
+examples:
+- value: The paper also describes procedure (ii). It does not say which one was used
+    for this curve.
+- value: The supplier is only given for the Pt(111) crystal. It is assumed that the
+    Ni(111) crystal is from the same supplier.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+rank: 1000
+domain_of:
+- SourceData
+- Curation
+- Process
+- Quantity
+- Uncertainty
+- Purity
+- PreparationProcedure
+- Electrode
+- ElectrodeSource
+- Shape
+- Component
+- ComponentSource
+- Part
+- PartComponent
+- PartComponentSource
+- Electrolyte
+- ElectrolyteContainer
+- ElectrochemicalCell
+- ElectrochemicalCellSource
+- ChemicalIdentifiers
+- Atmosphere
+- System
+- Source
+- Instrumentation
+- OperationParameters
+- Control
+- ControlledOperation
+- MassTransport
+- Experimental
+- FigureDescription
+- Software
+- DataField
+- DataDescription
+- Dialect
+- FieldUnit
+range: string
+
+```
+</details></div>

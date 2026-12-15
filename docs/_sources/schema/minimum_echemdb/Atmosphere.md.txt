@@ -1,0 +1,352 @@
+# Class: Atmosphere 
+
+
+_Atmospheric conditions and gas composition during the experiment._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/Atmosphere](https://echemdb.github.io/metadata-schema/minimum_echemdb/Atmosphere)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Atmosphere
+    click Atmosphere href "../Atmosphere/"
+      Atmosphere : comment
+        
+      Atmosphere : components
+        
+          
+    
+        
+        
+        Atmosphere --> "*" Component : components
+        click Component href "../Component/"
+    
+
+        
+      Atmosphere : description
+        
+      Atmosphere : totalOrganicCarbon
+        
+          
+    
+        
+        
+        Atmosphere --> "0..1" Quantity : totalOrganicCarbon
+        click Quantity href "../Quantity/"
+    
+
+        
+      Atmosphere : type
+        
+      Atmosphere : url
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [type](type.md) | 0..1 <br/> [String](String.md) | Type of atmospheric condition, such as inert (Ar saturated), ambient, UHV (ul... | `inert`,  `ambient`,  `UHV` |
+| [totalOrganicCarbon](totalOrganicCarbon.md) | 0..1 <br/> [Quantity](Quantity.md) | Total organic carbon content measurement in the atmosphere | `{value: 3, unit: ppb}` |
+| [components](components.md) | * <br/> [Component](Component.md) | Gas components present in the atmosphere |  |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL with further details on the atmospheric setup or control system | `https://doi.org/10.1234/atmosphere-protocol.2024` |
+| [description](description.md) | 0..1 <br/> [String](String.md) | Detailed description of the atmospheric conditions | `Argon purged for 30 minutes before measurement` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [System](System.md) | [atmosphere](atmosphere.md) | range | [Atmosphere](Atmosphere.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/Atmosphere |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/Atmosphere |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Atmosphere
+description: Atmospheric conditions and gas composition during the experiment.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+slots:
+- comment
+attributes:
+  type:
+    name: type
+    description: Type of atmospheric condition, such as inert (Ar saturated), ambient,
+      UHV (ultra high vacuum).
+    examples:
+    - value: inert
+    - value: ambient
+    - value: UHV
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - FigureDescription
+    - DataField
+    - Instrumentation
+    range: string
+  totalOrganicCarbon:
+    name: totalOrganicCarbon
+    description: Total organic carbon content measurement in the atmosphere.
+    examples:
+    - value: '{value: 3, unit: ppb}'
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    domain_of:
+    - Purity
+    - Atmosphere
+    range: Quantity
+    inlined: true
+  components:
+    name: components
+    description: Gas components present in the atmosphere.
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    domain_of:
+    - Part
+    - Electrolyte
+    - Atmosphere
+    range: Component
+    multivalued: true
+    inlined_as_list: true
+  url:
+    name: url
+    description: URL with further details on the atmospheric setup or control system.
+    examples:
+    - value: https://doi.org/10.1234/atmosphere-protocol.2024
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    domain_of:
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    - Source
+    - Software
+    - Experimental
+    range: HttpUrl
+  description:
+    name: description
+    description: Detailed description of the atmospheric conditions.
+    examples:
+    - value: Argon purged for 30 minutes before measurement
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    domain_of:
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    - DataField
+    - Control
+    - Experimental
+    range: string
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Atmosphere
+description: Atmospheric conditions and gas composition during the experiment.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+attributes:
+  type:
+    name: type
+    description: Type of atmospheric condition, such as inert (Ar saturated), ambient,
+      UHV (ultra high vacuum).
+    examples:
+    - value: inert
+    - value: ambient
+    - value: UHV
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    owner: Atmosphere
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - FigureDescription
+    - DataField
+    - Instrumentation
+    range: string
+  totalOrganicCarbon:
+    name: totalOrganicCarbon
+    description: Total organic carbon content measurement in the atmosphere.
+    examples:
+    - value: '{value: 3, unit: ppb}'
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    owner: Atmosphere
+    domain_of:
+    - Purity
+    - Atmosphere
+    range: Quantity
+    inlined: true
+  components:
+    name: components
+    description: Gas components present in the atmosphere.
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    owner: Atmosphere
+    domain_of:
+    - Part
+    - Electrolyte
+    - Atmosphere
+    range: Component
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  url:
+    name: url
+    description: URL with further details on the atmospheric setup or control system.
+    examples:
+    - value: https://doi.org/10.1234/atmosphere-protocol.2024
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    owner: Atmosphere
+    domain_of:
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    - Source
+    - Software
+    - Experimental
+    range: HttpUrl
+  description:
+    name: description
+    description: Detailed description of the atmospheric conditions.
+    examples:
+    - value: Argon purged for 30 minutes before measurement
+    from_schema: https://echemdb.github.io/metadata-schema/system/atmosphere
+    owner: Atmosphere
+    domain_of:
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    - DataField
+    - Control
+    - Experimental
+    range: string
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: Atmosphere
+    domain_of:
+    - MinimumEchemdb
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - FigureDescription
+    - Software
+    - DataField
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    range: string
+
+```
+</details>

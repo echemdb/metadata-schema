@@ -1,0 +1,333 @@
+# Class: Instrumentation 
+
+
+_The instruments used to perform the experiment._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/echemdb_package/Instrumentation](https://echemdb.github.io/metadata-schema/echemdb_package/Instrumentation)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Instrumentation
+    click Instrumentation href "../Instrumentation/"
+      Instrumentation : comment
+        
+      Instrumentation : manufacturer
+        
+      Instrumentation : model
+        
+      Instrumentation : name
+        
+      Instrumentation : supplier
+        
+      Instrumentation : type
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [type](type.md) | 0..1 <br/> [String](String.md) | Type or category of instrument | `potentiostat`,  `rotator`,  `mass spectrometer` |
+| [manufacturer](manufacturer.md) | 0..1 <br/> [String](String.md) | Manufacturer of the instrument | `Awesome Supplier Inc.` |
+| [name](name.md) | 1 <br/> [String](String.md) | Name or identifier of the instrument | `Poti05` |
+| [model](model.md) | 0..1 <br/> [String](String.md) | Model number or designation | `P302NX5` |
+| [supplier](supplier.md) | 0..1 <br/> [String](String.md) | Supplier of the instrument | `Awesome Supplier Inc.` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Experimental](Experimental.md) | [instrumentation](instrumentation.md) | range | [Instrumentation](Instrumentation.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/echemdb_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/echemdb_package/Instrumentation |
+| native | https://echemdb.github.io/metadata-schema/echemdb_package/Instrumentation |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Instrumentation
+description: The instruments used to perform the experiment.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+slots:
+- comment
+attributes:
+  type:
+    name: type
+    description: Type or category of instrument.
+    examples:
+    - value: potentiostat
+    - value: rotator
+    - value: mass spectrometer
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    domain_of:
+    - Instrumentation
+    - Uncertainty
+    - FigureDescription
+    - DataField
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    range: string
+  manufacturer:
+    name: manufacturer
+    description: Manufacturer of the instrument.
+    examples:
+    - value: Awesome Supplier Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    domain_of:
+    - Instrumentation
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    range: string
+  name:
+    name: name
+    description: Name or identifier of the instrument.
+    examples:
+    - value: Poti05
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    identifier: true
+    domain_of:
+    - Process
+    - Instrumentation
+    - Software
+    - DataField
+    - Electrode
+    - Component
+    - Part
+    - PartComponent
+    range: string
+    required: true
+  model:
+    name: model
+    description: Model number or designation.
+    examples:
+    - value: P302NX5
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    domain_of:
+    - Instrumentation
+    - ElectrodeSource
+    - PartComponentSource
+    range: string
+  supplier:
+    name: supplier
+    description: Supplier of the instrument.
+    examples:
+    - value: Awesome Supplier Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    domain_of:
+    - Instrumentation
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    range: string
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Instrumentation
+description: The instruments used to perform the experiment.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+attributes:
+  type:
+    name: type
+    description: Type or category of instrument.
+    examples:
+    - value: potentiostat
+    - value: rotator
+    - value: mass spectrometer
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    owner: Instrumentation
+    domain_of:
+    - Instrumentation
+    - Uncertainty
+    - FigureDescription
+    - DataField
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    range: string
+  manufacturer:
+    name: manufacturer
+    description: Manufacturer of the instrument.
+    examples:
+    - value: Awesome Supplier Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    owner: Instrumentation
+    domain_of:
+    - Instrumentation
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    range: string
+  name:
+    name: name
+    description: Name or identifier of the instrument.
+    examples:
+    - value: Poti05
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    identifier: true
+    owner: Instrumentation
+    domain_of:
+    - Process
+    - Instrumentation
+    - Software
+    - DataField
+    - Electrode
+    - Component
+    - Part
+    - PartComponent
+    range: string
+    required: true
+  model:
+    name: model
+    description: Model number or designation.
+    examples:
+    - value: P302NX5
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    owner: Instrumentation
+    domain_of:
+    - Instrumentation
+    - ElectrodeSource
+    - PartComponentSource
+    range: string
+  supplier:
+    name: supplier
+    description: Supplier of the instrument.
+    examples:
+    - value: Awesome Supplier Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/instrumentation
+    rank: 1000
+    owner: Instrumentation
+    domain_of:
+    - Instrumentation
+    - ElectrodeSource
+    - ComponentSource
+    - PartComponentSource
+    range: string
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: Instrumentation
+    domain_of:
+    - EchemdbMetadata
+    - Curation
+    - Process
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    range: string
+
+```
+</details>

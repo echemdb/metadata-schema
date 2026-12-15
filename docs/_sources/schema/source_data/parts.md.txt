@@ -1,0 +1,76 @@
+# Slot: parts 
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/parts](https://echemdb.github.io/metadata-schema/source_data/parts)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [ElectrolyteContainer](ElectrolyteContainer.md) | Vessels used to prepare or store the electrolyte before the measurement |  no  |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | Description of the electrochemical cell setup and configuration |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [ElectrolyteContainer](ElectrolyteContainer.md), [ElectrochemicalCell](ElectrochemicalCell.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/parts |
+| native | https://echemdb.github.io/metadata-schema/source_data/parts |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: parts
+domain_of:
+- ElectrolyteContainer
+- ElectrochemicalCell
+range: string
+
+```
+</details></div>

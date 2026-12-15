@@ -1,0 +1,239 @@
+# Class: ElectrolyteContainer 
+
+
+_Vessels used to prepare or store the electrolyte before the measurement. A reservoir that is part of the cell system, such as in a flow cell, is a part of the electrochemical cell instead._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/svgdigitizer/ElectrolyteContainer](https://echemdb.github.io/metadata-schema/svgdigitizer/ElectrolyteContainer)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class ElectrolyteContainer
+    click ElectrolyteContainer href "../ElectrolyteContainer/"
+      ElectrolyteContainer : comment
+        
+      ElectrolyteContainer : description
+        
+      ElectrolyteContainer : parts
+        
+          
+    
+        
+        
+        ElectrolyteContainer --> "*" Part : parts
+        click Part href "../Part/"
+    
+
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [description](description.md) | 0..1 <br/> [String](String.md) | The vessels in which the supplying electrolyte was prepared or stored before ... | `Prepared in a volumetric flask and stored in a bottle.` |
+| [parts](parts.md) | * <br/> [Part](Part.md) | Vessels in which the electrolyte was prepared or stored, each with the materi... |  |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Electrolyte](Electrolyte.md) | [electrolyteContainer](electrolyteContainer.md) | range | [ElectrolyteContainer](ElectrolyteContainer.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/svgdigitizer/ElectrolyteContainer |
+| native | https://echemdb.github.io/metadata-schema/svgdigitizer/ElectrolyteContainer |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: ElectrolyteContainer
+description: Vessels used to prepare or store the electrolyte before the measurement.
+  A reservoir that is part of the cell system, such as in a flow cell, is a part of
+  the electrochemical cell instead.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+slots:
+- comment
+attributes:
+  description:
+    name: description
+    description: The vessels in which the supplying electrolyte was prepared or stored
+      before the measurement.
+    examples:
+    - value: Prepared in a volumetric flask and stored in a bottle.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    domain_of:
+    - Control
+    - Experimental
+    - DataField
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    range: string
+  parts:
+    name: parts
+    description: Vessels in which the electrolyte was prepared or stored, each with
+      the materials it is made of.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    rank: 1000
+    domain_of:
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    range: Part
+    multivalued: true
+    inlined_as_list: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: ElectrolyteContainer
+description: Vessels used to prepare or store the electrolyte before the measurement.
+  A reservoir that is part of the cell system, such as in a flow cell, is a part of
+  the electrochemical cell instead.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+attributes:
+  description:
+    name: description
+    description: The vessels in which the supplying electrolyte was prepared or stored
+      before the measurement.
+    examples:
+    - value: Prepared in a volumetric flask and stored in a bottle.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    owner: ElectrolyteContainer
+    domain_of:
+    - Control
+    - Experimental
+    - DataField
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    range: string
+  parts:
+    name: parts
+    description: Vessels in which the electrolyte was prepared or stored, each with
+      the materials it is made of.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrolyte
+    rank: 1000
+    owner: ElectrolyteContainer
+    domain_of:
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    range: Part
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+    rank: 1000
+    owner: ElectrolyteContainer
+    domain_of:
+    - Svgdigitizer
+    - Curation
+    - Process
+    - Eln
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Project
+    - Source
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    range: string
+
+```
+</details>

@@ -1,0 +1,227 @@
+# Class: PreparationProcedure 
+
+
+_Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/echemdb_package/PreparationProcedure](https://echemdb.github.io/metadata-schema/echemdb_package/PreparationProcedure)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class PreparationProcedure
+    click PreparationProcedure href "../PreparationProcedure/"
+      PreparationProcedure : comment
+        
+      PreparationProcedure : steps
+        
+      PreparationProcedure : url
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL to detailed preparation protocol or procedure, such as an article DOI | `https://doi.org/10.1234/preparation.2024` |
+| [steps](steps.md) | * <br/> [String](String.md) | Steps of the preparation procedure, in the order in which they were performed | `['Polished with 0.05 um alumina', 'Rinsed with ultrapure water']` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Electrode](Electrode.md) | [preparationProcedure](preparationProcedure.md) | range | [PreparationProcedure](PreparationProcedure.md) |
+| [Electrolyte](Electrolyte.md) | [preparationProcedure](preparationProcedure.md) | range | [PreparationProcedure](PreparationProcedure.md) |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | [preparationProcedure](preparationProcedure.md) | range | [PreparationProcedure](PreparationProcedure.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/echemdb_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/echemdb_package/PreparationProcedure |
+| native | https://echemdb.github.io/metadata-schema/echemdb_package/PreparationProcedure |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: PreparationProcedure
+description: Procedures and methods used to prepare an object, such as an electrode,
+  a cell, or an electrolyte, before the measurement.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+slots:
+- comment
+attributes:
+  url:
+    name: url
+    description: URL to detailed preparation protocol or procedure, such as an article
+      DOI.
+    examples:
+    - value: https://doi.org/10.1234/preparation.2024
+    from_schema: https://echemdb.github.io/metadata-schema/general/preparation_procedure
+    domain_of:
+    - Experimental
+    - Software
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    - Source
+    range: HttpUrl
+  steps:
+    name: steps
+    description: Steps of the preparation procedure, in the order in which they were
+      performed.
+    examples:
+    - value: '[''Polished with 0.05 um alumina'', ''Rinsed with ultrapure water'']'
+    from_schema: https://echemdb.github.io/metadata-schema/general/preparation_procedure
+    rank: 1000
+    domain_of:
+    - PreparationProcedure
+    range: string
+    multivalued: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: PreparationProcedure
+description: Procedures and methods used to prepare an object, such as an electrode,
+  a cell, or an electrolyte, before the measurement.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+attributes:
+  url:
+    name: url
+    description: URL to detailed preparation protocol or procedure, such as an article
+      DOI.
+    examples:
+    - value: https://doi.org/10.1234/preparation.2024
+    from_schema: https://echemdb.github.io/metadata-schema/general/preparation_procedure
+    owner: PreparationProcedure
+    domain_of:
+    - Experimental
+    - Software
+    - Purity
+    - PreparationProcedure
+    - ElectrodeSource
+    - PartComponentSource
+    - ElectrochemicalCellSource
+    - Atmosphere
+    - Source
+    range: HttpUrl
+  steps:
+    name: steps
+    description: Steps of the preparation procedure, in the order in which they were
+      performed.
+    examples:
+    - value: '[''Polished with 0.05 um alumina'', ''Rinsed with ultrapure water'']'
+    from_schema: https://echemdb.github.io/metadata-schema/general/preparation_procedure
+    rank: 1000
+    owner: PreparationProcedure
+    domain_of:
+    - PreparationProcedure
+    range: string
+    multivalued: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: PreparationProcedure
+    domain_of:
+    - EchemdbMetadata
+    - Curation
+    - Process
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    range: string
+
+```
+</details>

@@ -1,0 +1,322 @@
+# Class: Uncertainty 
+
+
+_Uncertainty information for a measured quantity._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/Uncertainty](https://echemdb.github.io/metadata-schema/source_data/Uncertainty)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Uncertainty
+    click Uncertainty href "../Uncertainty/"
+      Uncertainty : comment
+        
+      Uncertainty : negativeValue
+        
+      Uncertainty : positiveValue
+        
+      Uncertainty : type
+        
+          
+    
+        
+        
+        Uncertainty --> "0..1" UncertaintyType : type
+        click UncertaintyType href "../UncertaintyType/"
+    
+
+        
+      Uncertainty : unit
+        
+      Uncertainty : value
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [value](value.md) | 0..1 <br/> [Float](Float.md) | Symmetric uncertainty value (±) | `0.01` |
+| [unit](unit.md) | 0..1 <br/> [String](String.md) | Unit of the uncertainty value, following astropy's string notation | `mol / l` |
+| [positiveValue](positiveValue.md) | 0..1 <br/> [Float](Float.md) | Upper bound (+) for asymmetric uncertainties | `0.02` |
+| [negativeValue](negativeValue.md) | 0..1 <br/> [Float](Float.md) | Lower bound (-) for asymmetric uncertainties | `0.01` |
+| [type](type.md) | 0..1 <br/> [UncertaintyType](UncertaintyType.md) | Type of uncertainty (absolute or relative) | `absolute`,  `relative` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Quantity](Quantity.md) | [uncertainty](uncertainty.md) | range | [Uncertainty](Uncertainty.md) |
+| [ControlledQuantity](ControlledQuantity.md) | [uncertainty](uncertainty.md) | range | [Uncertainty](Uncertainty.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/source_data
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/Uncertainty |
+| native | https://echemdb.github.io/metadata-schema/source_data/Uncertainty |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Uncertainty
+description: Uncertainty information for a measured quantity.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+slots:
+- comment
+attributes:
+  value:
+    name: value
+    description: Symmetric uncertainty value (±).
+    examples:
+    - value: '0.01'
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    domain_of:
+    - Quantity
+    - Uncertainty
+    - Purity
+    range: float
+  unit:
+    name: unit
+    description: Unit of the uncertainty value, following astropy's string notation.
+      Use an empty string for dimensionless quantities.
+    examples:
+    - value: mol / l
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    domain_of:
+    - Quantity
+    - Uncertainty
+    - Purity
+    - DataField
+    - FieldUnit
+    range: string
+  positiveValue:
+    name: positiveValue
+    description: Upper bound (+) for asymmetric uncertainties.
+    examples:
+    - value: '0.02'
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    rank: 1000
+    domain_of:
+    - Uncertainty
+    range: float
+  negativeValue:
+    name: negativeValue
+    description: Lower bound (-) for asymmetric uncertainties.
+    examples:
+    - value: '0.01'
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    rank: 1000
+    domain_of:
+    - Uncertainty
+    range: float
+  type:
+    name: type
+    description: Type of uncertainty (absolute or relative).
+    examples:
+    - value: absolute
+    - value: relative
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    rank: 1000
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - Instrumentation
+    - FigureDescription
+    - DataField
+    range: UncertaintyType
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Uncertainty
+description: Uncertainty information for a measured quantity.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+attributes:
+  value:
+    name: value
+    description: Symmetric uncertainty value (±).
+    examples:
+    - value: '0.01'
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    owner: Uncertainty
+    domain_of:
+    - Quantity
+    - Uncertainty
+    - Purity
+    range: float
+  unit:
+    name: unit
+    description: Unit of the uncertainty value, following astropy's string notation.
+      Use an empty string for dimensionless quantities.
+    examples:
+    - value: mol / l
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    owner: Uncertainty
+    domain_of:
+    - Quantity
+    - Uncertainty
+    - Purity
+    - DataField
+    - FieldUnit
+    range: string
+  positiveValue:
+    name: positiveValue
+    description: Upper bound (+) for asymmetric uncertainties.
+    examples:
+    - value: '0.02'
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    rank: 1000
+    owner: Uncertainty
+    domain_of:
+    - Uncertainty
+    range: float
+  negativeValue:
+    name: negativeValue
+    description: Lower bound (-) for asymmetric uncertainties.
+    examples:
+    - value: '0.01'
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    rank: 1000
+    owner: Uncertainty
+    domain_of:
+    - Uncertainty
+    range: float
+  type:
+    name: type
+    description: Type of uncertainty (absolute or relative).
+    examples:
+    - value: absolute
+    - value: relative
+    from_schema: https://echemdb.github.io/metadata-schema/general/quantity
+    rank: 1000
+    owner: Uncertainty
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - Instrumentation
+    - FigureDescription
+    - DataField
+    range: UncertaintyType
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: Uncertainty
+    domain_of:
+    - SourceData
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - ElectrodeSource
+    - Shape
+    - Component
+    - ComponentSource
+    - Part
+    - PartComponent
+    - PartComponentSource
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ElectrochemicalCellSource
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - DataDescription
+    - Dialect
+    - FieldUnit
+    range: string
+
+```
+</details>

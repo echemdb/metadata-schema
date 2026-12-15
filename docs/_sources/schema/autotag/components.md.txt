@@ -1,0 +1,78 @@
+# Slot: components 
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/autotag/components](https://echemdb.github.io/metadata-schema/autotag/components)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [Part](Part.md) | A functional part of an object, such as the cell body, an O-ring or a capilla... |  no  |
+| [Electrolyte](Electrolyte.md) | The properties and components of the electrolyte solution |  no  |
+| [Atmosphere](Atmosphere.md) | Atmospheric conditions and gas composition during the experiment |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [Part](Part.md), [Electrolyte](Electrolyte.md), [Atmosphere](Atmosphere.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/autotag/components |
+| native | https://echemdb.github.io/metadata-schema/autotag/components |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: components
+domain_of:
+- Part
+- Electrolyte
+- Atmosphere
+range: string
+
+```
+</details></div>
