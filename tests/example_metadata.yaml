@@ -15,13 +15,13 @@ system:
   type: electrochemical
   electrolyte:
     type: aqueous # required: aqueous = aq, non-aqueous=naq, solid=s, gas=g
-    components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and water. Often the electrolyte is purged with a gas, which should also be added as component
+    components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and H2O. Often the electrolyte is purged with a gas, which should also be added as component
       - name: NaCl # can be trivia name, sum formula, etc
         concentration:
           value: 0.1
           unit: mol / l # [mol / l, mmol / l, umol / l, g / kg, ...] Do not use M for molar. Use the string repesentation of units from astropy. https://docs.astropy.org/en/stable/units/index.html
         type: salt #
-      - name: water # default solvent for aqueous electrolytes
+      - name: H2O # default solvent for aqueous electrolytes
         type: solvent
         proportion:
           value: 100
