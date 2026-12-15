@@ -34,6 +34,7 @@ from mdstools.schema.migrations import (
     UNRELEASED,
     Migration,
     _cleaning_procedure_to_preparation_procedure,
+    _preparation_description_to_steps,
 )
 from mdstools.schema.validator import validate_metadata
 
@@ -127,12 +128,15 @@ def test_fixture_fails_current_schema_but_validates_after_migration(monkeypatch)
     # steps are skipped for concrete targets until a release stamps them).
     monkeypatch.setattr(
         "mdstools.schema.migrate.MIGRATIONS",
-        [Migration("0.9.0", "cell", _cleaning_procedure_to_preparation_procedure)],
+        [
+            Migration("0.9.0", "cell", _cleaning_procedure_to_preparation_procedure),
+            Migration("0.10.0", "steps", _preparation_description_to_steps),
+        ],
     )
-    migrated = MetadataMigrator(data, "0.9.0").migrated()
+    migrated = MetadataMigrator(data, "0.10.0").migrated()
 
     cell = migrated["system"]["electrochemicalCell"]
     assert "cleaningProcedure" not in cell
-    assert cell["preparationProcedure"] == {"description": [TEXT]}
-    assert migrated["echemdbSchemaVersion"] == "0.9.0"
+    assert cell["preparationProcedure"] == {"steps": [TEXT]}
+    assert migrated["echemdbSchemaVersion"] == "0.10.0"
     validate_metadata(migrated, SCHEMA)

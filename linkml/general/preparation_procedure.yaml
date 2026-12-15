@@ -24,9 +24,9 @@ classes:
         description: URL to detailed preparation protocol or procedure, such as an article DOI.
         examples:
           - value: "https://doi.org/10.1234/preparation.2024"
-      description:
+      steps:
         range: string
-        description: Step-by-step description of preparation procedure.
+        description: Steps of the preparation procedure, in the order in which they were performed.
         multivalued: true
         examples:
-          - value: "Polished with 0.05 um alumina, rinsed with ultrapure water"
+          - value: "['Polished with 0.05 um alumina', 'Rinsed with ultrapure water']"

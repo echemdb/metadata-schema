@@ -1498,8 +1498,8 @@
             "null"
           ]
         },
-        "description": {
-          "description": "Step-by-step description of preparation procedure.",
+        "steps": {
+          "description": "Steps of the preparation procedure, in the order in which they were performed.",
           "items": {
             "type": "string"
           },
