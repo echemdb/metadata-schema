@@ -112,7 +112,7 @@ system:
           - name: borosilicate glass
             type: flask
             comment: some comment
-    components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and water. Often the electrolyte is purged with a gas, which should also be added as component
+    components: # create as many components as necessary. A simple electrolyte consists of two components, i.e., H2SO4 and H2O. Often the electrolyte is purged with a gas, which should also be added as component
       - name: Name # This is a standard component entry. Some entries are related to certain types of components.
         concentration:
           value: 1
@@ -158,7 +158,7 @@ system:
           lot: '654654'
         purity:
           grade: 5N
-      - name: water
+      - name: H2O
         type: solvent
         proportion:
           value: 50
