@@ -1,0 +1,114 @@
+id: https://echemdb.github.io/metadata-schema/general/part
+name: part
+description: Parts of a physical object, such as a cell or an electrolyte container, and the materials they are made of.
+
+prefixes:
+  echemdb: https://echemdb.github.io/metadata-schema/
+  linkml: https://w3id.org/linkml/
+
+imports:
+  - linkml:types
+  - ./url
+  - ./comment
+
+default_range: string
+
+classes:
+  Part:
+    description: >-
+      A functional part of an object, such as the cell body, an O-ring or a capillary of a cell,
+      or a flask in which the electrolyte was prepared. A part consists of one or more components,
+      one for each material.
+    slots:
+      - comment
+    attributes:
+      name:
+        range: string
+        required: true
+        description: Name of the part, preferably as used in the source.
+        examples:
+          - value: "cell body"
+          - value: "O-ring"
+          - value: "Luggin capillary"
+      type:
+        range: string
+        description: >-
+          Generic category of the part, which makes parts comparable across sources.
+          Typical values: vessel, seal, capillary, tubing, reservoir, gas inlet, holder, frit,
+          membrane, window, flask, bottle.
+        examples:
+          - value: "vessel"
+          - value: "seal"
+          - value: "capillary"
+      description:
+        range: string
+        description: Detailed description of the part, such as its function or dimensions.
+        examples:
+          - value: "Seals the cell body against the working electrode."
+      components:
+        range: PartComponent
+        description: >-
+          Components of the part, one for each material. A part made of a single material has one
+          component, a Teflon-covered Viton O-ring has two.
+        multivalued: true
+        inlined_as_list: true
+
+  PartComponent:
+    description: A component of a part, made of a single material.
+    slots:
+      - comment
+    attributes:
+      name:
+        range: string
+        description: Name of the component.
+        examples:
+          - value: "core"
+          - value: "coating"
+      material:
+        range: string
+        description: Material of the component, as named in the source (not normalized).
+        examples:
+          - value: "borosilicate glass"
+          - value: "Teflon"
+          - value: "Kel-F"
+          - value: "Viton"
+      description:
+        range: string
+        description: Detailed description of the component.
+        examples:
+          - value: "Cation exchange membrane."
+      source:
+        range: PartComponentSource
+        description: Source and supplier information for the component.
+        inlined: true
+
+  PartComponentSource:
+    description: Information about the source and supplier of a component of a part.
+    slots:
+      - comment
+    attributes:
+      manufacturer:
+        range: string
+        description: Name of the manufacturer.
+        examples:
+          - value: "Chemours"
+      supplier:
+        range: string
+        description: Name of the supplier.
+        examples:
+          - value: "Chemicals & More Inc."
+      model:
+        range: string
+        description: Model, product or part number.
+        examples:
+          - value: "N117"
+      lot:
+        range: string
+        description: LOT or batch number.
+        examples:
+          - value: "LOT-2024-117"
+      url:
+        range: HttpUrl
+        description: URL to the product page or datasheet.
+        examples:
+          - value: "https://your-membrane-supplier.com/product/n117"

@@ -1,0 +1,74 @@
+# Fixture: minimum_echemdb metadata in the 0.9.x layout, i.e. with the flat
+# `system.electrochemicalCell.components` list (`name`, `part`, `description`)
+# and the `system.electrolyte.electrolyteContainer.components` list (`name`,
+# `type`). It fails validation against the current schema and must validate
+# after the migration converts the cell components to `parts` and the container
+# components to `components` with a `material`.
+echemdbSchemaVersion: 0.9.1
+curation:
+  process:
+    - role: curator
+      name: Albert Engstfeld
+      orcid: https://orcid.org/0000-0002-9686-3948
+system:
+  type: electrochemical
+  electrolyte:
+    type: aqueous
+    electrolyteContainer:
+      description: Glass flask.
+      components: # old layout, converted by the migration
+        - name: borosilicate glass
+          type: flask
+    components:
+      - name: NaCl
+        concentration:
+          value: 0.1
+          unit: mol / l
+        type: salt
+      - name: water
+        type: solvent
+        proportion:
+          value: 100
+          unit: volume percent
+  electrodes:
+    - name: RE
+      function: reference electrode
+      redoxSystem: RHE
+      material: Pt
+      type: wire
+    - name: WE
+      function: working electrode
+      type: single crystal
+      material: Ni
+      crystallographicOrientation: "111"
+  electrochemicalCell:
+    type: flow cell attached to UHV system
+    components: # old layout, converted by the migration
+      - name: cell body
+        part: vessel
+        description: Kel-F hanging meniscus cell body.
+      - name: glass
+        part: cell
+    source:
+      url: https://doi.org/10.1002/chem.201803418
+source:
+  citationKey: engstfeld_2018_polycrystalline_17743
+  url: https://doi.org/10.1002/chem.201803418
+  figure: 4b
+  curve: blue
+  techniques:
+    - XPS
+    - STM
+experimental:
+  tags:
+    - BCV
+  operationParameters:
+    temperature:
+      value: 298.15
+      unit: K
+figureDescription:
+  type: raw
+  measurementType: CV
+  scanRate:
+    value: 50
+    unit: mV / s
