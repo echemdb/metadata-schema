@@ -29,4 +29,4 @@ classes:
         description: Step-by-step description of preparation procedure.
         multivalued: true
         examples:
-          - value: "Polished with 0.05 um alumina, rinsed with ultrapure water"
+          - value: "['Polished with 0.05 um alumina', 'Rinsed with ultrapure water']"

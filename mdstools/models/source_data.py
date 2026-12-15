@@ -977,8 +977,8 @@ class PreparationProcedure(ConfiguredBaseModel):
                 ],
                 "examples": [
                     {
-                        "value": "Polished with 0.05 um alumina, rinsed with ultrapure "
-                        "water"
+                        "value": "['Polished with 0.05 um alumina', 'Rinsed with "
+                        "ultrapure water']"
                     }
                 ],
             }
