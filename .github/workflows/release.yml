@@ -12,7 +12,15 @@ jobs:
     steps:
       - name: checkout
         uses: actions/checkout@v7
+      # rever/LATEST is not committed, so the notes are taken from the ChangeLog.
+      - name: Extract release notes from ChangeLog
+        run: |
+          tr -d '\r' < ChangeLog | awk -v v="v$GITHUB_REF_NAME" '
+            $0 == v { found = 1; getline; next }
+            /^v[0-9]+\.[0-9]+\.[0-9]+$/ { found = 0 }
+            found' > release-notes.md
+          test -s release-notes.md
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
-          body_path: rever/LATEST
+          body_path: release-notes.md
