@@ -8,7 +8,7 @@ prefixes:
 
 imports:
   - linkml:types
-  - ./general/url
+  - ./general/references
   - ./experimental/instrumentation
   - ./experimental/operation
   - ./general/comment
@@ -20,6 +20,16 @@ classes:
     description: Details about the configuration of the experimental setup.
     slots:
       - comment
+      - references
+    slot_usage:
+      references:
+        description: >-
+          Publications that describe the experimental setup or the measurement procedure, in the
+          order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work
+          has a DOI. Works without a URL are named in the comment. An electronic lab notebook entry
+          belongs to eln.
+        examples:
+          - value: "['https://doi.org/10.1016/0039-6028(85)90985-9']"
     attributes:
       tags:
         range: string
@@ -30,11 +40,6 @@ classes:
           - value: "ORR"
           - value: "COOR"
           - value: "FAOR"
-      url:
-        range: HttpUrl
-        description: URL to related documentation, publication (DOI), or ELN entry.
-        examples:
-          - value: "https://doi.org/10.1234/experiment.2024"
       instrumentation:
         range: Instrumentation
         description: Instruments and equipment used in the experiment.

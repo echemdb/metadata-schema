@@ -1,0 +1,25 @@
+id: https://echemdb.github.io/metadata-schema/general/references
+name: references
+description: Shared slot for the publications that describe an object.
+
+prefixes:
+  echemdb: https://echemdb.github.io/metadata-schema/
+  linkml: https://w3id.org/linkml/
+
+imports:
+  - linkml:types
+  - ./url
+
+default_range: string
+
+slots:
+  references:
+    range: HttpUrl
+    multivalued: true
+    description: >-
+      Publications that describe this object, such as the article that introduced a
+      preparation procedure or a cell design, in the order the source cites them.
+      Give each as a DOI URL (https://doi.org/...) where the work has a DOI.
+      Works without a URL are named in the comment.
+    examples:
+      - value: "['https://doi.org/10.1002/chem.201803418', 'https://doi.org/10.1016/0039-6028(85)90985-9']"

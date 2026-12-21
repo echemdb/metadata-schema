@@ -12,6 +12,7 @@ imports:
   - ../general/preparation_procedure
   - ../general/part
   - ../general/comment
+  - ../general/references
 
 default_range: string
 
@@ -57,12 +58,21 @@ classes:
     description: Source information for the electrochemical cell.
     slots:
       - comment
+      - references
+    slot_usage:
+      references:
+        description: >-
+          Publications that describe the cell, in the order the source cites them.
+          Give each as a DOI URL (https://doi.org/...) where the work has a DOI.
+          Works without a URL are named in the comment. The product page of a commercial
+          cell belongs to url.
+        examples:
+          - value: "['https://doi.org/10.1002/chem.201803418']"
     attributes:
       url:
         range: HttpUrl
         description: >-
-          URL of the publication that describes the cell, preferably as a DOI link, or of the
-          product page or technical documentation of a commercial cell.
+          URL of the product page or technical documentation of a commercial cell.
+          Publications that describe the cell belong to references.
         examples:
-          - value: "https://doi.org/10.1002/chem.201803418"
           - value: "https://your-cell-supplier.com/product/h-cell"

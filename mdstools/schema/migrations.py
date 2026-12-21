@@ -29,6 +29,7 @@ concrete target version permanently as the migration history grows.
 #  along with mdstools. If not, see <https://www.gnu.org/licenses/>.
 # ********************************************************************
 
+import re
 from copy import deepcopy
 from dataclasses import dataclass
 from typing import Callable
@@ -320,6 +321,118 @@ def _preparation_description_to_steps(data: dict) -> dict:
     return result
 
 
+def _is_doi_url(url) -> bool:
+    r"""Return whether ``url`` is a DOI URL, i.e., points to ``doi.org``.
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _is_doi_url
+        >>> _is_doi_url("https://doi.org/10.1002/chem.201803418")
+        True
+        >>> _is_doi_url("http://dx.doi.org/10.1002/chem.201803418")
+        True
+        >>> _is_doi_url("https://your-cell-supplier.com/product/h-cell")
+        False
+
+    """
+    return (
+        isinstance(url, str)
+        and re.match(r"^https?://(dx\.)?doi\.org/", url) is not None
+    )
+
+
+def _url_to_references(data: dict) -> dict:
+    r"""Breaking change: replace ``url`` by the list ``references``.
+
+    In the preparation procedures (of the electrodes, the electrochemical cell
+    and the electrolyte, ``system.electrolyte`` and the list
+    ``system.electrolytes``) and in ``experimental``, ``url: X`` becomes
+    ``references: [X]`` at the position of ``url``.
+
+    The source of the electrochemical cell keeps ``url`` for the product page
+    of a commercial cell. There, only a DOI URL moves to ``references``; any
+    other URL stays in ``url``.
+
+    Pure ``dict -> dict``: the input is not mutated. Idempotent: objects
+    without the old ``url`` are returned unchanged.
+
+    :raises ValueError: if an object has both ``url`` and ``references`` and
+        the URL is not already listed (ambiguous; needs manual resolution).
+
+    EXAMPLES:
+
+    A preparation procedure and the experimental section::
+
+        >>> from mdstools.schema.migrations import _url_to_references as move
+        >>> before = {"system": {"electrodes": [{"name": "WE",
+        ...     "preparationProcedure": {"steps": ["Polished."],
+        ...                              "url": "https://doi.org/10.1/a"}}]},
+        ...     "experimental": {"tags": ["BCV"], "url": "https://doi.org/10.1/b"}}
+        >>> after = move(before)
+        >>> after["system"]["electrodes"][0]["preparationProcedure"]
+        {'steps': ['Polished.'], 'references': ['https://doi.org/10.1/a']}
+        >>> after["experimental"]
+        {'tags': ['BCV'], 'references': ['https://doi.org/10.1/b']}
+        >>> move(after) == after      # idempotent
+        True
+
+    A DOI URL on the source of the cell moves to ``references``::
+
+        >>> doi = {"system": {"electrochemicalCell": {"source": {
+        ...     "url": "https://doi.org/10.1002/chem.201803418"}}}}
+        >>> move(doi)["system"]["electrochemicalCell"]["source"]
+        {'references': ['https://doi.org/10.1002/chem.201803418']}
+
+    The product page of a commercial cell stays in ``url``::
+
+        >>> page = {"system": {"electrochemicalCell": {"source": {
+        ...     "url": "https://your-cell-supplier.com/product/h-cell"}}}}
+        >>> move(page) == page
+        True
+
+    """
+    result = deepcopy(data)
+
+    def convert(owner, where):
+        if not isinstance(owner, dict) or "url" not in owner:
+            return
+        url = owner["url"]
+        references = owner.get("references")
+        if references is not None:
+            if url in references:
+                del owner["url"]
+                return
+            raise ValueError(
+                f"cannot migrate {where}: it has both url and references; "
+                "resolve this manually before migrating."
+            )
+        # Rebuild the mapping to keep the position of the renamed key.
+        items = [
+            ("references", [url]) if key == "url" else (key, value)
+            for key, value in owner.items()
+        ]
+        owner.clear()
+        owner.update(items)
+
+    system = result.get("system")
+    if isinstance(system, dict):
+        owners = [system.get("electrochemicalCell"), system.get("electrolyte")]
+        for key in ("electrodes", "electrolytes"):
+            if isinstance(system.get(key), list):
+                owners.extend(system[key])
+        for owner in owners:
+            if isinstance(owner, dict):
+                convert(owner.get("preparationProcedure"), "a preparationProcedure")
+
+        cell = system.get("electrochemicalCell")
+        source = cell.get("source") if isinstance(cell, dict) else None
+        if isinstance(source, dict) and _is_doi_url(source.get("url")):
+            convert(source, "system.electrochemicalCell.source")
+
+    convert(result.get("experimental"), "experimental")
+    return result
+
+
 #: Registered migrations, in ascending ``to_version`` order.
 #: The temperature move is unreleased; its concrete version is stamped in when
 #: the release is cut (see the ``finalize_migrations`` helper, added later).
@@ -352,5 +465,13 @@ MIGRATIONS: list[Migration] = [
         to_version="0.10.0",
         description="Rename preparationProcedure.description to steps",
         apply=_preparation_description_to_steps,
+    ),
+    Migration(
+        to_version=UNRELEASED,
+        description=(
+            "Replace url by references in preparationProcedure and experimental, "
+            "and move a DOI URL of system.electrochemicalCell.source to references"
+        ),
+        apply=_url_to_references,
     ),
 ]

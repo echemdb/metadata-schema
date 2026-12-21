@@ -25,7 +25,8 @@ instrumentation:
 tags:
   - BCV
   - SPST
-url: https://doi.org/10.1016/0039-6028 # For example: doi referring to a published work
+references: # publications that describe the setup or the procedure, in the order the source cites them
+  - https://doi.org/10.1016/0039-6028(85)90985-9
 description: Experimental description # A string or a new set of metadata.
 # DRAFT (not yet in the schema): how the measurement was operated.
 # Each controlled parameter carries its value(s) plus a `control` block that references
