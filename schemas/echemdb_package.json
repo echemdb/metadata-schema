@@ -244,7 +244,7 @@
     },
     "ComponentSource": {
       "additionalProperties": false,
-      "description": "Information about the source and quality of the chemical component.",
+      "description": "Information about the manufacturer, supplier and quality of the chemical component.",
       "properties": {
         "comment": {
           "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
@@ -254,14 +254,21 @@
           ]
         },
         "lot": {
-          "description": "LOT or batch number provided by the manufacturer or supplier for traceability.",
+          "description": "LOT or batch number.",
           "type": [
             "string",
             "null"
           ]
         },
         "manufacturer": {
-          "description": "Name of the company or organization that manufactured the chemical.",
+          "description": "Name of the manufacturer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "description": "Model, product, catalogue or part number.",
           "type": [
             "string",
             "null"
@@ -293,7 +300,16 @@
           ]
         },
         "supplier": {
-          "description": "Name of the company that supplied the chemical.",
+          "description": "Name of the supplier.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "URL of the product page, datasheet or technical documentation.",
+          "format": "uri",
+          "pattern": "^https?://.*$",
           "type": [
             "string",
             "null"
@@ -704,13 +720,13 @@
         "source": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ElectrochemicalCellSource"
+              "$ref": "#/$defs/ProductSource"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Source and supplier information for a commercial cell."
+          "description": "Manufacturer and supplier of a commercial cell. Publications that describe the cell belong to references."
         },
         "type": {
           "description": "Type of electrochemical cell, such as H-cell, beaker glass, flow cell.",
@@ -721,58 +737,6 @@
         }
       },
       "title": "ElectrochemicalCell",
-      "type": "object"
-    },
-    "ElectrochemicalCellSource": {
-      "additionalProperties": false,
-      "description": "Information about the source and supplier of a commercial electrochemical cell.",
-      "properties": {
-        "comment": {
-          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "lot": {
-          "description": "LOT or batch number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "manufacturer": {
-          "description": "Name of the manufacturer.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "model": {
-          "description": "Model, product or part number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "supplier": {
-          "description": "Name of the supplier.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "url": {
-          "description": "URL of the product page or technical documentation of a commercial cell. Publications that describe the cell belong to the references of the cell.",
-          "format": "uri",
-          "pattern": "^https?://.*$",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "title": "ElectrochemicalCellSource",
       "type": "object"
     },
     "Electrode": {
@@ -904,7 +868,7 @@
     },
     "ElectrodeSource": {
       "additionalProperties": false,
-      "description": "Information about the source and supplier of the electrode.",
+      "description": "Information about the manufacturer and supplier of the electrode.",
       "properties": {
         "comment": {
           "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
@@ -921,14 +885,14 @@
           ]
         },
         "manufacturer": {
-          "description": "Name of the electrode manufacturer.",
+          "description": "Name of the manufacturer.",
           "type": [
             "string",
             "null"
           ]
         },
         "model": {
-          "description": "Model number or designation.",
+          "description": "Model, product, catalogue or part number.",
           "type": [
             "string",
             "null"
@@ -953,7 +917,7 @@
           ]
         },
         "url": {
-          "description": "URL to product specification or datasheet.",
+          "description": "URL of the product page, datasheet or technical documentation.",
           "format": "uri",
           "pattern": "^https?://.*$",
           "type": [
@@ -1278,14 +1242,14 @@
           ]
         },
         "manufacturer": {
-          "description": "Manufacturer of the instrument.",
+          "description": "Name of the manufacturer.",
           "type": [
             "string",
             "null"
           ]
         },
         "model": {
-          "description": "Model number or designation.",
+          "description": "Model, product, catalogue or part number.",
           "type": [
             "string",
             "null"
@@ -1296,7 +1260,7 @@
           "type": "string"
         },
         "supplier": {
-          "description": "Supplier of the instrument.",
+          "description": "Name of the supplier.",
           "type": [
             "string",
             "null"
@@ -1493,7 +1457,7 @@
         "source": {
           "anyOf": [
             {
-              "$ref": "#/$defs/PartComponentSource"
+              "$ref": "#/$defs/ProductSource"
             },
             {
               "type": "null"
@@ -1503,58 +1467,6 @@
         }
       },
       "title": "PartComponent",
-      "type": "object"
-    },
-    "PartComponentSource": {
-      "additionalProperties": false,
-      "description": "Information about the source and supplier of a component of a part.",
-      "properties": {
-        "comment": {
-          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "lot": {
-          "description": "LOT or batch number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "manufacturer": {
-          "description": "Name of the manufacturer.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "model": {
-          "description": "Model, product or part number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "supplier": {
-          "description": "Name of the supplier.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "url": {
-          "description": "URL to the product page or datasheet.",
-          "format": "uri",
-          "pattern": "^https?://.*$",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "title": "PartComponentSource",
       "type": "object"
     },
     "PreparationProcedure": {
@@ -1634,6 +1546,58 @@
         "orcid"
       ],
       "title": "Process",
+      "type": "object"
+    },
+    "ProductSource": {
+      "additionalProperties": false,
+      "description": "Information about the manufacturer and supplier of a product.",
+      "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lot": {
+          "description": "LOT or batch number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer": {
+          "description": "Name of the manufacturer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "description": "Model, product, catalogue or part number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supplier": {
+          "description": "Name of the supplier.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "URL of the product page, datasheet or technical documentation.",
+          "format": "uri",
+          "pattern": "^https?://.*$",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "ProductSource",
       "type": "object"
     },
     "Purity": {

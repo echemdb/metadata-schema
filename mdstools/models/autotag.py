@@ -280,6 +280,7 @@ class Curation(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -295,17 +296,13 @@ class Curation(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -350,6 +347,7 @@ class Process(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -365,17 +363,13 @@ class Process(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -470,6 +464,7 @@ class Eln(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -485,17 +480,13 @@ class Eln(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -522,15 +513,136 @@ class Eln(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
+                    "ProductSource",
                     "Software",
                     "Project",
                     "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
                     "Atmosphere",
                 ],
                 "examples": [{"value": "https://eln.2024.2024/your-link-to-data"}],
+            }
+        },
+    )
+
+
+class ProductSource(ConfiguredBaseModel):
+    """
+    Information about the manufacturer and supplier of a product.
+    """
+
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
+        {
+            "from_schema": "https://echemdb.github.io/metadata-schema/general/product_source"
+        }
+    )
+
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "ProductSource",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "Shape",
+                    "Component",
+                    "Part",
+                    "PartComponent",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrochemicalCell",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
+    manufacturer: Optional[str] = Field(
+        default=None,
+        description="""Name of the manufacturer.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "Your Favorite Crystals GmbH"}],
+            }
+        },
+    )
+    supplier: Optional[str] = Field(
+        default=None,
+        description="""Name of the supplier.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "Chemicals & More Inc."}],
+            }
+        },
+    )
+    model: Optional[str] = Field(
+        default=None,
+        description="""Model, product, catalogue or part number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "PT111-10"}],
+            }
+        },
+    )
+    lot: Optional[str] = Field(
+        default=None,
+        description="""LOT or batch number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource"],
+                "examples": [{"value": "LOT-2024-PT111"}],
+            }
+        },
+    )
+    url: Optional[str] = Field(
+        default=None,
+        description="""URL of the product page, datasheet or technical documentation.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Eln",
+                    "ProductSource",
+                    "Software",
+                    "Project",
+                    "Purity",
+                    "Atmosphere",
+                ],
+                "examples": [
+                    {"value": "https://your-crystal-supplier.com/product/pt111"}
+                ],
             }
         },
     )
@@ -556,6 +668,7 @@ class Instrumentation(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -571,17 +684,13 @@ class Instrumentation(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -598,6 +707,36 @@ class Instrumentation(ConfiguredBaseModel):
                         "same supplier."
                     },
                 ],
+            }
+        },
+    )
+    manufacturer: Optional[str] = Field(
+        default=None,
+        description="""Name of the manufacturer.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "Your Favorite Crystals GmbH"}],
+            }
+        },
+    )
+    supplier: Optional[str] = Field(
+        default=None,
+        description="""Name of the supplier.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "Chemicals & More Inc."}],
+            }
+        },
+    )
+    model: Optional[str] = Field(
+        default=None,
+        description="""Model, product, catalogue or part number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "PT111-10"}],
             }
         },
     )
@@ -629,22 +768,6 @@ class Instrumentation(ConfiguredBaseModel):
             }
         },
     )
-    manufacturer: Optional[str] = Field(
-        default=None,
-        description="""Manufacturer of the instrument.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Awesome Supplier Inc."}],
-            }
-        },
-    )
     name: str = Field(
         default=...,
         description="""Name or identifier of the instrument.""",
@@ -662,37 +785,6 @@ class Instrumentation(ConfiguredBaseModel):
                     "PartComponent",
                 ],
                 "examples": [{"value": "Poti05"}],
-            }
-        },
-    )
-    model: Optional[str] = Field(
-        default=None,
-        description="""Model number or designation.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "P302NX5"}],
-            }
-        },
-    )
-    supplier: Optional[str] = Field(
-        default=None,
-        description="""Supplier of the instrument.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Awesome Supplier Inc."}],
             }
         },
     )
@@ -716,6 +808,7 @@ class Quantity(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -731,17 +824,13 @@ class Quantity(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -820,6 +909,7 @@ class Uncertainty(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -835,17 +925,13 @@ class Uncertainty(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -951,6 +1037,7 @@ class OperationParameters(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -966,17 +1053,13 @@ class OperationParameters(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1028,6 +1111,7 @@ class Control(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1043,17 +1127,13 @@ class Control(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1132,6 +1212,7 @@ class ControlledQuantity(Quantity):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1147,17 +1228,13 @@ class ControlledQuantity(Quantity):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1239,6 +1316,7 @@ class ControlledOperation(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1254,17 +1332,13 @@ class ControlledOperation(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1313,6 +1387,7 @@ class MassTransport(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1328,17 +1403,13 @@ class MassTransport(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1412,6 +1483,7 @@ class Rotation(ControlledOperation):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1427,17 +1499,13 @@ class Rotation(ControlledOperation):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1496,6 +1564,7 @@ class Flow(ControlledOperation):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1511,17 +1580,13 @@ class Flow(ControlledOperation):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1580,6 +1645,7 @@ class Stirring(ControlledOperation):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1595,17 +1661,13 @@ class Stirring(ControlledOperation):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1684,6 +1746,7 @@ class Ultrasound(ControlledOperation):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1699,17 +1762,13 @@ class Ultrasound(ControlledOperation):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1776,6 +1835,7 @@ class Experimental(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1791,17 +1851,13 @@ class Experimental(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -1907,6 +1963,7 @@ class FigureDescription(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -1922,17 +1979,13 @@ class FigureDescription(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -2041,6 +2094,7 @@ class Software(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -2056,17 +2110,13 @@ class Software(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -2123,12 +2173,10 @@ class Software(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
+                    "ProductSource",
                     "Software",
                     "Project",
                     "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
                     "Atmosphere",
                 ],
                 "examples": [{"value": "https://github.com/echemdb/svgdigitizer"}],
@@ -2155,6 +2203,7 @@ class DataField(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -2170,17 +2219,13 @@ class DataField(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -2357,6 +2402,7 @@ class Project(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -2372,17 +2418,13 @@ class Project(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -2471,12 +2513,10 @@ class Project(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
+                    "ProductSource",
                     "Software",
                     "Project",
                     "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
                     "Atmosphere",
                 ],
                 "examples": [{"value": "https://cordis.europa.eu/project/id/123456"}],
@@ -2510,6 +2550,7 @@ class Purity(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -2525,17 +2566,13 @@ class Purity(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -2632,12 +2669,10 @@ class Purity(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
+                    "ProductSource",
                     "Software",
                     "Project",
                     "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
                     "Atmosphere",
                 ],
                 "examples": [
@@ -2693,6 +2728,7 @@ class PreparationProcedure(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -2708,17 +2744,13 @@ class PreparationProcedure(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -2787,6 +2819,7 @@ class Electrode(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -2802,17 +2835,13 @@ class Electrode(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -3003,15 +3032,29 @@ class Electrode(ConfiguredBaseModel):
     )
 
 
-class ElectrodeSource(ConfiguredBaseModel):
+class ElectrodeSource(ProductSource):
     """
-    Information about the source and supplier of the electrode.
+    Information about the manufacturer and supplier of the electrode.
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
         {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrode"}
     )
 
+    purity: Optional[Purity] = Field(
+        default=None,
+        description="""Purity specifications from the manufacturer or supplier.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "ElectrodeSource",
+                    "Component",
+                    "ComponentSource",
+                ]
+            }
+        },
+    )
     comment: Optional[str] = Field(
         default=None,
         description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
@@ -3021,6 +3064,7 @@ class ElectrodeSource(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -3036,17 +3080,13 @@ class ElectrodeSource(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -3068,82 +3108,11 @@ class ElectrodeSource(ConfiguredBaseModel):
     )
     manufacturer: Optional[str] = Field(
         default=None,
-        description="""Name of the electrode manufacturer.""",
+        description="""Name of the manufacturer.""",
         json_schema_extra={
             "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
+                "domain_of": ["ProductSource", "Instrumentation"],
                 "examples": [{"value": "Your Favorite Crystals GmbH"}],
-            }
-        },
-    )
-    lot: Optional[str] = Field(
-        default=None,
-        description="""LOT or batch number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "LOT-2024-PT111"}],
-            }
-        },
-    )
-    purity: Optional[Purity] = Field(
-        default=None,
-        description="""Purity specifications from the manufacturer or supplier.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Component",
-                    "ComponentSource",
-                ]
-            }
-        },
-    )
-    model: Optional[str] = Field(
-        default=None,
-        description="""Model number or designation.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "PT111-10"}],
-            }
-        },
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="""URL to product specification or datasheet.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Eln",
-                    "Software",
-                    "Project",
-                    "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                    "Atmosphere",
-                ],
-                "examples": [
-                    {"value": "https://your-crystal-supplier.com/product/pt111"}
-                ],
             }
         },
     )
@@ -3152,14 +3121,47 @@ class ElectrodeSource(ConfiguredBaseModel):
         description="""Name of the supplier.""",
         json_schema_extra={
             "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
+                "domain_of": ["ProductSource", "Instrumentation"],
                 "examples": [{"value": "Chemicals & More Inc."}],
+            }
+        },
+    )
+    model: Optional[str] = Field(
+        default=None,
+        description="""Model, product, catalogue or part number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "PT111-10"}],
+            }
+        },
+    )
+    lot: Optional[str] = Field(
+        default=None,
+        description="""LOT or batch number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource"],
+                "examples": [{"value": "LOT-2024-PT111"}],
+            }
+        },
+    )
+    url: Optional[str] = Field(
+        default=None,
+        description="""URL of the product page, datasheet or technical documentation.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Eln",
+                    "ProductSource",
+                    "Software",
+                    "Project",
+                    "Purity",
+                    "Atmosphere",
+                ],
+                "examples": [
+                    {"value": "https://your-crystal-supplier.com/product/pt111"}
+                ],
             }
         },
     )
@@ -3183,6 +3185,7 @@ class Shape(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -3198,17 +3201,13 @@ class Shape(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -3322,6 +3321,7 @@ class Component(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -3337,17 +3337,13 @@ class Component(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -3502,116 +3498,15 @@ class Component(ConfiguredBaseModel):
     )
 
 
-class ComponentSource(ConfiguredBaseModel):
+class ComponentSource(ProductSource):
     """
-    Information about the source and quality of the chemical component.
+    Information about the manufacturer, supplier and quality of the chemical component.
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
         {"from_schema": "https://echemdb.github.io/metadata-schema/general/component"}
     )
 
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Curation",
-                    "Process",
-                    "Eln",
-                    "Instrumentation",
-                    "Quantity",
-                    "Uncertainty",
-                    "OperationParameters",
-                    "Control",
-                    "ControlledOperation",
-                    "MassTransport",
-                    "Experimental",
-                    "FigureDescription",
-                    "Software",
-                    "DataField",
-                    "Project",
-                    "Purity",
-                    "PreparationProcedure",
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Shape",
-                    "Component",
-                    "ComponentSource",
-                    "Part",
-                    "PartComponent",
-                    "PartComponentSource",
-                    "Electrolyte",
-                    "ElectrolyteContainer",
-                    "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
-                    "ChemicalIdentifiers",
-                    "Atmosphere",
-                    "System",
-                    "Autotag",
-                ],
-                "examples": [
-                    {
-                        "value": "The paper also describes procedure (ii). It does not "
-                        "say which one was used for this curve."
-                    },
-                    {
-                        "value": "The supplier is only given for the Pt(111) crystal. "
-                        "It is assumed that the Ni(111) crystal is from the "
-                        "same supplier."
-                    },
-                ],
-            }
-        },
-    )
-    supplier: Optional[str] = Field(
-        default=None,
-        description="""Name of the company that supplied the chemical.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Your Chemical Supplier Inc."}],
-            }
-        },
-    )
-    manufacturer: Optional[str] = Field(
-        default=None,
-        description="""Name of the company or organization that manufactured the chemical.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Organic Chemistry II - Bar Group"}],
-            }
-        },
-    )
-    lot: Optional[str] = Field(
-        default=None,
-        description="""LOT or batch number provided by the manufacturer or supplier for traceability.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "LOT12345"}],
-            }
-        },
-    )
     purity: Optional[Purity] = Field(
         default=None,
         description="""Stated purity level from the supplier or manufacturer.""",
@@ -3646,6 +3541,116 @@ class ComponentSource(ConfiguredBaseModel):
             }
         },
     )
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Eln",
+                    "ProductSource",
+                    "Instrumentation",
+                    "Quantity",
+                    "Uncertainty",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "Project",
+                    "Purity",
+                    "PreparationProcedure",
+                    "Electrode",
+                    "Shape",
+                    "Component",
+                    "Part",
+                    "PartComponent",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrochemicalCell",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Autotag",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
+    manufacturer: Optional[str] = Field(
+        default=None,
+        description="""Name of the manufacturer.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "Your Favorite Crystals GmbH"}],
+            }
+        },
+    )
+    supplier: Optional[str] = Field(
+        default=None,
+        description="""Name of the supplier.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "Chemicals & More Inc."}],
+            }
+        },
+    )
+    model: Optional[str] = Field(
+        default=None,
+        description="""Model, product, catalogue or part number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource", "Instrumentation"],
+                "examples": [{"value": "PT111-10"}],
+            }
+        },
+    )
+    lot: Optional[str] = Field(
+        default=None,
+        description="""LOT or batch number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["ProductSource"],
+                "examples": [{"value": "LOT-2024-PT111"}],
+            }
+        },
+    )
+    url: Optional[str] = Field(
+        default=None,
+        description="""URL of the product page, datasheet or technical documentation.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Eln",
+                    "ProductSource",
+                    "Software",
+                    "Project",
+                    "Purity",
+                    "Atmosphere",
+                ],
+                "examples": [
+                    {"value": "https://your-crystal-supplier.com/product/pt111"}
+                ],
+            }
+        },
+    )
 
 
 class Part(ConfiguredBaseModel):
@@ -3666,6 +3671,7 @@ class Part(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -3681,17 +3687,13 @@ class Part(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -3812,6 +3814,7 @@ class PartComponent(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -3827,17 +3830,13 @@ class PartComponent(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -3912,7 +3911,7 @@ class PartComponent(ConfiguredBaseModel):
             }
         },
     )
-    source: Optional[PartComponentSource] = Field(
+    source: Optional[ProductSource] = Field(
         default=None,
         description="""Source and supplier information for the component.""",
         json_schema_extra={
@@ -3923,154 +3922,6 @@ class PartComponent(ConfiguredBaseModel):
                     "PartComponent",
                     "ElectrochemicalCell",
                 ]
-            }
-        },
-    )
-
-
-class PartComponentSource(ConfiguredBaseModel):
-    """
-    Information about the source and supplier of a component of a part.
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/general/part"}
-    )
-
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Curation",
-                    "Process",
-                    "Eln",
-                    "Instrumentation",
-                    "Quantity",
-                    "Uncertainty",
-                    "OperationParameters",
-                    "Control",
-                    "ControlledOperation",
-                    "MassTransport",
-                    "Experimental",
-                    "FigureDescription",
-                    "Software",
-                    "DataField",
-                    "Project",
-                    "Purity",
-                    "PreparationProcedure",
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Shape",
-                    "Component",
-                    "ComponentSource",
-                    "Part",
-                    "PartComponent",
-                    "PartComponentSource",
-                    "Electrolyte",
-                    "ElectrolyteContainer",
-                    "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
-                    "ChemicalIdentifiers",
-                    "Atmosphere",
-                    "System",
-                    "Autotag",
-                ],
-                "examples": [
-                    {
-                        "value": "The paper also describes procedure (ii). It does not "
-                        "say which one was used for this curve."
-                    },
-                    {
-                        "value": "The supplier is only given for the Pt(111) crystal. "
-                        "It is assumed that the Ni(111) crystal is from the "
-                        "same supplier."
-                    },
-                ],
-            }
-        },
-    )
-    manufacturer: Optional[str] = Field(
-        default=None,
-        description="""Name of the manufacturer.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Chemours"}],
-            }
-        },
-    )
-    supplier: Optional[str] = Field(
-        default=None,
-        description="""Name of the supplier.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Chemicals & More Inc."}],
-            }
-        },
-    )
-    model: Optional[str] = Field(
-        default=None,
-        description="""Model, product or part number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "N117"}],
-            }
-        },
-    )
-    lot: Optional[str] = Field(
-        default=None,
-        description="""LOT or batch number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "LOT-2024-117"}],
-            }
-        },
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="""URL to the product page or datasheet.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Eln",
-                    "Software",
-                    "Project",
-                    "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                    "Atmosphere",
-                ],
-                "examples": [
-                    {"value": "https://your-membrane-supplier.com/product/n117"}
-                ],
             }
         },
     )
@@ -4094,6 +3945,7 @@ class Electrolyte(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -4109,17 +3961,13 @@ class Electrolyte(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -4225,6 +4073,7 @@ class ElectrolyteContainer(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -4240,17 +4089,13 @@ class ElectrolyteContainer(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -4343,6 +4188,7 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -4358,17 +4204,13 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -4466,9 +4308,9 @@ class ElectrochemicalCell(ConfiguredBaseModel):
             }
         },
     )
-    source: Optional[ElectrochemicalCellSource] = Field(
+    source: Optional[ProductSource] = Field(
         default=None,
-        description="""Source and supplier information for a commercial cell.""",
+        description="""Manufacturer and supplier of a commercial cell. Publications that describe the cell belong to references.""",
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
@@ -4477,156 +4319,6 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                     "PartComponent",
                     "ElectrochemicalCell",
                 ]
-            }
-        },
-    )
-
-
-class ElectrochemicalCellSource(ConfiguredBaseModel):
-    """
-    Information about the source and supplier of a commercial electrochemical cell.
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {
-            "from_schema": "https://echemdb.github.io/metadata-schema/system/electrochemical_cell"
-        }
-    )
-
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Curation",
-                    "Process",
-                    "Eln",
-                    "Instrumentation",
-                    "Quantity",
-                    "Uncertainty",
-                    "OperationParameters",
-                    "Control",
-                    "ControlledOperation",
-                    "MassTransport",
-                    "Experimental",
-                    "FigureDescription",
-                    "Software",
-                    "DataField",
-                    "Project",
-                    "Purity",
-                    "PreparationProcedure",
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Shape",
-                    "Component",
-                    "ComponentSource",
-                    "Part",
-                    "PartComponent",
-                    "PartComponentSource",
-                    "Electrolyte",
-                    "ElectrolyteContainer",
-                    "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
-                    "ChemicalIdentifiers",
-                    "Atmosphere",
-                    "System",
-                    "Autotag",
-                ],
-                "examples": [
-                    {
-                        "value": "The paper also describes procedure (ii). It does not "
-                        "say which one was used for this curve."
-                    },
-                    {
-                        "value": "The supplier is only given for the Pt(111) crystal. "
-                        "It is assumed that the Ni(111) crystal is from the "
-                        "same supplier."
-                    },
-                ],
-            }
-        },
-    )
-    manufacturer: Optional[str] = Field(
-        default=None,
-        description="""Name of the manufacturer.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Your Favorite Cells GmbH"}],
-            }
-        },
-    )
-    supplier: Optional[str] = Field(
-        default=None,
-        description="""Name of the supplier.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "Chemicals & More Inc."}],
-            }
-        },
-    )
-    model: Optional[str] = Field(
-        default=None,
-        description="""Model, product or part number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Instrumentation",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "H-CELL-100"}],
-            }
-        },
-    )
-    lot: Optional[str] = Field(
-        default=None,
-        description="""LOT or batch number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "ElectrodeSource",
-                    "ComponentSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                ],
-                "examples": [{"value": "LOT-2024-H100"}],
-            }
-        },
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="""URL of the product page or technical documentation of a commercial cell. Publications that describe the cell belong to the references of the cell.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Eln",
-                    "Software",
-                    "Project",
-                    "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                    "Atmosphere",
-                ],
-                "examples": [
-                    {"value": "https://your-cell-supplier.com/product/h-cell"}
-                ],
             }
         },
     )
@@ -4652,6 +4344,7 @@ class ChemicalIdentifiers(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -4667,17 +4360,13 @@ class ChemicalIdentifiers(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -4757,6 +4446,7 @@ class Atmosphere(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -4772,17 +4462,13 @@ class Atmosphere(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -4854,12 +4540,10 @@ class Atmosphere(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
+                    "ProductSource",
                     "Software",
                     "Project",
                     "Purity",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
                     "Atmosphere",
                 ],
                 "examples": [
@@ -4910,6 +4594,7 @@ class System(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -4925,17 +4610,13 @@ class System(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -5022,6 +4703,7 @@ class Autotag(ConfiguredBaseModel):
                     "Curation",
                     "Process",
                     "Eln",
+                    "ProductSource",
                     "Instrumentation",
                     "Quantity",
                     "Uncertainty",
@@ -5037,17 +4719,13 @@ class Autotag(ConfiguredBaseModel):
                     "Purity",
                     "PreparationProcedure",
                     "Electrode",
-                    "ElectrodeSource",
                     "Shape",
                     "Component",
-                    "ComponentSource",
                     "Part",
                     "PartComponent",
-                    "PartComponentSource",
                     "Electrolyte",
                     "ElectrolyteContainer",
                     "ElectrochemicalCell",
-                    "ElectrochemicalCellSource",
                     "ChemicalIdentifiers",
                     "Atmosphere",
                     "System",
@@ -5121,6 +4799,7 @@ class Autotag(ConfiguredBaseModel):
 Curation.model_rebuild()
 Process.model_rebuild()
 Eln.model_rebuild()
+ProductSource.model_rebuild()
 Instrumentation.model_rebuild()
 Quantity.model_rebuild()
 Uncertainty.model_rebuild()
@@ -5147,11 +4826,9 @@ Component.model_rebuild()
 ComponentSource.model_rebuild()
 Part.model_rebuild()
 PartComponent.model_rebuild()
-PartComponentSource.model_rebuild()
 Electrolyte.model_rebuild()
 ElectrolyteContainer.model_rebuild()
 ElectrochemicalCell.model_rebuild()
-ElectrochemicalCellSource.model_rebuild()
 ChemicalIdentifiers.model_rebuild()
 Atmosphere.model_rebuild()
 System.model_rebuild()

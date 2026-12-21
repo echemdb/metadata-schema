@@ -12,6 +12,7 @@ imports:
   - ./purity
   - ./chemical_identifiers
   - ./comment
+  - ./product_source
 
 default_range: string
 
@@ -98,25 +99,9 @@ classes:
           - value: "{value: 1.013, unit: bar}"
 
   ComponentSource:
-    description: Information about the source and quality of the chemical component.
-    slots:
-      - comment
+    is_a: ProductSource
+    description: Information about the manufacturer, supplier and quality of the chemical component.
     attributes:
-      supplier:
-        range: string
-        description: Name of the company that supplied the chemical.
-        examples:
-          - value: "Your Chemical Supplier Inc."
-      manufacturer:
-        range: string
-        description: Name of the company or organization that manufactured the chemical.
-        examples:
-          - value: "Organic Chemistry II - Bar Group"
-      lot:
-        range: string
-        description: LOT or batch number provided by the manufacturer or supplier for traceability.
-        examples:
-          - value: "LOT12345"
       purity:
         range: Purity
         description: Stated purity level from the supplier or manufacturer.

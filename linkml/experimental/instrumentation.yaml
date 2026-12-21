@@ -9,6 +9,7 @@ prefixes:
 imports:
   - linkml:types
   - ../general/comment
+  - ../general/product_source
 
 default_range: string
 
@@ -17,6 +18,9 @@ classes:
     description: The instruments used to perform the experiment.
     slots:
       - comment
+      - manufacturer
+      - supplier
+      - model
     attributes:
       type:
         range: string
@@ -25,11 +29,6 @@ classes:
           - value: "potentiostat"
           - value: "rotator"
           - value: "mass spectrometer"
-      manufacturer:
-        range: string
-        description: Manufacturer of the instrument.
-        examples:
-          - value: "Awesome Supplier Inc."
       name:
         range: string
         required: true
@@ -37,13 +36,3 @@ classes:
         description: Name or identifier of the instrument.
         examples:
           - value: "Poti05"
-      model:
-        range: string
-        description: Model number or designation.
-        examples:
-          - value: "P302NX5"
-      supplier:
-        range: string
-        description: Supplier of the instrument.
-        examples:
-          - value: "Awesome Supplier Inc."
