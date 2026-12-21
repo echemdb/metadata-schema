@@ -1,0 +1,99 @@
+# Slot: lot 
+
+
+_LOT or batch number._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/svgdigitizer/lot](https://echemdb.github.io/metadata-schema/svgdigitizer/lot)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [ProductSource](ProductSource.md) | Information about the manufacturer and supplier of a product |  no  |
+| [MaterialSource](MaterialSource.md) | Information about the manufacturer and supplier of a material, such as a chem... |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [ProductSource](ProductSource.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| LOT-2024-PT111 |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/svgdigitizer/lot |
+| native | https://echemdb.github.io/metadata-schema/svgdigitizer/lot |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: lot
+description: LOT or batch number.
+examples:
+- value: LOT-2024-PT111
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+rank: 1000
+domain_of:
+- ProductSource
+range: string
+
+```
+</details></div>

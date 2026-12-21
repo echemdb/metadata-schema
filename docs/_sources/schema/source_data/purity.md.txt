@@ -1,0 +1,78 @@
+# Slot: purity 
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/purity](https://echemdb.github.io/metadata-schema/source_data/purity)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [MaterialSource](MaterialSource.md) | Information about the manufacturer and supplier of a material, such as a chem... |  no  |
+| [Electrode](Electrode.md) | An electrode used in the electrochemical cell, such as working, reference, co... |  no  |
+| [Component](Component.md) | A chemical component of the electrolyte solution |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [MaterialSource](MaterialSource.md), [Electrode](Electrode.md), [Component](Component.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/purity |
+| native | https://echemdb.github.io/metadata-schema/source_data/purity |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: purity
+domain_of:
+- MaterialSource
+- Electrode
+- Component
+range: string
+
+```
+</details></div>

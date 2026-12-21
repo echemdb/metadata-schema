@@ -1,0 +1,101 @@
+# Slot: supplier 
+
+
+_Name of the supplier._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/supplier](https://echemdb.github.io/metadata-schema/minimum_echemdb/supplier)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [ProductSource](ProductSource.md) | Information about the manufacturer and supplier of a product |  no  |
+| [Instrumentation](Instrumentation.md) | The instruments used to perform the experiment |  no  |
+| [MaterialSource](MaterialSource.md) | Information about the manufacturer and supplier of a material, such as a chem... |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [ProductSource](ProductSource.md), [Instrumentation](Instrumentation.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| Chemicals & More Inc. |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/supplier |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/supplier |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: supplier
+description: Name of the supplier.
+examples:
+- value: Chemicals & More Inc.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+rank: 1000
+domain_of:
+- ProductSource
+- Instrumentation
+range: string
+
+```
+</details></div>

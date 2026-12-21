@@ -1,0 +1,97 @@
+# Slot: preparationProcedure 
+
+
+_What was done to this object before the measurement, such as cleaning, purifying, drying or assembling it, in the order in which it was done._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/autotag/preparationProcedure](https://echemdb.github.io/metadata-schema/autotag/preparationProcedure)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [Electrode](Electrode.md) | An electrode used in the electrochemical cell, such as working, reference, co... |  yes  |
+| [Component](Component.md) | A chemical component of the electrolyte solution |  yes  |
+| [Electrolyte](Electrolyte.md) | The properties and components of the electrolyte solution |  yes  |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | Description of the electrochemical cell setup and configuration |  yes  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [PreparationProcedure](PreparationProcedure.md) |
+| Domain Of | [Electrode](Electrode.md), [Component](Component.md), [Electrolyte](Electrolyte.md), [ElectrochemicalCell](ElectrochemicalCell.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/autotag
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/autotag/preparationProcedure |
+| native | https://echemdb.github.io/metadata-schema/autotag/preparationProcedure |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: preparationProcedure
+description: What was done to this object before the measurement, such as cleaning,
+  purifying, drying or assembling it, in the order in which it was done.
+from_schema: https://echemdb.github.io/metadata-schema/autotag
+rank: 1000
+domain_of:
+- Electrode
+- Component
+- Electrolyte
+- ElectrochemicalCell
+range: PreparationProcedure
+inlined: true
+
+```
+</details></div>

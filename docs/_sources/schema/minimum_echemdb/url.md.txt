@@ -1,0 +1,83 @@
+# Slot: url 
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/url](https://echemdb.github.io/metadata-schema/minimum_echemdb/url)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [Purity](Purity.md) | Purity specifications of a chemical component |  no  |
+| [ProductSource](ProductSource.md) | Information about the manufacturer and supplier of a product |  no  |
+| [MaterialSource](MaterialSource.md) | Information about the manufacturer and supplier of a material, such as a chem... |  no  |
+| [Atmosphere](Atmosphere.md) | Atmospheric conditions and gas composition during the experiment |  no  |
+| [Source](Source.md) | Information about the source publication or dataset |  no  |
+| [Software](Software.md) | Software used to create the data |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [Purity](Purity.md), [ProductSource](ProductSource.md), [Atmosphere](Atmosphere.md), [Source](Source.md), [Software](Software.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/url |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/url |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: url
+domain_of:
+- Purity
+- ProductSource
+- Atmosphere
+- Source
+- Software
+range: string
+
+```
+</details></div>

@@ -1,0 +1,329 @@
+# Class: Part 
+
+
+_A functional part of an object, such as the cell body, an O-ring or a capillary of a cell, or a flask in which the electrolyte was prepared. A part consists of one or more components, one for each material._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/Part](https://echemdb.github.io/metadata-schema/minimum_echemdb/Part)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Part
+    click Part href "../Part/"
+      Part : comment
+        
+      Part : components
+        
+          
+    
+        
+        
+        Part --> "*" PartComponent : components
+        click PartComponent href "../PartComponent/"
+    
+
+        
+      Part : description
+        
+      Part : name
+        
+      Part : type
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [name](name.md) | 1 <br/> [String](String.md) | Name of the part, preferably as used in the source | `cell body`,  `O-ring`,  `Luggin capillary` |
+| [type](type.md) | 0..1 <br/> [String](String.md) | Generic category of the part, which makes parts comparable across sources | `vessel`,  `seal`,  `capillary` |
+| [description](description.md) | 0..1 <br/> [String](String.md) | Detailed description of the part, such as its function or dimensions | `Seals the cell body against the working electrode.` |
+| [components](components.md) | * <br/> [PartComponent](PartComponent.md) | Components of the part, one for each material |  |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [ElectrolyteContainer](ElectrolyteContainer.md) | [parts](parts.md) | range | [Part](Part.md) |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | [parts](parts.md) | range | [Part](Part.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/Part |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/Part |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Part
+description: A functional part of an object, such as the cell body, an O-ring or a
+  capillary of a cell, or a flask in which the electrolyte was prepared. A part consists
+  of one or more components, one for each material.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+slots:
+- comment
+attributes:
+  name:
+    name: name
+    description: Name of the part, preferably as used in the source.
+    examples:
+    - value: cell body
+    - value: O-ring
+    - value: Luggin capillary
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Process
+    - Electrode
+    - Component
+    - Part
+    - PartComponent
+    - Software
+    - DataField
+    - Instrumentation
+    range: string
+    required: true
+  type:
+    name: type
+    description: 'Generic category of the part, which makes parts comparable across
+      sources. Typical values: vessel, seal, capillary, tubing, reservoir, gas inlet,
+      holder, frit, membrane, window, flask, bottle.'
+    examples:
+    - value: vessel
+    - value: seal
+    - value: capillary
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - FigureDescription
+    - DataField
+    - Instrumentation
+    range: string
+  description:
+    name: description
+    description: Detailed description of the part, such as its function or dimensions.
+    examples:
+    - value: Seals the cell body against the working electrode.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    domain_of:
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    - DataField
+    - Control
+    - Experimental
+    range: string
+  components:
+    name: components
+    description: Components of the part, one for each material. A part made of a single
+      material has one component, a Teflon-covered Viton O-ring has two.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    rank: 1000
+    domain_of:
+    - Part
+    - Electrolyte
+    - Atmosphere
+    range: PartComponent
+    multivalued: true
+    inlined_as_list: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Part
+description: A functional part of an object, such as the cell body, an O-ring or a
+  capillary of a cell, or a flask in which the electrolyte was prepared. A part consists
+  of one or more components, one for each material.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+attributes:
+  name:
+    name: name
+    description: Name of the part, preferably as used in the source.
+    examples:
+    - value: cell body
+    - value: O-ring
+    - value: Luggin capillary
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: Part
+    domain_of:
+    - Process
+    - Electrode
+    - Component
+    - Part
+    - PartComponent
+    - Software
+    - DataField
+    - Instrumentation
+    range: string
+    required: true
+  type:
+    name: type
+    description: 'Generic category of the part, which makes parts comparable across
+      sources. Typical values: vessel, seal, capillary, tubing, reservoir, gas inlet,
+      holder, frit, membrane, window, flask, bottle.'
+    examples:
+    - value: vessel
+    - value: seal
+    - value: capillary
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: Part
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - FigureDescription
+    - DataField
+    - Instrumentation
+    range: string
+  description:
+    name: description
+    description: Detailed description of the part, such as its function or dimensions.
+    examples:
+    - value: Seals the cell body against the working electrode.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    owner: Part
+    domain_of:
+    - Electrode
+    - Shape
+    - Part
+    - PartComponent
+    - ElectrolyteContainer
+    - Atmosphere
+    - DataField
+    - Control
+    - Experimental
+    range: string
+  components:
+    name: components
+    description: Components of the part, one for each material. A part made of a single
+      material has one component, a Teflon-covered Viton O-ring has two.
+    from_schema: https://echemdb.github.io/metadata-schema/general/part
+    rank: 1000
+    owner: Part
+    domain_of:
+    - Part
+    - Electrolyte
+    - Atmosphere
+    range: PartComponent
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: Part
+    domain_of:
+    - MinimumEchemdb
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - ProductSource
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - PartComponent
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - FigureDescription
+    - Software
+    - DataField
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    range: string
+
+```
+</details>

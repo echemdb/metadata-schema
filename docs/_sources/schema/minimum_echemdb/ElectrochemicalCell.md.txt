@@ -1,0 +1,388 @@
+# Class: ElectrochemicalCell 
+
+
+_Description of the electrochemical cell setup and configuration._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/ElectrochemicalCell](https://echemdb.github.io/metadata-schema/minimum_echemdb/ElectrochemicalCell)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class ElectrochemicalCell
+    click ElectrochemicalCell href "../ElectrochemicalCell/"
+      ElectrochemicalCell : cellDescription
+        
+      ElectrochemicalCell : comment
+        
+      ElectrochemicalCell : parts
+        
+          
+    
+        
+        
+        ElectrochemicalCell --> "*" Part : parts
+        click Part href "../Part/"
+    
+
+        
+      ElectrochemicalCell : preparationProcedure
+        
+          
+    
+        
+        
+        ElectrochemicalCell --> "0..1" PreparationProcedure : preparationProcedure
+        click PreparationProcedure href "../PreparationProcedure/"
+    
+
+        
+      ElectrochemicalCell : references
+        
+      ElectrochemicalCell : source
+        
+          
+    
+        
+        
+        ElectrochemicalCell --> "0..1" ProductSource : source
+        click ProductSource href "../ProductSource/"
+    
+
+        
+      ElectrochemicalCell : type
+        
+      
+```
+
+
+
+
+<!-- no inheritance hierarchy -->
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [references](references.md) | * <br/> [HttpUrl](HttpUrl.md) | Publications that describe the cell, in the order the source cites them | `['https://doi.org/10.1002/chem.201803418']` |
+| [preparationProcedure](preparationProcedure.md) | 0..1 <br/> [PreparationProcedure](PreparationProcedure.md) | Procedures used to prepare the cell, such as cleaning, before the measurement | `{steps: ['Cleaned with aqua regia', 'Rinsed with ultrapure water', 'Dried in Ar stream']}` |
+| [type](type.md) | 0..1 <br/> [String](String.md) | Type of electrochemical cell, such as H-cell, beaker glass, flow cell | `H-cell`,  `beaker glass`,  `flow cell` |
+| [parts](parts.md) | * <br/> [Part](Part.md) | Parts of the cell that are in contact with the electrolyte, each with the mat... |  |
+| [cellDescription](cellDescription.md) | 0..1 <br/> [String](String.md) | Detailed description of the cell configuration | `Three-electrode setup with glass cell and Teflon cap` |
+| [source](source.md) | 0..1 <br/> [ProductSource](ProductSource.md) | Manufacturer and supplier of a commercial cell |  |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [System](System.md) | [electrochemicalCell](electrochemicalCell.md) | range | [ElectrochemicalCell](ElectrochemicalCell.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/ElectrochemicalCell |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/ElectrochemicalCell |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: ElectrochemicalCell
+description: Description of the electrochemical cell setup and configuration.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+slots:
+- comment
+- references
+- preparationProcedure
+slot_usage:
+  preparationProcedure:
+    name: preparationProcedure
+    description: Procedures used to prepare the cell, such as cleaning, before the
+      measurement.
+    examples:
+    - value: '{steps: [''Cleaned with aqua regia'', ''Rinsed with ultrapure water'',
+        ''Dried in Ar stream'']}'
+  references:
+    name: references
+    description: Publications that describe the cell, in the order the source cites
+      them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI.
+      Works without a URL are named in the comment. The product page of a commercial
+      cell belongs to source.url.
+    examples:
+    - value: '[''https://doi.org/10.1002/chem.201803418'']'
+attributes:
+  type:
+    name: type
+    description: Type of electrochemical cell, such as H-cell, beaker glass, flow
+      cell.
+    examples:
+    - value: H-cell
+    - value: beaker glass
+    - value: flow cell
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - FigureDescription
+    - DataField
+    - Instrumentation
+    range: string
+  parts:
+    name: parts
+    description: Parts of the cell that are in contact with the electrolyte, each
+      with the materials it is made of. This includes reservoirs and tubing that are
+      part of the cell system, such as in a flow cell. A vessel in which the electrolyte
+      was only prepared or stored belongs to the electrolyteContainer of the electrolyte.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    domain_of:
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    range: Part
+    multivalued: true
+    inlined_as_list: true
+  cellDescription:
+    name: cellDescription
+    description: Detailed description of the cell configuration.
+    examples:
+    - value: Three-electrode setup with glass cell and Teflon cap
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    rank: 1000
+    domain_of:
+    - ElectrochemicalCell
+    range: string
+  source:
+    name: source
+    description: Manufacturer and supplier of a commercial cell. Publications that
+      describe the cell belong to references.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    domain_of:
+    - MinimumEchemdb
+    - Electrode
+    - Component
+    - PartComponent
+    - ElectrochemicalCell
+    range: ProductSource
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: ElectrochemicalCell
+description: Description of the electrochemical cell setup and configuration.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+slot_usage:
+  preparationProcedure:
+    name: preparationProcedure
+    description: Procedures used to prepare the cell, such as cleaning, before the
+      measurement.
+    examples:
+    - value: '{steps: [''Cleaned with aqua regia'', ''Rinsed with ultrapure water'',
+        ''Dried in Ar stream'']}'
+  references:
+    name: references
+    description: Publications that describe the cell, in the order the source cites
+      them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI.
+      Works without a URL are named in the comment. The product page of a commercial
+      cell belongs to source.url.
+    examples:
+    - value: '[''https://doi.org/10.1002/chem.201803418'']'
+attributes:
+  type:
+    name: type
+    description: Type of electrochemical cell, such as H-cell, beaker glass, flow
+      cell.
+    examples:
+    - value: H-cell
+    - value: beaker glass
+    - value: flow cell
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    owner: ElectrochemicalCell
+    domain_of:
+    - Uncertainty
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - Electrolyte
+    - ElectrochemicalCell
+    - Atmosphere
+    - System
+    - FigureDescription
+    - DataField
+    - Instrumentation
+    range: string
+  parts:
+    name: parts
+    description: Parts of the cell that are in contact with the electrolyte, each
+      with the materials it is made of. This includes reservoirs and tubing that are
+      part of the cell system, such as in a flow cell. A vessel in which the electrolyte
+      was only prepared or stored belongs to the electrolyteContainer of the electrolyte.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    owner: ElectrochemicalCell
+    domain_of:
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    range: Part
+    multivalued: true
+    inlined: true
+    inlined_as_list: true
+  cellDescription:
+    name: cellDescription
+    description: Detailed description of the cell configuration.
+    examples:
+    - value: Three-electrode setup with glass cell and Teflon cap
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    rank: 1000
+    owner: ElectrochemicalCell
+    domain_of:
+    - ElectrochemicalCell
+    range: string
+  source:
+    name: source
+    description: Manufacturer and supplier of a commercial cell. Publications that
+      describe the cell belong to references.
+    from_schema: https://echemdb.github.io/metadata-schema/system/electrochemical_cell
+    owner: ElectrochemicalCell
+    domain_of:
+    - MinimumEchemdb
+    - Electrode
+    - Component
+    - PartComponent
+    - ElectrochemicalCell
+    range: ProductSource
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: ElectrochemicalCell
+    domain_of:
+    - MinimumEchemdb
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - ProductSource
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - PartComponent
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - FigureDescription
+    - Software
+    - DataField
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    range: string
+  references:
+    name: references
+    description: Publications that describe the cell, in the order the source cites
+      them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI.
+      Works without a URL are named in the comment. The product page of a commercial
+      cell belongs to source.url.
+    examples:
+    - value: '[''https://doi.org/10.1002/chem.201803418'']'
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: ElectrochemicalCell
+    domain_of:
+    - PreparationProcedure
+    - ElectrochemicalCell
+    - Experimental
+    range: HttpUrl
+    multivalued: true
+  preparationProcedure:
+    name: preparationProcedure
+    description: Procedures used to prepare the cell, such as cleaning, before the
+      measurement.
+    examples:
+    - value: '{steps: [''Cleaned with aqua regia'', ''Rinsed with ultrapure water'',
+        ''Dried in Ar stream'']}'
+    from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+    rank: 1000
+    owner: ElectrochemicalCell
+    domain_of:
+    - Electrode
+    - Component
+    - Electrolyte
+    - ElectrochemicalCell
+    range: PreparationProcedure
+    inlined: true
+
+```
+</details>

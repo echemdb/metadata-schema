@@ -1,0 +1,255 @@
+# Class: ProductSource 
+
+
+_Information about the manufacturer and supplier of a product._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/echemdb_package/ProductSource](https://echemdb.github.io/metadata-schema/echemdb_package/ProductSource)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class ProductSource
+    click ProductSource href "../ProductSource/"
+      ProductSource <|-- MaterialSource
+        click MaterialSource href "../MaterialSource/"
+      
+      ProductSource : comment
+        
+      ProductSource : lot
+        
+      ProductSource : manufacturer
+        
+      ProductSource : model
+        
+      ProductSource : supplier
+        
+      ProductSource : url
+        
+      
+```
+
+
+
+
+
+## Inheritance
+* **ProductSource**
+    * [MaterialSource](MaterialSource.md)
+
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [manufacturer](manufacturer.md) | 0..1 <br/> [String](String.md) | Name of the manufacturer | `Your Favorite Crystals GmbH` |
+| [supplier](supplier.md) | 0..1 <br/> [String](String.md) | Name of the supplier | `Chemicals & More Inc.` |
+| [model](model.md) | 0..1 <br/> [String](String.md) | Model, product, catalogue or part number | `PT111-10` |
+| [lot](lot.md) | 0..1 <br/> [String](String.md) | LOT or batch number | `LOT-2024-PT111` |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL of the product page, datasheet or technical documentation | `https://your-crystal-supplier.com/product/pt111` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [PartComponent](PartComponent.md) | [source](source.md) | range | [ProductSource](ProductSource.md) |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | [source](source.md) | range | [ProductSource](ProductSource.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/echemdb_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/echemdb_package/ProductSource |
+| native | https://echemdb.github.io/metadata-schema/echemdb_package/ProductSource |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: ProductSource
+description: Information about the manufacturer and supplier of a product.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+slots:
+- comment
+- manufacturer
+- supplier
+- model
+- lot
+attributes:
+  url:
+    name: url
+    description: URL of the product page, datasheet or technical documentation.
+    examples:
+    - value: https://your-crystal-supplier.com/product/pt111
+    from_schema: https://echemdb.github.io/metadata-schema/general/product_source
+    rank: 1000
+    domain_of:
+    - ProductSource
+    - Software
+    - Purity
+    - Atmosphere
+    - Source
+    range: HttpUrl
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: ProductSource
+description: Information about the manufacturer and supplier of a product.
+from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+attributes:
+  url:
+    name: url
+    description: URL of the product page, datasheet or technical documentation.
+    examples:
+    - value: https://your-crystal-supplier.com/product/pt111
+    from_schema: https://echemdb.github.io/metadata-schema/general/product_source
+    rank: 1000
+    owner: ProductSource
+    domain_of:
+    - ProductSource
+    - Software
+    - Purity
+    - Atmosphere
+    - Source
+    range: HttpUrl
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: ProductSource
+    domain_of:
+    - EchemdbMetadata
+    - Curation
+    - Process
+    - ProductSource
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - PartComponent
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    range: string
+  manufacturer:
+    name: manufacturer
+    description: Name of the manufacturer.
+    examples:
+    - value: Your Favorite Crystals GmbH
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: ProductSource
+    domain_of:
+    - ProductSource
+    - Instrumentation
+    range: string
+  supplier:
+    name: supplier
+    description: Name of the supplier.
+    examples:
+    - value: Chemicals & More Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: ProductSource
+    domain_of:
+    - ProductSource
+    - Instrumentation
+    range: string
+  model:
+    name: model
+    description: Model, product, catalogue or part number.
+    examples:
+    - value: PT111-10
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: ProductSource
+    domain_of:
+    - ProductSource
+    - Instrumentation
+    range: string
+  lot:
+    name: lot
+    description: LOT or batch number.
+    examples:
+    - value: LOT-2024-PT111
+    from_schema: https://echemdb.github.io/metadata-schema/echemdb_package
+    rank: 1000
+    owner: ProductSource
+    domain_of:
+    - ProductSource
+    range: string
+
+```
+</details>

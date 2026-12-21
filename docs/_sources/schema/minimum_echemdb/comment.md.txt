@@ -1,0 +1,166 @@
+# Slot: comment 
+
+
+_Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/comment](https://echemdb.github.io/metadata-schema/minimum_echemdb/comment)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [MinimumEchemdb](MinimumEchemdb.md) | Minimum set of metadata to describe an electrochemical system for echemdb |  no  |
+| [Curation](Curation.md) | Details on the curation process of the data |  no  |
+| [Process](Process.md) | A person involved in the data curation process |  no  |
+| [Quantity](Quantity.md) | A physical quantity with a value, unit, and optional uncertainty |  no  |
+| [Uncertainty](Uncertainty.md) | Uncertainty information for a measured quantity |  no  |
+| [Purity](Purity.md) | Purity specifications of a chemical component |  no  |
+| [PreparationProcedure](PreparationProcedure.md) | Procedures and methods used to prepare an object, such as a chemical, an elec... |  no  |
+| [ProductSource](ProductSource.md) | Information about the manufacturer and supplier of a product |  no  |
+| [Electrode](Electrode.md) | An electrode used in the electrochemical cell, such as working, reference, co... |  no  |
+| [Shape](Shape.md) | Physical dimensions and shape of the electrode |  no  |
+| [Component](Component.md) | A chemical component of the electrolyte solution |  no  |
+| [Part](Part.md) | A functional part of an object, such as the cell body, an O-ring or a capilla... |  no  |
+| [PartComponent](PartComponent.md) | A component of a part, made of a single material |  no  |
+| [Electrolyte](Electrolyte.md) | The properties and components of the electrolyte solution |  no  |
+| [ElectrolyteContainer](ElectrolyteContainer.md) | Vessels used to prepare or store the electrolyte before the measurement |  no  |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | Description of the electrochemical cell setup and configuration |  no  |
+| [ChemicalIdentifiers](ChemicalIdentifiers.md) | Standard chemical identifiers for unambiguous identification of compounds |  no  |
+| [Atmosphere](Atmosphere.md) | Atmospheric conditions and gas composition during the experiment |  no  |
+| [System](System.md) | Description of the experimental system including electrodes, electrolyte, and... |  no  |
+| [Source](Source.md) | Information about the source publication or dataset |  no  |
+| [FigureDescription](FigureDescription.md) | Description of the data to a figure or plot including data type and measureme... |  no  |
+| [Software](Software.md) | Software used to create the data |  no  |
+| [DataField](DataField.md) | Description of a data field (column) compatible with frictionless table-schem... |  no  |
+| [Instrumentation](Instrumentation.md) | The instruments used to perform the experiment |  no  |
+| [OperationParameters](OperationParameters.md) | Parameters describing how the measurement was operated, such as thermal contr... |  no  |
+| [Control](Control.md) | How a parameter was actively controlled during the measurement, including a r... |  no  |
+| [ControlledOperation](ControlledOperation.md) | Base class for a controlled operation characterised by one or more quantities... |  no  |
+| [MassTransport](MassTransport.md) | Forced-convection modes inducing mass transport during the measurement |  no  |
+| [Experimental](Experimental.md) | Details about the configuration of the experimental setup |  no  |
+| [MaterialSource](MaterialSource.md) | Information about the manufacturer and supplier of a material, such as a chem... |  no  |
+| [ControlledQuantity](ControlledQuantity.md) | A physical quantity that was actively controlled by an instrument |  no  |
+| [Rotation](Rotation.md) | Rotation of a rotating (disc) electrode |  no  |
+| [Flow](Flow.md) | Forced flow of the electrolyte |  no  |
+| [Stirring](Stirring.md) | Stirring of the electrolyte |  no  |
+| [Ultrasound](Ultrasound.md) | Ultrasound applied to the electrolyte |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [MinimumEchemdb](MinimumEchemdb.md), [Curation](Curation.md), [Process](Process.md), [Quantity](Quantity.md), [Uncertainty](Uncertainty.md), [Purity](Purity.md), [PreparationProcedure](PreparationProcedure.md), [ProductSource](ProductSource.md), [Electrode](Electrode.md), [Shape](Shape.md), [Component](Component.md), [Part](Part.md), [PartComponent](PartComponent.md), [Electrolyte](Electrolyte.md), [ElectrolyteContainer](ElectrolyteContainer.md), [ElectrochemicalCell](ElectrochemicalCell.md), [ChemicalIdentifiers](ChemicalIdentifiers.md), [Atmosphere](Atmosphere.md), [System](System.md), [Source](Source.md), [FigureDescription](FigureDescription.md), [Software](Software.md), [DataField](DataField.md), [Instrumentation](Instrumentation.md), [OperationParameters](OperationParameters.md), [Control](Control.md), [ControlledOperation](ControlledOperation.md), [MassTransport](MassTransport.md), [Experimental](Experimental.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| The paper also describes procedure (ii). It does not say which one was used for this curve. |
+| The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier. |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/comment |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/comment |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: comment
+description: Notes of the curator about the metadata of this object, such as open
+  points, information that the source leaves unclear, or assumptions made during curation.
+  It does not describe the object itself.
+examples:
+- value: The paper also describes procedure (ii). It does not say which one was used
+    for this curve.
+- value: The supplier is only given for the Pt(111) crystal. It is assumed that the
+    Ni(111) crystal is from the same supplier.
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+rank: 1000
+domain_of:
+- MinimumEchemdb
+- Curation
+- Process
+- Quantity
+- Uncertainty
+- Purity
+- PreparationProcedure
+- ProductSource
+- Electrode
+- Shape
+- Component
+- Part
+- PartComponent
+- Electrolyte
+- ElectrolyteContainer
+- ElectrochemicalCell
+- ChemicalIdentifiers
+- Atmosphere
+- System
+- Source
+- FigureDescription
+- Software
+- DataField
+- Instrumentation
+- OperationParameters
+- Control
+- ControlledOperation
+- MassTransport
+- Experimental
+range: string
+
+```
+</details></div>

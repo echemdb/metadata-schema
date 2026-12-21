@@ -1,0 +1,118 @@
+# Slot: comment 
+
+
+_Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/svgdigitizer_package/comment](https://echemdb.github.io/metadata-schema/svgdigitizer_package/comment)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [SvgdigitizerEchemdbMetadata](SvgdigitizerEchemdbMetadata.md) | Simplified echemdb metadata for digitized data |  no  |
+| [SvgdigitizerExperimental](SvgdigitizerExperimental.md) | Experimental tags or keywords for svgdigitizer |  no  |
+| [SvgdigitizerSource](SvgdigitizerSource.md) | Source publication information for digitized data |  no  |
+| [Quantity](Quantity.md) | A physical quantity with a value, unit, and optional uncertainty |  no  |
+| [Uncertainty](Uncertainty.md) | Uncertainty information for a measured quantity |  no  |
+| [FigureDescription](FigureDescription.md) | Description of the data to a figure or plot including data type and measureme... |  no  |
+| [Software](Software.md) | Software used to create the data |  no  |
+| [DataField](DataField.md) | Description of a data field (column) compatible with frictionless table-schem... |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [SvgdigitizerEchemdbMetadata](SvgdigitizerEchemdbMetadata.md), [SvgdigitizerExperimental](SvgdigitizerExperimental.md), [SvgdigitizerSource](SvgdigitizerSource.md), [Quantity](Quantity.md), [Uncertainty](Uncertainty.md), [FigureDescription](FigureDescription.md), [Software](Software.md), [DataField](DataField.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| The paper also describes procedure (ii). It does not say which one was used for this curve. |
+| The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier. |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/svgdigitizer_package/comment |
+| native | https://echemdb.github.io/metadata-schema/svgdigitizer_package/comment |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: comment
+description: Notes of the curator about the metadata of this object, such as open
+  points, information that the source leaves unclear, or assumptions made during curation.
+  It does not describe the object itself.
+examples:
+- value: The paper also describes procedure (ii). It does not say which one was used
+    for this curve.
+- value: The supplier is only given for the Pt(111) crystal. It is assumed that the
+    Ni(111) crystal is from the same supplier.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer_package
+rank: 1000
+domain_of:
+- SvgdigitizerEchemdbMetadata
+- SvgdigitizerExperimental
+- SvgdigitizerSource
+- Quantity
+- Uncertainty
+- FigureDescription
+- Software
+- DataField
+range: string
+
+```
+</details></div>

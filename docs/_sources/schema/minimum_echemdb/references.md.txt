@@ -1,0 +1,107 @@
+# Slot: references 
+
+
+_Publications that describe this object, such as the article that introduced a preparation procedure or a cell design, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/minimum_echemdb/references](https://echemdb.github.io/metadata-schema/minimum_echemdb/references)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [PreparationProcedure](PreparationProcedure.md) | Procedures and methods used to prepare an object, such as a chemical, an elec... |  yes  |
+| [ElectrochemicalCell](ElectrochemicalCell.md) | Description of the electrochemical cell setup and configuration |  yes  |
+| [Experimental](Experimental.md) | Details about the configuration of the experimental setup |  yes  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [HttpUrl](HttpUrl.md) |
+| Domain Of | [PreparationProcedure](PreparationProcedure.md), [ElectrochemicalCell](ElectrochemicalCell.md), [Experimental](Experimental.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+| Multivalued | Yes |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| ['https://doi.org/10.1002/chem.201803418', 'https://doi.org/10.1016/0039-6028(85)90985-9'] |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/minimum_echemdb/references |
+| native | https://echemdb.github.io/metadata-schema/minimum_echemdb/references |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: references
+description: Publications that describe this object, such as the article that introduced
+  a preparation procedure or a cell design, in the order the source cites them. Give
+  each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without
+  a URL are named in the comment.
+examples:
+- value: '[''https://doi.org/10.1002/chem.201803418'', ''https://doi.org/10.1016/0039-6028(85)90985-9'']'
+from_schema: https://echemdb.github.io/metadata-schema/minimum_echemdb
+rank: 1000
+domain_of:
+- PreparationProcedure
+- ElectrochemicalCell
+- Experimental
+range: HttpUrl
+multivalued: true
+
+```
+</details></div>

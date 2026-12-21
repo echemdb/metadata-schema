@@ -1,0 +1,278 @@
+# Class: MaterialSource 
+
+
+_Information about the manufacturer and supplier of a material, such as a chemical or an electrode, and its purity as supplied._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/MaterialSource](https://echemdb.github.io/metadata-schema/source_data/MaterialSource)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class MaterialSource
+    click MaterialSource href "../MaterialSource/"
+      ProductSource <|-- MaterialSource
+        click ProductSource href "../ProductSource/"
+      
+      MaterialSource : comment
+        
+      MaterialSource : lot
+        
+      MaterialSource : manufacturer
+        
+      MaterialSource : model
+        
+      MaterialSource : purity
+        
+          
+    
+        
+        
+        MaterialSource --> "0..1" Purity : purity
+        click Purity href "../Purity/"
+    
+
+        
+      MaterialSource : supplier
+        
+      MaterialSource : url
+        
+      
+```
+
+
+
+
+
+## Inheritance
+* [ProductSource](ProductSource.md)
+    * **MaterialSource**
+
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [purity](purity.md) | 0..1 <br/> [Purity](Purity.md) | Purity as stated by the manufacturer or supplier |  |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [manufacturer](manufacturer.md) | 0..1 <br/> [String](String.md) | Name of the manufacturer | `Your Favorite Crystals GmbH` |
+| [supplier](supplier.md) | 0..1 <br/> [String](String.md) | Name of the supplier | `Chemicals & More Inc.` |
+| [model](model.md) | 0..1 <br/> [String](String.md) | Model, product, catalogue or part number | `PT111-10` |
+| [lot](lot.md) | 0..1 <br/> [String](String.md) | LOT or batch number | `LOT-2024-PT111` |
+| [url](url.md) | 0..1 <br/> [HttpUrl](HttpUrl.md) | URL of the product page, datasheet or technical documentation | `https://your-crystal-supplier.com/product/pt111` |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [Electrode](Electrode.md) | [source](source.md) | range | [MaterialSource](MaterialSource.md) |
+| [Component](Component.md) | [source](source.md) | range | [MaterialSource](MaterialSource.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/source_data
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/MaterialSource |
+| native | https://echemdb.github.io/metadata-schema/source_data/MaterialSource |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: MaterialSource
+description: Information about the manufacturer and supplier of a material, such as
+  a chemical or an electrode, and its purity as supplied.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+is_a: ProductSource
+attributes:
+  purity:
+    name: purity
+    description: Purity as stated by the manufacturer or supplier. The purity in which
+      the material was used belongs to the purity of the material itself.
+    from_schema: https://echemdb.github.io/metadata-schema/general/product_source
+    rank: 1000
+    domain_of:
+    - MaterialSource
+    - Electrode
+    - Component
+    range: Purity
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: MaterialSource
+description: Information about the manufacturer and supplier of a material, such as
+  a chemical or an electrode, and its purity as supplied.
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+is_a: ProductSource
+attributes:
+  purity:
+    name: purity
+    description: Purity as stated by the manufacturer or supplier. The purity in which
+      the material was used belongs to the purity of the material itself.
+    from_schema: https://echemdb.github.io/metadata-schema/general/product_source
+    rank: 1000
+    owner: MaterialSource
+    domain_of:
+    - MaterialSource
+    - Electrode
+    - Component
+    range: Purity
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: MaterialSource
+    domain_of:
+    - SourceData
+    - Curation
+    - Process
+    - Quantity
+    - Uncertainty
+    - Purity
+    - PreparationProcedure
+    - ProductSource
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - PartComponent
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    - Source
+    - Instrumentation
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - DataDescription
+    - Dialect
+    - FieldUnit
+    range: string
+  manufacturer:
+    name: manufacturer
+    description: Name of the manufacturer.
+    examples:
+    - value: Your Favorite Crystals GmbH
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: MaterialSource
+    domain_of:
+    - ProductSource
+    - Instrumentation
+    range: string
+  supplier:
+    name: supplier
+    description: Name of the supplier.
+    examples:
+    - value: Chemicals & More Inc.
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: MaterialSource
+    domain_of:
+    - ProductSource
+    - Instrumentation
+    range: string
+  model:
+    name: model
+    description: Model, product, catalogue or part number.
+    examples:
+    - value: PT111-10
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: MaterialSource
+    domain_of:
+    - ProductSource
+    - Instrumentation
+    range: string
+  lot:
+    name: lot
+    description: LOT or batch number.
+    examples:
+    - value: LOT-2024-PT111
+    from_schema: https://echemdb.github.io/metadata-schema/source_data
+    rank: 1000
+    owner: MaterialSource
+    domain_of:
+    - ProductSource
+    range: string
+  url:
+    name: url
+    description: URL of the product page, datasheet or technical documentation.
+    examples:
+    - value: https://your-crystal-supplier.com/product/pt111
+    from_schema: https://echemdb.github.io/metadata-schema/general/product_source
+    owner: MaterialSource
+    domain_of:
+    - Purity
+    - ProductSource
+    - Atmosphere
+    - Source
+    - Software
+    range: HttpUrl
+
+```
+</details>

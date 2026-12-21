@@ -1,0 +1,220 @@
+# Class: Stirring 
+
+
+_Stirring of the electrolyte._
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/svgdigitizer/Stirring](https://echemdb.github.io/metadata-schema/svgdigitizer/Stirring)
+
+
+
+
+
+```{mermaid}
+ classDiagram
+    class Stirring
+    click Stirring href "../Stirring/"
+      ControlledOperation <|-- Stirring
+        click ControlledOperation href "../ControlledOperation/"
+      
+      Stirring : comment
+        
+      Stirring : control
+        
+          
+    
+        
+        
+        Stirring --> "0..1" Control : control
+        click Control href "../Control/"
+    
+
+        
+      Stirring : rate
+        
+          
+    
+        
+        
+        Stirring --> "0..1" Quantity : rate
+        click Quantity href "../Quantity/"
+    
+
+        
+      
+```
+
+
+
+
+
+## Inheritance
+* [ControlledOperation](ControlledOperation.md)
+    * **Stirring**
+
+
+
+## Slots
+
+| Name | Cardinality and Range | Description | Examples |
+| ---  | --- | --- | --- |
+| [rate](rate.md) | 0..1 <br/> [Quantity](Quantity.md) | Stirring rate | `{value: 400, unit: 1 / min}` |
+| [comment](comment.md) | 0..1 <br/> [String](String.md) | Notes of the curator about the metadata of this object, such as open points, ... | `The paper also describes procedure (ii). It does not say which one was used for this curve.`,  `The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.` |
+| [control](control.md) | 0..1 <br/> [Control](Control.md) | How the operation was controlled |  |
+
+
+
+
+
+## Usages
+
+| used by | used in | type | used |
+| ---  | --- | --- | --- |
+| [MassTransport](MassTransport.md) | [stirring](stirring.md) | range | [Stirring](Stirring.md) |
+
+
+
+
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/svgdigitizer/Stirring |
+| native | https://echemdb.github.io/metadata-schema/svgdigitizer/Stirring |
+
+
+
+
+
+
+## LinkML Source
+
+<!-- TODO: investigate https://stackoverflow.com/questions/37606292/how-to-create-tabbed-code-blocks-in-mkdocs-or-sphinx -->
+
+### Direct
+
+<details>
+```yaml
+name: Stirring
+description: Stirring of the electrolyte.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+is_a: ControlledOperation
+attributes:
+  rate:
+    name: rate
+    description: Stirring rate.
+    examples:
+    - value: '{value: 400, unit: 1 / min}'
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    domain_of:
+    - Rotation
+    - Flow
+    - Stirring
+    range: Quantity
+    inlined: true
+
+```
+</details>
+
+### Induced
+
+<details>
+```yaml
+name: Stirring
+description: Stirring of the electrolyte.
+from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+is_a: ControlledOperation
+attributes:
+  rate:
+    name: rate
+    description: Stirring rate.
+    examples:
+    - value: '{value: 400, unit: 1 / min}'
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    owner: Stirring
+    domain_of:
+    - Rotation
+    - Flow
+    - Stirring
+    range: Quantity
+    inlined: true
+  comment:
+    name: comment
+    description: Notes of the curator about the metadata of this object, such as open
+      points, information that the source leaves unclear, or assumptions made during
+      curation. It does not describe the object itself.
+    examples:
+    - value: The paper also describes procedure (ii). It does not say which one was
+        used for this curve.
+    - value: The supplier is only given for the Pt(111) crystal. It is assumed that
+        the Ni(111) crystal is from the same supplier.
+    from_schema: https://echemdb.github.io/metadata-schema/svgdigitizer
+    rank: 1000
+    owner: Stirring
+    domain_of:
+    - Svgdigitizer
+    - Curation
+    - Process
+    - Eln
+    - ProductSource
+    - Instrumentation
+    - Quantity
+    - Uncertainty
+    - OperationParameters
+    - Control
+    - ControlledOperation
+    - MassTransport
+    - Experimental
+    - FigureDescription
+    - Software
+    - DataField
+    - Project
+    - Source
+    - Purity
+    - PreparationProcedure
+    - Electrode
+    - Shape
+    - Component
+    - Part
+    - PartComponent
+    - Electrolyte
+    - ElectrolyteContainer
+    - ElectrochemicalCell
+    - ChemicalIdentifiers
+    - Atmosphere
+    - System
+    range: string
+  control:
+    name: control
+    description: How the operation was controlled.
+    from_schema: https://echemdb.github.io/metadata-schema/experimental/operation
+    owner: Stirring
+    domain_of:
+    - ControlledQuantity
+    - ControlledOperation
+    range: Control
+    inlined: true
+
+```
+</details>

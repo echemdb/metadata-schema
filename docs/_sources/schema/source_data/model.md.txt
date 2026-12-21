@@ -1,0 +1,101 @@
+# Slot: model 
+
+
+_Model, product, catalogue or part number._
+
+
+
+
+
+
+URI: [https://echemdb.github.io/metadata-schema/source_data/model](https://echemdb.github.io/metadata-schema/source_data/model)
+<!-- no inheritance hierarchy -->
+
+
+
+
+
+## Applicable Classes
+
+| Name | Description | Modifies Slot |
+| --- | --- | --- |
+| [ProductSource](ProductSource.md) | Information about the manufacturer and supplier of a product |  no  |
+| [Instrumentation](Instrumentation.md) | The instruments used to perform the experiment |  no  |
+| [MaterialSource](MaterialSource.md) | Information about the manufacturer and supplier of a material, such as a chem... |  no  |
+
+
+
+
+
+
+## Properties
+
+### Type and Range
+
+| Property | Value |
+| --- | --- |
+| Range | [String](String.md) |
+| Domain Of | [ProductSource](ProductSource.md), [Instrumentation](Instrumentation.md) |
+
+### Cardinality and Requirements
+
+| Property | Value |
+| --- | --- |
+
+
+
+
+
+
+
+
+
+## Examples
+
+| Value |
+| --- |
+| PT111-10 |
+
+
+
+## Identifier and Mapping Information
+
+
+
+
+
+### Schema Source
+
+
+* from schema: https://echemdb.github.io/metadata-schema/source_data
+
+
+
+
+## Mappings
+
+| Mapping Type | Mapped Value |
+| ---  | ---  |
+| self | https://echemdb.github.io/metadata-schema/source_data/model |
+| native | https://echemdb.github.io/metadata-schema/source_data/model |
+
+
+
+
+## LinkML Source
+
+<details>
+```yaml
+name: model
+description: Model, product, catalogue or part number.
+examples:
+- value: PT111-10
+from_schema: https://echemdb.github.io/metadata-schema/source_data
+rank: 1000
+domain_of:
+- ProductSource
+- Instrumentation
+range: string
+
+```
+</details></div>
