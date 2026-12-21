@@ -626,7 +626,7 @@
               "type": "null"
             }
           ],
-          "description": "Source and supplier information for the cell."
+          "description": "Source and supplier information for a commercial cell."
         },
         "type": {
           "description": "Type of electrochemical cell, such as H-cell, beaker glass, flow cell.",
@@ -641,10 +641,38 @@
     },
     "ElectrochemicalCellSource": {
       "additionalProperties": false,
-      "description": "Source information for the electrochemical cell.",
+      "description": "Information about the source and supplier of a commercial electrochemical cell.",
       "properties": {
         "comment": {
           "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lot": {
+          "description": "LOT or batch number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer": {
+          "description": "Name of the manufacturer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "description": "Model, product or part number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "supplier": {
+          "description": "Name of the supplier.",
           "type": [
             "string",
             "null"

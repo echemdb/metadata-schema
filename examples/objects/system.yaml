@@ -206,7 +206,11 @@ electrochemicalCell:
       - Boiling in Milli-Q water.
   references: # publications that describe the cell, in the order the source cites them
     - https://doi.org/10.1002/chem.201803418
-  source:
+  source: # supplier of a commercial cell
+    manufacturer: Your Favorite Cells GmbH
+    supplier: Chemicals & More Inc.
+    model: H-CELL-100
+    lot: LOT-2024-H100
     url: https://your-cell-supplier.com/product/h-cell # product page of a commercial cell
 atmosphere:
     type: inert chamber # glove box, UHV, laboratory, conditions

@@ -1256,6 +1256,7 @@ class ElectrodeSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Your Favorite Crystals GmbH"}],
@@ -1271,6 +1272,7 @@ class ElectrodeSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                 ],
                 "examples": [{"value": "LOT-2024-PT111"}],
             }
@@ -1298,6 +1300,7 @@ class ElectrodeSource(ConfiguredBaseModel):
                 "domain_of": [
                     "ElectrodeSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "PT111-10"}],
@@ -1333,6 +1336,7 @@ class ElectrodeSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Chemicals & More Inc."}],
@@ -1745,6 +1749,7 @@ class ComponentSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Your Chemical Supplier Inc."}],
@@ -1760,6 +1765,7 @@ class ComponentSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Organic Chemistry II - Bar Group"}],
@@ -1775,6 +1781,7 @@ class ComponentSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                 ],
                 "examples": [{"value": "LOT12345"}],
             }
@@ -2163,6 +2170,7 @@ class PartComponentSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Chemours"}],
@@ -2178,6 +2186,7 @@ class PartComponentSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Chemicals & More Inc."}],
@@ -2192,6 +2201,7 @@ class PartComponentSource(ConfiguredBaseModel):
                 "domain_of": [
                     "ElectrodeSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "N117"}],
@@ -2207,6 +2217,7 @@ class PartComponentSource(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                 ],
                 "examples": [{"value": "LOT-2024-117"}],
             }
@@ -2621,7 +2632,7 @@ class ElectrochemicalCell(ConfiguredBaseModel):
     )
     source: Optional[ElectrochemicalCellSource] = Field(
         default=None,
-        description="""Source and supplier information for the cell.""",
+        description="""Source and supplier information for a commercial cell.""",
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
@@ -2638,7 +2649,7 @@ class ElectrochemicalCell(ConfiguredBaseModel):
 
 class ElectrochemicalCellSource(ConfiguredBaseModel):
     """
-    Source information for the electrochemical cell.
+    Information about the source and supplier of a commercial electrochemical cell.
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
@@ -2697,6 +2708,68 @@ class ElectrochemicalCellSource(ConfiguredBaseModel):
                         "same supplier."
                     },
                 ],
+            }
+        },
+    )
+    manufacturer: Optional[str] = Field(
+        default=None,
+        description="""Name of the manufacturer.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "ElectrodeSource",
+                    "ComponentSource",
+                    "PartComponentSource",
+                    "ElectrochemicalCellSource",
+                    "Instrumentation",
+                ],
+                "examples": [{"value": "Your Favorite Cells GmbH"}],
+            }
+        },
+    )
+    supplier: Optional[str] = Field(
+        default=None,
+        description="""Name of the supplier.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "ElectrodeSource",
+                    "ComponentSource",
+                    "PartComponentSource",
+                    "ElectrochemicalCellSource",
+                    "Instrumentation",
+                ],
+                "examples": [{"value": "Chemicals & More Inc."}],
+            }
+        },
+    )
+    model: Optional[str] = Field(
+        default=None,
+        description="""Model, product or part number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "ElectrodeSource",
+                    "PartComponentSource",
+                    "ElectrochemicalCellSource",
+                    "Instrumentation",
+                ],
+                "examples": [{"value": "H-CELL-100"}],
+            }
+        },
+    )
+    lot: Optional[str] = Field(
+        default=None,
+        description="""LOT or batch number.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "ElectrodeSource",
+                    "ComponentSource",
+                    "PartComponentSource",
+                    "ElectrochemicalCellSource",
+                ],
+                "examples": [{"value": "LOT-2024-H100"}],
             }
         },
     )
@@ -3774,6 +3847,7 @@ class Instrumentation(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Awesome Supplier Inc."}],
@@ -3807,6 +3881,7 @@ class Instrumentation(ConfiguredBaseModel):
                 "domain_of": [
                     "ElectrodeSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "P302NX5"}],
@@ -3822,6 +3897,7 @@ class Instrumentation(ConfiguredBaseModel):
                     "ElectrodeSource",
                     "ComponentSource",
                     "PartComponentSource",
+                    "ElectrochemicalCellSource",
                     "Instrumentation",
                 ],
                 "examples": [{"value": "Awesome Supplier Inc."}],
