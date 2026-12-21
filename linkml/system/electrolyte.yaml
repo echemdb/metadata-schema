@@ -34,6 +34,15 @@ classes:
     description: The properties and components of the electrolyte solution.
     slots:
       - comment
+      - preparationProcedure
+    slot_usage:
+      preparationProcedure:
+        description: >-
+          Procedures used to prepare the electrolyte from its components, such as dissolving,
+          mixing or purging, before the measurement. What was done to a single chemical, such as
+          purifying the water or drying a salt, belongs to the preparationProcedure of that component.
+        examples:
+          - value: "{steps: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}"
     attributes:
       type:
         range: ElectrolyteType
@@ -59,12 +68,6 @@ classes:
         inlined: true
         examples:
           - value: "{value: 1, unit: ''}"
-      preparationProcedure:
-        range: PreparationProcedure
-        description: Procedures used to prepare the electrolyte, such as purification or degassing, before the measurement.
-        inlined: true
-        examples:
-          - value: "{steps: ['Prepared from ultrapure water and suprapur HClO4', 'Purged with Ar for 30 min']}"
 
   ElectrolyteContainer:
     description: >-

@@ -848,21 +848,11 @@ class Purity(ConfiguredBaseModel):
             }
         },
     )
-    refinement: Optional[str] = Field(
-        default=None,
-        description="""Description of additional purification or treatment performed.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Purity", "ComponentSource"],
-                "examples": [{"value": "Triple distilled"}],
-            }
-        },
-    )
 
 
 class PreparationProcedure(ConfiguredBaseModel):
     """
-    Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement.
+    Procedures and methods used to prepare an object, such as a chemical, an electrode, a cell, or an electrolyte, before the measurement.
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
@@ -1094,261 +1084,22 @@ class ProductSource(ConfiguredBaseModel):
     )
 
 
-class Electrode(ConfiguredBaseModel):
+class MaterialSource(ProductSource):
     """
-    An electrode used in the electrochemical cell, such as working, reference, counter, or collector electrode.
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrode"}
-    )
-
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Curation",
-                    "Process",
-                    "Quantity",
-                    "Uncertainty",
-                    "Purity",
-                    "PreparationProcedure",
-                    "ProductSource",
-                    "Electrode",
-                    "Shape",
-                    "Component",
-                    "Part",
-                    "PartComponent",
-                    "Electrolyte",
-                    "ElectrolyteContainer",
-                    "ElectrochemicalCell",
-                    "ChemicalIdentifiers",
-                    "Atmosphere",
-                    "System",
-                    "Source",
-                    "Instrumentation",
-                    "OperationParameters",
-                    "Control",
-                    "ControlledOperation",
-                    "MassTransport",
-                    "Experimental",
-                    "FigureDescription",
-                    "Software",
-                    "DataField",
-                    "DataDescription",
-                    "Dialect",
-                    "FieldUnit",
-                    "SourceData",
-                ],
-                "examples": [
-                    {
-                        "value": "The paper also describes procedure (ii). It does not "
-                        "say which one was used for this curve."
-                    },
-                    {
-                        "value": "The supplier is only given for the Pt(111) crystal. "
-                        "It is assumed that the Ni(111) crystal is from the "
-                        "same supplier."
-                    },
-                ],
-            }
-        },
-    )
-    name: str = Field(
-        default=...,
-        description="""Name or identifier for the electrode.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Process",
-                    "Electrode",
-                    "Component",
-                    "Part",
-                    "PartComponent",
-                    "Instrumentation",
-                    "Software",
-                    "DataField",
-                    "FieldUnit",
-                ],
-                "examples": [{"value": "WE1"}],
-            }
-        },
-    )
-    function: str = Field(
-        default=...,
-        description="""Role of the electrode in the electrochemical cell. Typical values: working electrode, counter electrode, reference electrode.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode"],
-                "examples": [
-                    {"value": "working electrode"},
-                    {"value": "counter electrode"},
-                    {"value": "reference electrode"},
-                ],
-            }
-        },
-    )
-    redoxSystem: Optional[str] = Field(
-        default=None,
-        description="""Name of the reference electrode redox system (RHE, SCE, Ag/AgCl, etc.).""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode"],
-                "examples": [{"value": "RHE"}, {"value": "Ag/AgCl"}, {"value": "SCE"}],
-            }
-        },
-    )
-    description: Optional[str] = Field(
-        default=None,
-        description="""Detailed description of the electrode (especially for custom-made electrodes).""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "Shape",
-                    "Part",
-                    "PartComponent",
-                    "ElectrolyteContainer",
-                    "Atmosphere",
-                    "Control",
-                    "Experimental",
-                    "DataField",
-                    "FieldUnit",
-                ],
-                "examples": [
-                    {
-                        "value": "Home-made Pt wire electrode, flame-annealed before "
-                        "use"
-                    }
-                ],
-            }
-        },
-    )
-    geometricElectrolyteContactArea: Optional[Quantity] = Field(
-        default=None,
-        description="""Geometric surface area of electrode in contact with electrolyte.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode"],
-                "examples": [{"value": "{value: 0.196, unit: cm2}"}],
-            }
-        },
-    )
-    purity: Optional[Purity] = Field(
-        default=None,
-        description="""Purity specifications of the electrode material.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Component",
-                    "ComponentSource",
-                ]
-            }
-        },
-    )
-    preparationProcedure: Optional[PreparationProcedure] = Field(
-        default=None,
-        description="""Procedures used to prepare the electrode before measurement.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode", "Electrolyte", "ElectrochemicalCell"]
-            }
-        },
-    )
-    shape: Optional[Shape] = Field(
-        default=None,
-        description="""Physical shape and dimensions of the electrode.""",
-        json_schema_extra={"linkml_meta": {"domain_of": ["Electrode"]}},
-    )
-    source: Optional[ElectrodeSource] = Field(
-        default=None,
-        description="""Source and supplier information for the electrode.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "Component",
-                    "PartComponent",
-                    "ElectrochemicalCell",
-                    "SourceData",
-                ]
-            }
-        },
-    )
-    type: Optional[str] = Field(
-        default=None,
-        description="""Type of electrode, such as single crystal, powder catalyst, metal sheet, or metal wire.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Uncertainty",
-                    "Electrode",
-                    "Shape",
-                    "Component",
-                    "Part",
-                    "Electrolyte",
-                    "ElectrochemicalCell",
-                    "Atmosphere",
-                    "System",
-                    "Instrumentation",
-                    "FigureDescription",
-                    "DataField",
-                ],
-                "examples": [
-                    {"value": "single crystal"},
-                    {"value": "powder catalyst"},
-                    {"value": "metal wire"},
-                ],
-            }
-        },
-    )
-    material: Optional[str] = Field(
-        default=None,
-        description="""Chemical symbol or abbreviation of the electrode material.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode", "PartComponent"],
-                "examples": [{"value": "Pt"}, {"value": "Au"}, {"value": "GC"}],
-            }
-        },
-    )
-    crystallographicOrientation: Optional[str] = Field(
-        default=None,
-        description="""Miller indices of the surface orientation or 'poly' for polycrystalline. Always use spaces for value separation.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode"],
-                "examples": [{"value": "(1 1 1)"}, {"value": "poly"}],
-            }
-        },
-    )
-
-
-class ElectrodeSource(ProductSource):
-    """
-    Information about the manufacturer and supplier of the electrode.
+    Information about the manufacturer and supplier of a material, such as a chemical or an electrode, and its purity as supplied.
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrode"}
+        {
+            "from_schema": "https://echemdb.github.io/metadata-schema/general/product_source"
+        }
     )
 
     purity: Optional[Purity] = Field(
         default=None,
-        description="""Purity specifications from the manufacturer or supplier.""",
+        description="""Purity as stated by the manufacturer or supplier. The purity in which the material was used belongs to the purity of the material itself.""",
         json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Component",
-                    "ComponentSource",
-                ]
-            }
+            "linkml_meta": {"domain_of": ["MaterialSource", "Electrode", "Component"]}
         },
     )
     comment: Optional[str] = Field(
@@ -1459,6 +1210,248 @@ class ElectrodeSource(ProductSource):
                 "examples": [
                     {"value": "https://your-crystal-supplier.com/product/pt111"}
                 ],
+            }
+        },
+    )
+
+
+class Electrode(ConfiguredBaseModel):
+    """
+    An electrode used in the electrochemical cell, such as working, reference, counter, or collector electrode.
+    """
+
+    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
+        {
+            "from_schema": "https://echemdb.github.io/metadata-schema/system/electrode",
+            "slot_usage": {
+                "preparationProcedure": {
+                    "description": "Procedures used to "
+                    "prepare the electrode "
+                    "before measurement.",
+                    "name": "preparationProcedure",
+                }
+            },
+        }
+    )
+
+    comment: Optional[str] = Field(
+        default=None,
+        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Curation",
+                    "Process",
+                    "Quantity",
+                    "Uncertainty",
+                    "Purity",
+                    "PreparationProcedure",
+                    "ProductSource",
+                    "Electrode",
+                    "Shape",
+                    "Component",
+                    "Part",
+                    "PartComponent",
+                    "Electrolyte",
+                    "ElectrolyteContainer",
+                    "ElectrochemicalCell",
+                    "ChemicalIdentifiers",
+                    "Atmosphere",
+                    "System",
+                    "Source",
+                    "Instrumentation",
+                    "OperationParameters",
+                    "Control",
+                    "ControlledOperation",
+                    "MassTransport",
+                    "Experimental",
+                    "FigureDescription",
+                    "Software",
+                    "DataField",
+                    "DataDescription",
+                    "Dialect",
+                    "FieldUnit",
+                    "SourceData",
+                ],
+                "examples": [
+                    {
+                        "value": "The paper also describes procedure (ii). It does not "
+                        "say which one was used for this curve."
+                    },
+                    {
+                        "value": "The supplier is only given for the Pt(111) crystal. "
+                        "It is assumed that the Ni(111) crystal is from the "
+                        "same supplier."
+                    },
+                ],
+            }
+        },
+    )
+    preparationProcedure: Optional[PreparationProcedure] = Field(
+        default=None,
+        description="""Procedures used to prepare the electrode before measurement.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "Component",
+                    "Electrolyte",
+                    "ElectrochemicalCell",
+                ]
+            }
+        },
+    )
+    name: str = Field(
+        default=...,
+        description="""Name or identifier for the electrode.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Process",
+                    "Electrode",
+                    "Component",
+                    "Part",
+                    "PartComponent",
+                    "Instrumentation",
+                    "Software",
+                    "DataField",
+                    "FieldUnit",
+                ],
+                "examples": [{"value": "WE1"}],
+            }
+        },
+    )
+    function: str = Field(
+        default=...,
+        description="""Role of the electrode in the electrochemical cell. Typical values: working electrode, counter electrode, reference electrode.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["Electrode"],
+                "examples": [
+                    {"value": "working electrode"},
+                    {"value": "counter electrode"},
+                    {"value": "reference electrode"},
+                ],
+            }
+        },
+    )
+    redoxSystem: Optional[str] = Field(
+        default=None,
+        description="""Name of the reference electrode redox system (RHE, SCE, Ag/AgCl, etc.).""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["Electrode"],
+                "examples": [{"value": "RHE"}, {"value": "Ag/AgCl"}, {"value": "SCE"}],
+            }
+        },
+    )
+    description: Optional[str] = Field(
+        default=None,
+        description="""Detailed description of the electrode (especially for custom-made electrodes).""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "Shape",
+                    "Part",
+                    "PartComponent",
+                    "ElectrolyteContainer",
+                    "Atmosphere",
+                    "Control",
+                    "Experimental",
+                    "DataField",
+                    "FieldUnit",
+                ],
+                "examples": [
+                    {
+                        "value": "Home-made Pt wire electrode, flame-annealed before "
+                        "use"
+                    }
+                ],
+            }
+        },
+    )
+    geometricElectrolyteContactArea: Optional[Quantity] = Field(
+        default=None,
+        description="""Geometric surface area of electrode in contact with electrolyte.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["Electrode"],
+                "examples": [{"value": "{value: 0.196, unit: cm2}"}],
+            }
+        },
+    )
+    purity: Optional[Purity] = Field(
+        default=None,
+        description="""Purity of the electrode material as it was used, i.e., after its preparationProcedure.""",
+        json_schema_extra={
+            "linkml_meta": {"domain_of": ["MaterialSource", "Electrode", "Component"]}
+        },
+    )
+    shape: Optional[Shape] = Field(
+        default=None,
+        description="""Physical shape and dimensions of the electrode.""",
+        json_schema_extra={"linkml_meta": {"domain_of": ["Electrode"]}},
+    )
+    source: Optional[MaterialSource] = Field(
+        default=None,
+        description="""Information about the manufacturer and supplier of the electrode, and its purity as supplied.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "Component",
+                    "PartComponent",
+                    "ElectrochemicalCell",
+                    "SourceData",
+                ]
+            }
+        },
+    )
+    type: Optional[str] = Field(
+        default=None,
+        description="""Type of electrode, such as single crystal, powder catalyst, metal sheet, or metal wire.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Uncertainty",
+                    "Electrode",
+                    "Shape",
+                    "Component",
+                    "Part",
+                    "Electrolyte",
+                    "ElectrochemicalCell",
+                    "Atmosphere",
+                    "System",
+                    "Instrumentation",
+                    "FigureDescription",
+                    "DataField",
+                ],
+                "examples": [
+                    {"value": "single crystal"},
+                    {"value": "powder catalyst"},
+                    {"value": "metal wire"},
+                ],
+            }
+        },
+    )
+    material: Optional[str] = Field(
+        default=None,
+        description="""Chemical symbol or abbreviation of the electrode material.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["Electrode", "PartComponent"],
+                "examples": [{"value": "Pt"}, {"value": "Au"}, {"value": "GC"}],
+            }
+        },
+    )
+    crystallographicOrientation: Optional[str] = Field(
+        default=None,
+        description="""Miller indices of the surface orientation or 'poly' for polycrystalline. Always use spaces for value separation.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": ["Electrode"],
+                "examples": [{"value": "(1 1 1)"}, {"value": "poly"}],
             }
         },
     )
@@ -1608,7 +1601,44 @@ class Component(ConfiguredBaseModel):
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/general/component"}
+        {
+            "from_schema": "https://echemdb.github.io/metadata-schema/general/component",
+            "slot_usage": {
+                "preparationProcedure": {
+                    "description": "What was done to the "
+                    "chemical before it "
+                    "was used, such as "
+                    "drying, distilling, "
+                    "purifying or "
+                    "synthesizing it. "
+                    "Preparing the "
+                    "electrolyte from its "
+                    "components belongs to "
+                    "the "
+                    "preparationProcedure "
+                    "of the electrolyte.",
+                    "examples": [
+                        {
+                            "value": "{steps: "
+                            "['Purified "
+                            "with a "
+                            "Milli-Q "
+                            "system "
+                            "(Millipore)']}"
+                        },
+                        {
+                            "value": "{steps: "
+                            "['Dried under "
+                            "dynamic "
+                            "vacuum at 80 "
+                            "°C for 7 "
+                            "days']}"
+                        },
+                    ],
+                    "name": "preparationProcedure",
+                }
+            },
+        }
     )
 
     comment: Optional[str] = Field(
@@ -1659,6 +1689,30 @@ class Component(ConfiguredBaseModel):
                         "value": "The supplier is only given for the Pt(111) crystal. "
                         "It is assumed that the Ni(111) crystal is from the "
                         "same supplier."
+                    },
+                ],
+            }
+        },
+    )
+    preparationProcedure: Optional[PreparationProcedure] = Field(
+        default=None,
+        description="""What was done to the chemical before it was used, such as drying, distilling, purifying or synthesizing it. Preparing the electrolyte from its components belongs to the preparationProcedure of the electrolyte.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "Component",
+                    "Electrolyte",
+                    "ElectrochemicalCell",
+                ],
+                "examples": [
+                    {
+                        "value": "{steps: ['Purified with a Milli-Q system "
+                        "(Millipore)']}"
+                    },
+                    {
+                        "value": "{steps: ['Dried under dynamic vacuum at 80 °C for 7 "
+                        "days']}"
                     },
                 ],
             }
@@ -1728,9 +1782,9 @@ class Component(ConfiguredBaseModel):
             }
         },
     )
-    source: Optional[ComponentSource] = Field(
+    source: Optional[MaterialSource] = Field(
         default=None,
-        description="""Information about the supplier and supplied quality of the chemical.""",
+        description="""Information about the manufacturer and supplier of the chemical, and its purity as supplied.""",
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
@@ -1745,16 +1799,9 @@ class Component(ConfiguredBaseModel):
     )
     purity: Optional[Purity] = Field(
         default=None,
-        description="""Purity level of the chemical component after the purification process.""",
+        description="""Purity of the chemical as it was used, i.e., after its preparationProcedure.""",
         json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Component",
-                    "ComponentSource",
-                ]
-            }
+            "linkml_meta": {"domain_of": ["MaterialSource", "Electrode", "Component"]}
         },
     )
     partialPressure: Optional[Quantity] = Field(
@@ -1794,162 +1841,6 @@ class Component(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": ["Component"],
                 "examples": [{"value": "{value: 1.013, unit: bar}"}],
-            }
-        },
-    )
-
-
-class ComponentSource(ProductSource):
-    """
-    Information about the manufacturer, supplier and quality of the chemical component.
-    """
-
-    linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/general/component"}
-    )
-
-    purity: Optional[Purity] = Field(
-        default=None,
-        description="""Stated purity level from the supplier or manufacturer.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Electrode",
-                    "ElectrodeSource",
-                    "Component",
-                    "ComponentSource",
-                ]
-            }
-        },
-    )
-    refinement: Optional[str] = Field(
-        default=None,
-        description="""Any additional purification or treatment performed.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Purity", "ComponentSource"],
-                "examples": [{"value": "Recrystallized from ethanol"}],
-            }
-        },
-    )
-    quality: Optional[str] = Field(
-        default=None,
-        description="""Quality grade of the chemical.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["ComponentSource"],
-                "examples": [{"value": "ACS reagent grade"}],
-            }
-        },
-    )
-    comment: Optional[str] = Field(
-        default=None,
-        description="""Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Curation",
-                    "Process",
-                    "Quantity",
-                    "Uncertainty",
-                    "Purity",
-                    "PreparationProcedure",
-                    "ProductSource",
-                    "Electrode",
-                    "Shape",
-                    "Component",
-                    "Part",
-                    "PartComponent",
-                    "Electrolyte",
-                    "ElectrolyteContainer",
-                    "ElectrochemicalCell",
-                    "ChemicalIdentifiers",
-                    "Atmosphere",
-                    "System",
-                    "Source",
-                    "Instrumentation",
-                    "OperationParameters",
-                    "Control",
-                    "ControlledOperation",
-                    "MassTransport",
-                    "Experimental",
-                    "FigureDescription",
-                    "Software",
-                    "DataField",
-                    "DataDescription",
-                    "Dialect",
-                    "FieldUnit",
-                    "SourceData",
-                ],
-                "examples": [
-                    {
-                        "value": "The paper also describes procedure (ii). It does not "
-                        "say which one was used for this curve."
-                    },
-                    {
-                        "value": "The supplier is only given for the Pt(111) crystal. "
-                        "It is assumed that the Ni(111) crystal is from the "
-                        "same supplier."
-                    },
-                ],
-            }
-        },
-    )
-    manufacturer: Optional[str] = Field(
-        default=None,
-        description="""Name of the manufacturer.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["ProductSource", "Instrumentation"],
-                "examples": [{"value": "Your Favorite Crystals GmbH"}],
-            }
-        },
-    )
-    supplier: Optional[str] = Field(
-        default=None,
-        description="""Name of the supplier.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["ProductSource", "Instrumentation"],
-                "examples": [{"value": "Chemicals & More Inc."}],
-            }
-        },
-    )
-    model: Optional[str] = Field(
-        default=None,
-        description="""Model, product, catalogue or part number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["ProductSource", "Instrumentation"],
-                "examples": [{"value": "PT111-10"}],
-            }
-        },
-    )
-    lot: Optional[str] = Field(
-        default=None,
-        description="""LOT or batch number.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["ProductSource"],
-                "examples": [{"value": "LOT-2024-PT111"}],
-            }
-        },
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="""URL of the product page, datasheet or technical documentation.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Purity",
-                    "ProductSource",
-                    "Atmosphere",
-                    "Source",
-                    "Software",
-                ],
-                "examples": [
-                    {"value": "https://your-crystal-supplier.com/product/pt111"}
-                ],
             }
         },
     )
@@ -2241,7 +2132,42 @@ class Electrolyte(ConfiguredBaseModel):
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/system/electrolyte"}
+        {
+            "from_schema": "https://echemdb.github.io/metadata-schema/system/electrolyte",
+            "slot_usage": {
+                "preparationProcedure": {
+                    "description": "Procedures used to "
+                    "prepare the "
+                    "electrolyte from its "
+                    "components, such as "
+                    "dissolving, mixing or "
+                    "purging, before the "
+                    "measurement. What was "
+                    "done to a single "
+                    "chemical, such as "
+                    "purifying the water "
+                    "or drying a salt, "
+                    "belongs to the "
+                    "preparationProcedure "
+                    "of that component.",
+                    "examples": [
+                        {
+                            "value": "{steps: "
+                            "['Prepared "
+                            "from "
+                            "ultrapure "
+                            "water and "
+                            "suprapur "
+                            "HClO4', "
+                            "'Purged with "
+                            "Ar for 30 "
+                            "min']}"
+                        }
+                    ],
+                    "name": "preparationProcedure",
+                }
+            },
+        }
     )
 
     comment: Optional[str] = Field(
@@ -2297,6 +2223,26 @@ class Electrolyte(ConfiguredBaseModel):
             }
         },
     )
+    preparationProcedure: Optional[PreparationProcedure] = Field(
+        default=None,
+        description="""Procedures used to prepare the electrolyte from its components, such as dissolving, mixing or purging, before the measurement. What was done to a single chemical, such as purifying the water or drying a salt, belongs to the preparationProcedure of that component.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "Component",
+                    "Electrolyte",
+                    "ElectrochemicalCell",
+                ],
+                "examples": [
+                    {
+                        "value": "{steps: ['Prepared from ultrapure water and suprapur "
+                        "HClO4', 'Purged with Ar for 30 min']}"
+                    }
+                ],
+            }
+        },
+    )
     type: ElectrolyteType = Field(
         default=...,
         description="""Type of electrolyte defined by the solvent.""",
@@ -2344,21 +2290,6 @@ class Electrolyte(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": ["Electrolyte"],
                 "examples": [{"value": "{value: 1, unit: ''}"}],
-            }
-        },
-    )
-    preparationProcedure: Optional[PreparationProcedure] = Field(
-        default=None,
-        description="""Procedures used to prepare the electrolyte, such as purification or degassing, before the measurement.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode", "Electrolyte", "ElectrochemicalCell"],
-                "examples": [
-                    {
-                        "value": "{steps: ['Prepared from ultrapure water and suprapur "
-                        "HClO4', 'Purged with Ar for 30 min']}"
-                    }
-                ],
             }
         },
     )
@@ -2472,6 +2403,27 @@ class ElectrochemicalCell(ConfiguredBaseModel):
         {
             "from_schema": "https://echemdb.github.io/metadata-schema/system/electrochemical_cell",
             "slot_usage": {
+                "preparationProcedure": {
+                    "description": "Procedures used to "
+                    "prepare the cell, "
+                    "such as cleaning, "
+                    "before the "
+                    "measurement.",
+                    "examples": [
+                        {
+                            "value": "{steps: "
+                            "['Cleaned "
+                            "with aqua "
+                            "regia', "
+                            "'Rinsed with "
+                            "ultrapure "
+                            "water', "
+                            "'Dried in Ar "
+                            "stream']}"
+                        }
+                    ],
+                    "name": "preparationProcedure",
+                },
                 "references": {
                     "description": "Publications that describe the "
                     "cell, in the order the source "
@@ -2486,7 +2438,7 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                         {"value": "['https://doi.org/10.1002/chem.201803418']"}
                     ],
                     "name": "references",
-                }
+                },
             },
         }
     )
@@ -2558,6 +2510,26 @@ class ElectrochemicalCell(ConfiguredBaseModel):
             }
         },
     )
+    preparationProcedure: Optional[PreparationProcedure] = Field(
+        default=None,
+        description="""Procedures used to prepare the cell, such as cleaning, before the measurement.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Electrode",
+                    "Component",
+                    "Electrolyte",
+                    "ElectrochemicalCell",
+                ],
+                "examples": [
+                    {
+                        "value": "{steps: ['Cleaned with aqua regia', 'Rinsed with "
+                        "ultrapure water', 'Dried in Ar stream']}"
+                    }
+                ],
+            }
+        },
+    )
     type: Optional[str] = Field(
         default=None,
         description="""Type of electrochemical cell, such as H-cell, beaker glass, flow cell.""",
@@ -2602,21 +2574,6 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                 "domain_of": ["ElectrochemicalCell"],
                 "examples": [
                     {"value": "Three-electrode setup with glass cell and Teflon " "cap"}
-                ],
-            }
-        },
-    )
-    preparationProcedure: Optional[PreparationProcedure] = Field(
-        default=None,
-        description="""Procedures used to prepare the cell, such as cleaning, before the measurement.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": ["Electrode", "Electrolyte", "ElectrochemicalCell"],
-                "examples": [
-                    {
-                        "value": "{steps: ['Cleaned with aqua regia', 'Rinsed with "
-                        "ultrapure water', 'Dried in Ar stream']}"
-                    }
                 ],
             }
         },
@@ -5147,11 +5104,10 @@ Uncertainty.model_rebuild()
 Purity.model_rebuild()
 PreparationProcedure.model_rebuild()
 ProductSource.model_rebuild()
+MaterialSource.model_rebuild()
 Electrode.model_rebuild()
-ElectrodeSource.model_rebuild()
 Shape.model_rebuild()
 Component.model_rebuild()
-ComponentSource.model_rebuild()
 Part.model_rebuild()
 PartComponent.model_rebuild()
 Electrolyte.model_rebuild()

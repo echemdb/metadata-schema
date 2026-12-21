@@ -33,6 +33,10 @@ classes:
     description: An electrode used in the electrochemical cell, such as working, reference, counter, or collector electrode.
     slots:
       - comment
+      - preparationProcedure
+    slot_usage:
+      preparationProcedure:
+        description: Procedures used to prepare the electrode before measurement.
     attributes:
       name:
         range: string
@@ -70,19 +74,15 @@ classes:
           - value: "{value: 0.196, unit: cm2}"
       purity:
         range: Purity
-        description: Purity specifications of the electrode material.
-        inlined: true
-      preparationProcedure:
-        range: PreparationProcedure
-        description: Procedures used to prepare the electrode before measurement.
+        description: Purity of the electrode material as it was used, i.e., after its preparationProcedure.
         inlined: true
       shape:
         range: Shape
         description: Physical shape and dimensions of the electrode.
         inlined: true
       source:
-        range: ElectrodeSource
-        description: Source and supplier information for the electrode.
+        range: MaterialSource
+        description: Information about the manufacturer and supplier of the electrode, and its purity as supplied.
         inlined: true
       type:
         range: string
@@ -104,15 +104,6 @@ classes:
         examples:
           - value: "(1 1 1)"
           - value: "poly"
-
-  ElectrodeSource:
-    is_a: ProductSource
-    description: Information about the manufacturer and supplier of the electrode.
-    attributes:
-      purity:
-        range: Purity
-        description: Purity specifications from the manufacturer or supplier.
-        inlined: true
 
   Shape:
     description: Physical dimensions and shape of the electrode.

@@ -62,8 +62,3 @@ classes:
         description: URL with further details on the purity or container.
         examples:
           - value: "https://your-chemical-supplier.com/specification/12345"
-      refinement:
-        range: string
-        description: Description of additional purification or treatment performed.
-        examples:
-          - value: "Triple distilled"

@@ -13,6 +13,7 @@ imports:
   - ./chemical_identifiers
   - ./comment
   - ./product_source
+  - ./preparation_procedure
 
 default_range: string
 
@@ -38,6 +39,16 @@ classes:
     description: A chemical component of the electrolyte solution.
     slots:
       - comment
+      - preparationProcedure
+    slot_usage:
+      preparationProcedure:
+        description: >-
+          What was done to the chemical before it was used, such as drying, distilling,
+          purifying or synthesizing it. Preparing the electrolyte from its components belongs
+          to the preparationProcedure of the electrolyte.
+        examples:
+          - value: "{steps: ['Purified with a Milli-Q system (Millipore)']}"
+          - value: "{steps: ['Dried under dynamic vacuum at 80 °C for 7 days']}"
     attributes:
       name:
         range: string
@@ -66,12 +77,12 @@ classes:
         examples:
           - value: "{value: 0.1, unit: mol / l}"
       source:
-        range: ComponentSource
-        description: Information about the supplier and supplied quality of the chemical.
+        range: MaterialSource
+        description: Information about the manufacturer and supplier of the chemical, and its purity as supplied.
         inlined: true
       purity:
         range: Purity
-        description: Purity level of the chemical component after the purification process.
+        description: Purity of the chemical as it was used, i.e., after its preparationProcedure.
         inlined: true
       partialPressure:
         range: Quantity
@@ -97,22 +108,3 @@ classes:
         inlined: true
         examples:
           - value: "{value: 1.013, unit: bar}"
-
-  ComponentSource:
-    is_a: ProductSource
-    description: Information about the manufacturer, supplier and quality of the chemical component.
-    attributes:
-      purity:
-        range: Purity
-        description: Stated purity level from the supplier or manufacturer.
-        inlined: true
-      refinement:
-        range: string
-        description: Any additional purification or treatment performed.
-        examples:
-          - value: "Recrystallized from ethanol"
-      quality:
-        range: string
-        description: Quality grade of the chemical.
-        examples:
-          - value: "ACS reagent grade"

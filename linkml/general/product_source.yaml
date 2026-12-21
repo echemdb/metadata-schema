@@ -1,6 +1,6 @@
 id: https://echemdb.github.io/metadata-schema/general/product_source
 name: product_source
-description: Shared slots and class for the source of a product, such as an electrode, a chemical, a cell or the material of a part.
+description: Shared slots and classes for the source of a product, such as an electrode, a chemical, a cell or the material of a part.
 
 prefixes:
   echemdb: https://echemdb.github.io/metadata-schema/
@@ -10,6 +10,7 @@ imports:
   - linkml:types
   - ./url
   - ./comment
+  - ./purity
 
 default_range: string
 
@@ -50,3 +51,16 @@ classes:
         description: URL of the product page, datasheet or technical documentation.
         examples:
           - value: "https://your-crystal-supplier.com/product/pt111"
+
+  MaterialSource:
+    is_a: ProductSource
+    description: >-
+      Information about the manufacturer and supplier of a material, such as a chemical or an
+      electrode, and its purity as supplied.
+    attributes:
+      purity:
+        range: Purity
+        description: >-
+          Purity as stated by the manufacturer or supplier. The purity in which the material
+          was used belongs to the purity of the material itself.
+        inlined: true

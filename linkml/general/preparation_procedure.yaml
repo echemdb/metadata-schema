@@ -13,9 +13,17 @@ imports:
 
 default_range: string
 
+slots:
+  preparationProcedure:
+    range: PreparationProcedure
+    inlined: true
+    description: >-
+      What was done to this object before the measurement, such as cleaning, purifying,
+      drying or assembling it, in the order in which it was done.
+
 classes:
   PreparationProcedure:
-    description: Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement.
+    description: Procedures and methods used to prepare an object, such as a chemical, an electrode, a cell, or an electrolyte, before the measurement.
     slots:
       - comment
       - references

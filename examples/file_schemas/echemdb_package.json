@@ -72,9 +72,13 @@
                                         "unit": "volume percent",
                                         "value": 100
                                     },
-                                    "source": {
-                                        "quality": "ultrapure water",
-                                        "refinement": "Millipore MilliQ"
+                                    "preparationProcedure": {
+                                        "steps": [
+                                            "Purified with a Millipore Milli-Q system."
+                                        ]
+                                    },
+                                    "purity": {
+                                        "grade": "ultrapure water"
                                     },
                                     "type": "solvent"
                                 },
