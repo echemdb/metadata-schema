@@ -638,6 +638,18 @@
           ],
           "description": "Procedures used to prepare the cell, such as cleaning, before the measurement."
         },
+        "references": {
+          "description": "Publications that describe the cell, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment. The product page of a commercial cell belongs to source.url.",
+          "items": {
+            "format": "uri",
+            "pattern": "^https?://.*$",
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "source": {
           "anyOf": [
             {
@@ -671,20 +683,8 @@
             "null"
           ]
         },
-        "references": {
-          "description": "Publications that describe the cell, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment. The product page of a commercial cell belongs to url.",
-          "items": {
-            "format": "uri",
-            "pattern": "^https?://.*$",
-            "type": "string"
-          },
-          "type": [
-            "array",
-            "null"
-          ]
-        },
         "url": {
-          "description": "URL of the product page or technical documentation of a commercial cell. Publications that describe the cell belong to references.",
+          "description": "URL of the product page or technical documentation of a commercial cell. Publications that describe the cell belong to the references of the cell.",
           "format": "uri",
           "pattern": "^https?://.*$",
           "type": [

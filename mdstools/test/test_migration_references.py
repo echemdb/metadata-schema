@@ -102,12 +102,50 @@ def test_transform_moves_experimental_url():
     }
 
 
-def test_transform_moves_doi_of_cell_source():
-    """A DOI URL on the source of the cell moves to references."""
-    before = _cell_source({"url": DOI, "comment": "Note."})
-    assert _url_to_references(before) == _cell_source(
-        {"references": [DOI], "comment": "Note."}
-    )
+def test_transform_moves_doi_of_cell_source_to_cell():
+    """A DOI URL on the source of the cell moves to the references of the cell."""
+    before = {
+        "system": {"electrochemicalCell": {"type": "H-cell", "source": {"url": DOI}}}
+    }
+    after = _url_to_references(before)
+    assert after == {
+        "system": {"electrochemicalCell": {"type": "H-cell", "references": [DOI]}}
+    }
+    assert before["system"]["electrochemicalCell"]["source"] == {"url": DOI}
+
+
+def test_transform_keeps_rest_of_cell_source():
+    """A source that holds more than the DOI stays, after the references."""
+    after = _url_to_references(_cell_source({"url": DOI, "comment": "Note."}))
+    cell = after["system"]["electrochemicalCell"]
+    assert list(cell.items()) == [
+        ("references", [DOI]),
+        ("source", {"comment": "Note."}),
+    ]
+
+
+def test_transform_cell_doi_already_listed():
+    """A DOI URL already in the references of the cell is dropped."""
+    doc = {
+        "system": {"electrochemicalCell": {"references": [DOI], "source": {"url": DOI}}}
+    }
+    assert _url_to_references(doc) == {
+        "system": {"electrochemicalCell": {"references": [DOI]}}
+    }
+
+
+def test_transform_raises_on_cell_doi_and_other_references():
+    """A cell with other references and a DOI on its source needs manual resolution."""
+    doc = {
+        "system": {
+            "electrochemicalCell": {
+                "references": ["https://doi.org/10.1/x"],
+                "source": {"url": DOI},
+            }
+        }
+    }
+    with pytest.raises(ValueError, match="both url and references"):
+        _url_to_references(doc)
 
 
 def test_transform_keeps_product_page_of_cell_source():
@@ -133,7 +171,11 @@ def test_transform_is_idempotent():
         {"system": {}},
         _system({"references": [DOI]}),
         _system({}),
-        _cell_source({"references": [DOI], "url": PAGE}),
+        {
+            "system": {
+                "electrochemicalCell": {"references": [DOI], "source": {"url": PAGE}}
+            }
+        },
         {"experimental": {"references": [DOI]}},
     ):
         assert _url_to_references(doc) == doc
@@ -176,7 +218,8 @@ def test_fixture_fails_current_schema_but_validates_after_migration(monkeypatch)
     ):
         assert "url" not in procedure
         assert procedure["references"]
-    assert system["electrochemicalCell"]["source"] == {"references": [DOI]}
+    assert system["electrochemicalCell"]["references"] == [DOI]
+    assert "source" not in system["electrochemicalCell"]
     assert migrated["experimental"]["references"] == [DOI]
     assert migrated["source"]["url"] == DOI
     assert migrated["echemdbSchemaVersion"] == "0.11.0"

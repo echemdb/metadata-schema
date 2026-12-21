@@ -57,7 +57,7 @@ system:
         - Storing in highly concentrated KOH.
         - Boiling in Milli-Q water.
     source:
-      url: https://doi.org/10.1002/chem.201803418 # a DOI, moved to references
+      url: https://doi.org/10.1002/chem.201803418 # a DOI, moved to the references of the cell
 source:
   citationKey: engstfeld_2018_polycrystalline_17743
   url: https://doi.org/10.1002/chem.201803418

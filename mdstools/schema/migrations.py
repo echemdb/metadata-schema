@@ -350,8 +350,10 @@ def _url_to_references(data: dict) -> dict:
     ``references: [X]`` at the position of ``url``.
 
     The source of the electrochemical cell keeps ``url`` for the product page
-    of a commercial cell. There, only a DOI URL moves to ``references``; any
-    other URL stays in ``url``.
+    of a commercial cell. A DOI URL in
+    ``system.electrochemicalCell.source.url`` moves to
+    ``system.electrochemicalCell.references``, at the position of ``source``;
+    a ``source`` left empty is removed. Any other URL stays in ``source.url``.
 
     Pure ``dict -> dict``: the input is not mutated. Idempotent: objects
     without the old ``url`` are returned unchanged.
@@ -376,12 +378,12 @@ def _url_to_references(data: dict) -> dict:
         >>> move(after) == after      # idempotent
         True
 
-    A DOI URL on the source of the cell moves to ``references``::
+    A DOI URL on the source of the cell moves to the references of the cell::
 
-        >>> doi = {"system": {"electrochemicalCell": {"source": {
+        >>> doi = {"system": {"electrochemicalCell": {"type": "H-cell", "source": {
         ...     "url": "https://doi.org/10.1002/chem.201803418"}}}}
-        >>> move(doi)["system"]["electrochemicalCell"]["source"]
-        {'references': ['https://doi.org/10.1002/chem.201803418']}
+        >>> move(doi)["system"]["electrochemicalCell"]
+        {'type': 'H-cell', 'references': ['https://doi.org/10.1002/chem.201803418']}
 
     The product page of a commercial cell stays in ``url``::
 
@@ -424,13 +426,59 @@ def _url_to_references(data: dict) -> dict:
             if isinstance(owner, dict):
                 convert(owner.get("preparationProcedure"), "a preparationProcedure")
 
-        cell = system.get("electrochemicalCell")
-        source = cell.get("source") if isinstance(cell, dict) else None
-        if isinstance(source, dict) and _is_doi_url(source.get("url")):
-            convert(source, "system.electrochemicalCell.source")
+        _cell_source_doi_to_references(system.get("electrochemicalCell"))
 
     convert(result.get("experimental"), "experimental")
     return result
+
+
+def _cell_source_doi_to_references(cell) -> None:
+    r"""Move a DOI URL of the cell's ``source`` to the cell's ``references``.
+
+    Helper of :func:`_url_to_references`; changes ``cell`` in place. The
+    ``references`` take the position of ``source``, and a ``source`` left
+    empty is removed.
+
+    :raises ValueError: if the cell has ``references`` that do not list the
+        DOI URL (ambiguous; needs manual resolution).
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import (
+        ...     _cell_source_doi_to_references as move)
+        >>> cell = {"source": {"url": "https://doi.org/10.1/a", "comment": "Note."},
+        ...         "comment": "Cell."}
+        >>> move(cell)
+        >>> cell
+        {'references': ['https://doi.org/10.1/a'], 'source': {'comment': 'Note.'}, 'comment': 'Cell.'}
+
+    """
+    source = cell.get("source") if isinstance(cell, dict) else None
+    if not isinstance(source, dict) or not _is_doi_url(source.get("url")):
+        return
+    url = source.pop("url")
+    references = cell.get("references")
+    if references is not None:
+        if url not in references:
+            raise ValueError(
+                "cannot migrate system.electrochemicalCell.source.url: the cell "
+                "has both url and references; resolve this manually before "
+                "migrating."
+            )
+        if not source:
+            del cell["source"]
+        return
+    # Rebuild the mapping to put the references at the position of the source.
+    items = []
+    for key, value in cell.items():
+        if key == "source":
+            items.append(("references", [url]))
+            if source:
+                items.append((key, value))
+        else:
+            items.append((key, value))
+    cell.clear()
+    cell.update(items)
 
 
 #: Registered migrations, in ascending ``to_version`` order.
@@ -470,7 +518,8 @@ MIGRATIONS: list[Migration] = [
         to_version=UNRELEASED,
         description=(
             "Replace url by references in preparationProcedure and experimental, "
-            "and move a DOI URL of system.electrochemicalCell.source to references"
+            "and move a DOI URL of system.electrochemicalCell.source to "
+            "system.electrochemicalCell.references"
         ),
         apply=_url_to_references,
     ),

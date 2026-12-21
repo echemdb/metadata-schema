@@ -293,6 +293,5 @@ system:
       steps: # Steps of the cell preparation, such as cleaning.
         - Storing in highly concentrated KOH.
         - Boiling in Milli-Q water.
-    source:
-      references: # publications that describe the cell
-        - https://doi.org/10.1002/chem.201803418
+    references: # publications that describe the cell
+      - https://doi.org/10.1002/chem.201803418
