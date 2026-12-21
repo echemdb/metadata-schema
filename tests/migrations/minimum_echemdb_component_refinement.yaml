@@ -1,0 +1,69 @@
+# Fixture: minimum_echemdb metadata in the 0.11.x layout, i.e. with `refinement` in the source and
+# in the purity of components and electrodes, and with `quality` in the source of a component.
+# It fails validation against the current schema and must validate after the migration moves
+# the refinements to `preparationProcedure.steps` and the quality to `source.purity.grade`.
+echemdbSchemaVersion: 0.11.0
+curation:
+  process:
+    - role: curator
+      name: Albert Engstfeld
+      orcid: https://orcid.org/0000-0002-9686-3948
+system:
+  type: electrochemical
+  electrolyte:
+    type: aqueous
+    components:
+      - name: H2O
+        type: solvent
+        proportion:
+          value: 100
+          unit: volume percent
+        source:
+          refinement: Sartorius Arium 611UV # old field, moved to preparationProcedure.steps
+          quality: ultrapure water # old field, moved to source.purity.grade
+      - name: NaCl
+        type: salt
+        concentration:
+          value: 0.1
+          unit: mol / l
+        source:
+          supplier: Merck
+          quality: p.a. # old field, moved to source.comment since a grade is already given
+          purity:
+            grade: Suprapur
+        purity:
+          refinement: Dried at 120 °C. # old field, moved to preparationProcedure.steps
+          value: 99.99
+          unit: pct
+  electrodes:
+    - name: RE
+      function: reference electrode
+      redoxSystem: RHE
+      material: Pt
+      type: wire
+    - name: WE
+      function: working electrode
+      type: single crystal
+      material: Ni
+      crystallographicOrientation: "111"
+      preparationProcedure:
+        steps:
+          - Flame annealed.
+      purity:
+        refinement: Sputtered and annealed in UHV. # old field, appended to preparationProcedure.steps
+        value: 99.999
+        unit: pct
+source:
+  citationKey: engstfeld_2018_polycrystalline_17743
+  url: https://doi.org/10.1002/chem.201803418
+  figure: 4b
+  curve: blue
+experimental:
+  tags:
+    - BCV
+figureDescription:
+  type: raw
+  measurementType: CV
+  scanRate:
+    value: 50
+    unit: mV / s

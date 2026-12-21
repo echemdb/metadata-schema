@@ -186,6 +186,17 @@
           ],
           "description": "Partial pressure of a gaseous / volatile component."
         },
+        "preparationProcedure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PreparationProcedure"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "What was done to the chemical before it was used, such as drying, distilling, purifying or synthesizing it. Preparing the electrolyte from its components belongs to the preparationProcedure of the electrolyte."
+        },
         "pressure": {
           "anyOf": [
             {
@@ -217,18 +228,18 @@
               "type": "null"
             }
           ],
-          "description": "Purity level of the chemical component after the purification process."
+          "description": "Purity of the chemical as it was used, i.e., after its preparationProcedure."
         },
         "source": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ComponentSource"
+              "$ref": "#/$defs/MaterialSource"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Information about the supplier and supplied quality of the chemical."
+          "description": "Information about the manufacturer and supplier of the chemical, and its purity as supplied."
         },
         "type": {
           "$ref": "#/$defs/ComponentType",
@@ -240,83 +251,6 @@
         "type"
       ],
       "title": "Component",
-      "type": "object"
-    },
-    "ComponentSource": {
-      "additionalProperties": false,
-      "description": "Information about the manufacturer, supplier and quality of the chemical component.",
-      "properties": {
-        "comment": {
-          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "lot": {
-          "description": "LOT or batch number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "manufacturer": {
-          "description": "Name of the manufacturer.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "model": {
-          "description": "Model, product, catalogue or part number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "purity": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Purity"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Stated purity level from the supplier or manufacturer."
-        },
-        "quality": {
-          "description": "Quality grade of the chemical.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "refinement": {
-          "description": "Any additional purification or treatment performed.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "supplier": {
-          "description": "Name of the supplier.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "url": {
-          "description": "URL of the product page, datasheet or technical documentation.",
-          "format": "uri",
-          "pattern": "^https?://.*$",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "title": "ComponentSource",
       "type": "object"
     },
     "ComponentType": {
@@ -810,7 +744,7 @@
               "type": "null"
             }
           ],
-          "description": "Purity specifications of the electrode material."
+          "description": "Purity of the electrode material as it was used, i.e., after its preparationProcedure."
         },
         "redoxSystem": {
           "description": "Name of the reference electrode redox system (RHE, SCE, Ag/AgCl, etc.).",
@@ -833,13 +767,13 @@
         "source": {
           "anyOf": [
             {
-              "$ref": "#/$defs/ElectrodeSource"
+              "$ref": "#/$defs/MaterialSource"
             },
             {
               "type": "null"
             }
           ],
-          "description": "Source and supplier information for the electrode."
+          "description": "Information about the manufacturer and supplier of the electrode, and its purity as supplied."
         },
         "type": {
           "description": "Type of electrode, such as single crystal, powder catalyst, metal sheet, or metal wire.",
@@ -865,69 +799,6 @@
       ],
       "title": "ElectrodeFunction",
       "type": "string"
-    },
-    "ElectrodeSource": {
-      "additionalProperties": false,
-      "description": "Information about the manufacturer and supplier of the electrode.",
-      "properties": {
-        "comment": {
-          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "lot": {
-          "description": "LOT or batch number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "manufacturer": {
-          "description": "Name of the manufacturer.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "model": {
-          "description": "Model, product, catalogue or part number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "purity": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/Purity"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Purity specifications from the manufacturer or supplier."
-        },
-        "supplier": {
-          "description": "Name of the supplier.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "url": {
-          "description": "URL of the product page, datasheet or technical documentation.",
-          "format": "uri",
-          "pattern": "^https?://.*$",
-          "type": [
-            "string",
-            "null"
-          ]
-        }
-      },
-      "title": "ElectrodeSource",
-      "type": "object"
     },
     "Electrolyte": {
       "additionalProperties": false,
@@ -981,7 +852,7 @@
               "type": "null"
             }
           ],
-          "description": "Procedures used to prepare the electrolyte, such as purification or degassing, before the measurement."
+          "description": "Procedures used to prepare the electrolyte from its components, such as dissolving, mixing or purging, before the measurement. What was done to a single chemical, such as purifying the water or drying a salt, belongs to the preparationProcedure of that component."
         },
         "type": {
           "$ref": "#/$defs/ElectrolyteType",
@@ -1339,6 +1210,69 @@
       "title": "MassTransport",
       "type": "object"
     },
+    "MaterialSource": {
+      "additionalProperties": false,
+      "description": "Information about the manufacturer and supplier of a material, such as a chemical or an electrode, and its purity as supplied.",
+      "properties": {
+        "comment": {
+          "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "lot": {
+          "description": "LOT or batch number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "manufacturer": {
+          "description": "Name of the manufacturer.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model": {
+          "description": "Model, product, catalogue or part number.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "purity": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Purity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Purity as stated by the manufacturer or supplier. The purity in which the material was used belongs to the purity of the material itself."
+        },
+        "supplier": {
+          "description": "Name of the supplier.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "url": {
+          "description": "URL of the product page, datasheet or technical documentation.",
+          "format": "uri",
+          "pattern": "^https?://.*$",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "title": "MaterialSource",
+      "type": "object"
+    },
     "OperationParameters": {
       "additionalProperties": false,
       "description": "Parameters describing how the measurement was operated, such as thermal control of the electrolyte and forced mass transport at the electrode.",
@@ -1471,7 +1405,7 @@
     },
     "PreparationProcedure": {
       "additionalProperties": false,
-      "description": "Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement.",
+      "description": "Procedures and methods used to prepare an object, such as a chemical, an electrode, a cell, or an electrolyte, before the measurement.",
       "properties": {
         "comment": {
           "description": "Notes of the curator about the metadata of this object, such as open points, information that the source leaves unclear, or assumptions made during curation. It does not describe the object itself.",
@@ -1627,13 +1561,6 @@
         },
         "internalLot": {
           "description": "Internal LOT or batch number.",
-          "type": [
-            "string",
-            "null"
-          ]
-        },
-        "refinement": {
-          "description": "Description of additional purification or treatment performed.",
           "type": [
             "string",
             "null"

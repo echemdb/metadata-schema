@@ -23,7 +23,12 @@ classes:
     slots:
       - comment
       - references
+      - preparationProcedure
     slot_usage:
+      preparationProcedure:
+        description: Procedures used to prepare the cell, such as cleaning, before the measurement.
+        examples:
+          - value: "{steps: ['Cleaned with aqua regia', 'Rinsed with ultrapure water', 'Dried in Ar stream']}"
       references:
         description: >-
           Publications that describe the cell, in the order the source cites them.
@@ -54,12 +59,6 @@ classes:
         description: Detailed description of the cell configuration.
         examples:
           - value: "Three-electrode setup with glass cell and Teflon cap"
-      preparationProcedure:
-        range: PreparationProcedure
-        description: Procedures used to prepare the cell, such as cleaning, before the measurement.
-        inlined: true
-        examples:
-          - value: "{steps: ['Cleaned with aqua regia', 'Rinsed with ultrapure water', 'Dried in Ar stream']}"
       source:
         range: ProductSource
         description: >-

@@ -147,8 +147,10 @@ system:
             totalIonConductivity:
               value: 18
               unit: MOhm cm
-        purity: # puity after refinement. Otherwise add purity to source
-          refinement: Thorough cleaning. # Description of additional cleaningProcedures post purchase
+        preparationProcedure: # what was done to the chemical after purchase, such as drying, distilling or purifying
+          steps:
+            - Thorough cleaning.
+        purity: # purity as used, i.e., after the preparationProcedure
           grade: 6N
           totalOrganicCarbon:
             value: 3
@@ -181,8 +183,9 @@ system:
         proportion:
           value: 50
           unit: volume percent
-        source:
-          refinement: Sartorius Arium 611UV
+        preparationProcedure:
+          steps:
+            - Purified with a Sartorius Arium 611UV system.
         purity:
           grade: ultrapure water # qualitative description of the purity commonly used in the community
           totalOrganicCarbon:
