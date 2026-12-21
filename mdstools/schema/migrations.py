@@ -703,7 +703,7 @@ MIGRATIONS: list[Migration] = [
         apply=_url_to_references,
     ),
     Migration(
-        to_version=UNRELEASED,
+        to_version="0.12.0",
         description=(
             "Move refinement of components and electrodes (source.refinement, "
             "source.purity.refinement, purity.refinement) to "
