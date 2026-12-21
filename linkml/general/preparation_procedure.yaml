@@ -8,8 +8,8 @@ prefixes:
 
 imports:
   - linkml:types
-  - url
   - ./comment
+  - ./references
 
 default_range: string
 
@@ -18,12 +18,16 @@ classes:
     description: Procedures and methods used to prepare an object, such as an electrode, a cell, or an electrolyte, before the measurement.
     slots:
       - comment
-    attributes:
-      url:
-        range: HttpUrl
-        description: URL to detailed preparation protocol or procedure, such as an article DOI.
+      - references
+    slot_usage:
+      references:
+        description: >-
+          Publications that describe the preparation procedure, in the order the source cites them.
+          Give each as a DOI URL (https://doi.org/...) where the work has a DOI.
+          Works without a URL are named in the comment.
         examples:
-          - value: "https://doi.org/10.1234/preparation.2024"
+          - value: "['https://doi.org/10.1002/chem.201803418']"
+    attributes:
       steps:
         range: string
         description: Steps of the preparation procedure, in the order in which they were performed.

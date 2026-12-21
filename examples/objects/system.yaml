@@ -162,7 +162,9 @@ electrodes:
         - Description step 1.
         - Description Step 2.
         - ...
-      url: https://www.preparation.html # Link to a page with a standard preparation procedure.
+      references: # publications that describe the procedure, in the order the source cites them
+        - https://doi.org/10.1002/chem.201803418
+        - https://doi.org/10.1016/0039-6028(85)90985-9
       comment: The paper also describes procedure (ii). It does not say which one was used for this curve. # curator notes on the metadata, not a description of the object
     comment: The supplier is only given for the Pt(111) crystal. It is assumed that the Ni(111) crystal is from the same supplier.
 electrochemicalCell:
@@ -202,8 +204,10 @@ electrochemicalCell:
     steps: # Steps of the cell preparation, such as cleaning.
       - Storing in highly concentrated KOH.
       - Boiling in Milli-Q water.
+  references: # publications that describe the cell, in the order the source cites them
+    - https://doi.org/10.1002/chem.201803418
   source:
-    url: https://doi.org/10.1016/0039-6028 # DOI of the publication that describes the cell, or the product page of a commercial cell
+    url: https://your-cell-supplier.com/product/h-cell # product page of a commercial cell
 atmosphere:
     type: inert chamber # glove box, UHV, laboratory, conditions
     components:

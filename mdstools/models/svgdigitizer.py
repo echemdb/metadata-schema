@@ -526,12 +526,10 @@ class Eln(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -1760,7 +1758,27 @@ class Experimental(ConfiguredBaseModel):
     """
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
-        {"from_schema": "https://echemdb.github.io/metadata-schema/experimental"}
+        {
+            "from_schema": "https://echemdb.github.io/metadata-schema/experimental",
+            "slot_usage": {
+                "references": {
+                    "description": "Publications that describe the "
+                    "experimental setup or the "
+                    "measurement procedure, in the "
+                    "order the source cites them. "
+                    "Give each as a DOI URL "
+                    "(https://doi.org/...) where the "
+                    "work has a DOI. Works without a "
+                    "URL are named in the comment. "
+                    "An electronic lab notebook "
+                    "entry belongs to eln.",
+                    "examples": [
+                        {"value": "['https://doi.org/10.1016/0039-6028(85)90985-9']"}
+                    ],
+                    "name": "references",
+                }
+            },
+        }
     )
 
     comment: Optional[str] = Field(
@@ -1818,6 +1836,22 @@ class Experimental(ConfiguredBaseModel):
             }
         },
     )
+    references: Optional[list[str]] = Field(
+        default=None,
+        description="""Publications that describe the experimental setup or the measurement procedure, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment. An electronic lab notebook entry belongs to eln.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Experimental",
+                    "PreparationProcedure",
+                    "ElectrochemicalCell",
+                ],
+                "examples": [
+                    {"value": "['https://doi.org/10.1016/0039-6028(85)90985-9']"}
+                ],
+            }
+        },
+    )
     tags: Optional[list[str]] = Field(
         default=None,
         description="""Keywords or tags describing the experiment, such as BCV, ORR, COOR, XPS, or MS.""",
@@ -1830,28 +1864,6 @@ class Experimental(ConfiguredBaseModel):
                     {"value": "COOR"},
                     {"value": "FAOR"},
                 ],
-            }
-        },
-    )
-    url: Optional[str] = Field(
-        default=None,
-        description="""URL to related documentation, publication (DOI), or ELN entry.""",
-        json_schema_extra={
-            "linkml_meta": {
-                "domain_of": [
-                    "Eln",
-                    "Experimental",
-                    "Software",
-                    "Project",
-                    "Source",
-                    "Purity",
-                    "PreparationProcedure",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                    "Atmosphere",
-                ],
-                "examples": [{"value": "https://doi.org/10.1234/experiment.2024"}],
             }
         },
     )
@@ -2128,12 +2140,10 @@ class Software(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -2481,12 +2491,10 @@ class Project(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -2586,12 +2594,10 @@ class Source(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -2799,12 +2805,10 @@ class Purity(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -2835,7 +2839,22 @@ class PreparationProcedure(ConfiguredBaseModel):
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
         {
-            "from_schema": "https://echemdb.github.io/metadata-schema/general/preparation_procedure"
+            "from_schema": "https://echemdb.github.io/metadata-schema/general/preparation_procedure",
+            "slot_usage": {
+                "references": {
+                    "description": "Publications that describe the "
+                    "preparation procedure, in the "
+                    "order the source cites them. "
+                    "Give each as a DOI URL "
+                    "(https://doi.org/...) where the "
+                    "work has a DOI. Works without a "
+                    "URL are named in the comment.",
+                    "examples": [
+                        {"value": "['https://doi.org/10.1002/chem.201803418']"}
+                    ],
+                    "name": "references",
+                }
+            },
         }
     )
 
@@ -2894,25 +2913,17 @@ class PreparationProcedure(ConfiguredBaseModel):
             }
         },
     )
-    url: Optional[str] = Field(
+    references: Optional[list[str]] = Field(
         default=None,
-        description="""URL to detailed preparation protocol or procedure, such as an article DOI.""",
+        description="""Publications that describe the preparation procedure, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment.""",
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
-                    "Eln",
                     "Experimental",
-                    "Software",
-                    "Project",
-                    "Source",
-                    "Purity",
                     "PreparationProcedure",
-                    "ElectrodeSource",
-                    "PartComponentSource",
-                    "ElectrochemicalCellSource",
-                    "Atmosphere",
+                    "ElectrochemicalCell",
                 ],
-                "examples": [{"value": "https://doi.org/10.1234/preparation.2024"}],
+                "examples": [{"value": "['https://doi.org/10.1002/chem.201803418']"}],
             }
         },
     )
@@ -3297,12 +3308,10 @@ class ElectrodeSource(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -4227,12 +4236,10 @@ class PartComponentSource(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
@@ -4485,7 +4492,24 @@ class ElectrochemicalCell(ConfiguredBaseModel):
 
     linkml_meta: ClassVar[LinkMLMeta] = LinkMLMeta(
         {
-            "from_schema": "https://echemdb.github.io/metadata-schema/system/electrochemical_cell"
+            "from_schema": "https://echemdb.github.io/metadata-schema/system/electrochemical_cell",
+            "slot_usage": {
+                "references": {
+                    "description": "Publications that describe the "
+                    "cell, in the order the source "
+                    "cites them. Give each as a DOI "
+                    "URL (https://doi.org/...) where "
+                    "the work has a DOI. Works "
+                    "without a URL are named in the "
+                    "comment. The product page of a "
+                    "commercial cell belongs to "
+                    "source.url.",
+                    "examples": [
+                        {"value": "['https://doi.org/10.1002/chem.201803418']"}
+                    ],
+                    "name": "references",
+                }
+            },
         }
     )
 
@@ -4541,6 +4565,20 @@ class ElectrochemicalCell(ConfiguredBaseModel):
                         "same supplier."
                     },
                 ],
+            }
+        },
+    )
+    references: Optional[list[str]] = Field(
+        default=None,
+        description="""Publications that describe the cell, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment. The product page of a commercial cell belongs to source.url.""",
+        json_schema_extra={
+            "linkml_meta": {
+                "domain_of": [
+                    "Experimental",
+                    "PreparationProcedure",
+                    "ElectrochemicalCell",
+                ],
+                "examples": [{"value": "['https://doi.org/10.1002/chem.201803418']"}],
             }
         },
     )
@@ -4693,25 +4731,22 @@ class ElectrochemicalCellSource(ConfiguredBaseModel):
     )
     url: Optional[str] = Field(
         default=None,
-        description="""URL of the publication that describes the cell, preferably as a DOI link, or of the product page or technical documentation of a commercial cell.""",
+        description="""URL of the product page or technical documentation of a commercial cell. Publications that describe the cell belong to the references of the cell.""",
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",
                     "Atmosphere",
                 ],
                 "examples": [
-                    {"value": "https://doi.org/10.1002/chem.201803418"},
-                    {"value": "https://your-cell-supplier.com/product/h-cell"},
+                    {"value": "https://your-cell-supplier.com/product/h-cell"}
                 ],
             }
         },
@@ -4942,12 +4977,10 @@ class Atmosphere(ConfiguredBaseModel):
             "linkml_meta": {
                 "domain_of": [
                     "Eln",
-                    "Experimental",
                     "Software",
                     "Project",
                     "Source",
                     "Purity",
-                    "PreparationProcedure",
                     "ElectrodeSource",
                     "PartComponentSource",
                     "ElectrochemicalCellSource",

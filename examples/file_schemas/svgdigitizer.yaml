@@ -18,7 +18,8 @@ experimental:
   tags:
     - BCV
     - SPST
-  url: https://some.url # For example: doi referring to a published work
+  references: # publications that describe the setup or the procedure
+    - https://doi.org/10.1016/0039-6028(85)90985-9
   instrumentation:
     - type: potentiostat
       manufacturer: Biologic
@@ -273,7 +274,8 @@ system:
           - Description step 1.
           - Description Step 2.
           - ...
-        url: https://www.preparation.html # Link to a page with a standard preparation procedure.
+        references: # publications that describe the procedure
+          - https://doi.org/10.1002/chem.201803418
   electrochemicalCell:
     type: glass electrolysis cell
     parts: # list of the parts of the cell in contact with the electrolyte
@@ -292,5 +294,5 @@ system:
       steps: # Steps of the cell preparation, such as cleaning.
         - Storing in highly concentrated KOH.
         - Boiling in Milli-Q water.
-    source:
-      url: https://doi.org/doi # DOI or URL where the design is published
+    references: # publications that describe the cell
+      - https://doi.org/10.1002/chem.201803418

@@ -605,6 +605,18 @@
           ],
           "description": "Procedures used to prepare the cell, such as cleaning, before the measurement."
         },
+        "references": {
+          "description": "Publications that describe the cell, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment. The product page of a commercial cell belongs to source.url.",
+          "items": {
+            "format": "uri",
+            "pattern": "^https?://.*$",
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "source": {
           "anyOf": [
             {
@@ -639,7 +651,7 @@
           ]
         },
         "url": {
-          "description": "URL of the publication that describes the cell, preferably as a DOI link, or of the product page or technical documentation of a commercial cell.",
+          "description": "URL of the product page or technical documentation of a commercial cell. Publications that describe the cell belong to the references of the cell.",
           "format": "uri",
           "pattern": "^https?://.*$",
           "type": [
@@ -988,9 +1000,11 @@
           ],
           "description": "Parameters describing how the measurement was operated, such as temperature control and forced mass transport."
         },
-        "tags": {
-          "description": "Keywords or tags describing the experiment, such as BCV, ORR, COOR, XPS, or MS.",
+        "references": {
+          "description": "Publications that describe the experimental setup or the measurement procedure, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment. An electronic lab notebook entry belongs to eln.",
           "items": {
+            "format": "uri",
+            "pattern": "^https?://.*$",
             "type": "string"
           },
           "type": [
@@ -998,12 +1012,13 @@
             "null"
           ]
         },
-        "url": {
-          "description": "URL to related documentation, publication (DOI), or ELN entry.",
-          "format": "uri",
-          "pattern": "^https?://.*$",
+        "tags": {
+          "description": "Keywords or tags describing the experiment, such as BCV, ORR, COOR, XPS, or MS.",
+          "items": {
+            "type": "string"
+          },
           "type": [
-            "string",
+            "array",
             "null"
           ]
         }
@@ -1490,9 +1505,11 @@
             "null"
           ]
         },
-        "steps": {
-          "description": "Steps of the preparation procedure, in the order in which they were performed.",
+        "references": {
+          "description": "Publications that describe the preparation procedure, in the order the source cites them. Give each as a DOI URL (https://doi.org/...) where the work has a DOI. Works without a URL are named in the comment.",
           "items": {
+            "format": "uri",
+            "pattern": "^https?://.*$",
             "type": "string"
           },
           "type": [
@@ -1500,12 +1517,13 @@
             "null"
           ]
         },
-        "url": {
-          "description": "URL to detailed preparation protocol or procedure, such as an article DOI.",
-          "format": "uri",
-          "pattern": "^https?://.*$",
+        "steps": {
+          "description": "Steps of the preparation procedure, in the order in which they were performed.",
+          "items": {
+            "type": "string"
+          },
           "type": [
-            "string",
+            "array",
             "null"
           ]
         }

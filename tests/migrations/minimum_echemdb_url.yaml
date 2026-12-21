@@ -1,0 +1,84 @@
+# Fixture: minimum_echemdb metadata in the 0.10.x layout, i.e. with a single `url` in the
+# preparation procedures, in `experimental` and for a publication on the source of the cell.
+# It fails validation against the current schema and must validate after the migration
+# moves these URLs to `references`.
+echemdbSchemaVersion: 0.10.0
+curation:
+  process:
+    - role: curator
+      name: Albert Engstfeld
+      orcid: https://orcid.org/0000-0002-9686-3948
+system:
+  type: electrochemical
+  electrolyte:
+    type: aqueous
+    components:
+      - name: NaCl
+        concentration:
+          value: 0.1
+          unit: mol / l
+        type: salt
+      - name: H2O
+        type: solvent
+        proportion:
+          value: 100
+          unit: volume percent
+    preparationProcedure:
+      steps:
+        - Purged with Ar for 30 min.
+      url: https://doi.org/10.1016/0039-6028(85)90985-9 # old field, moved to references
+    ph:
+      value: 13
+      uncertainty:
+        value: 0.1
+  electrodes:
+    - name: RE
+      function: reference electrode
+      redoxSystem: RHE
+      material: Pt
+      type: wire
+    - name: WE
+      function: working electrode
+      type: single crystal
+      material: Ni
+      crystallographicOrientation: "111"
+      geometricElectrolyteContactArea:
+        value: 1
+        unit: cm-2
+      preparationProcedure:
+        steps:
+          - Flame annealed.
+          - Cooled in Ar.
+        url: https://doi.org/10.1002/chem.201803418 # old field, moved to references
+  electrochemicalCell:
+    type: flow cell attached to UHV system
+    preparationProcedure:
+      steps:
+        - Storing in highly concentrated KOH.
+        - Boiling in Milli-Q water.
+    source:
+      url: https://doi.org/10.1002/chem.201803418 # a DOI, moved to the references of the cell
+source:
+  citationKey: engstfeld_2018_polycrystalline_17743
+  url: https://doi.org/10.1002/chem.201803418
+  figure: 4b
+  curve: blue
+  techniques:
+    - XPS
+    - STM
+experimental:
+  tags:
+    - BCV
+    - ORR
+  url: https://doi.org/10.1002/chem.201803418 # old field, moved to references
+  operationParameters:
+    temperature:
+      value: 298.15
+      unit: K
+figureDescription:
+  type: raw
+  measurementType: CV
+  comment: Comment about the data.
+  scanRate:
+    value: 50
+    unit: mV / s

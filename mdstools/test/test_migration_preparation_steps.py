@@ -33,6 +33,7 @@ from mdstools.schema.migrations import (
     UNRELEASED,
     Migration,
     _preparation_description_to_steps,
+    _url_to_references,
 )
 from mdstools.schema.validator import validate_metadata
 
@@ -121,9 +122,12 @@ def test_fixture_fails_current_schema_but_validates_after_migration(monkeypatch)
     # steps are skipped for concrete targets until a release stamps them).
     monkeypatch.setattr(
         "mdstools.schema.migrate.MIGRATIONS",
-        [Migration("0.10.0", "steps", _preparation_description_to_steps)],
+        [
+            Migration("0.10.0", "steps", _preparation_description_to_steps),
+            Migration("0.11.0", "references", _url_to_references),
+        ],
     )
-    migrated = MetadataMigrator(data, "0.10.0").migrated()
+    migrated = MetadataMigrator(data, "0.11.0").migrated()
 
     system = migrated["system"]
     for owner in (
@@ -133,5 +137,5 @@ def test_fixture_fails_current_schema_but_validates_after_migration(monkeypatch)
     ):
         assert "description" not in owner["preparationProcedure"]
         assert owner["preparationProcedure"]["steps"]
-    assert migrated["echemdbSchemaVersion"] == "0.10.0"
+    assert migrated["echemdbSchemaVersion"] == "0.11.0"
     validate_metadata(migrated, SCHEMA)
