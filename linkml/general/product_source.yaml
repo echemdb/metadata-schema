@@ -1,0 +1,52 @@
+id: https://echemdb.github.io/metadata-schema/general/product_source
+name: product_source
+description: Shared slots and class for the source of a product, such as an electrode, a chemical, a cell or the material of a part.
+
+prefixes:
+  echemdb: https://echemdb.github.io/metadata-schema/
+  linkml: https://w3id.org/linkml/
+
+imports:
+  - linkml:types
+  - ./url
+  - ./comment
+
+default_range: string
+
+slots:
+  manufacturer:
+    range: string
+    description: Name of the manufacturer.
+    examples:
+      - value: "Your Favorite Crystals GmbH"
+  supplier:
+    range: string
+    description: Name of the supplier.
+    examples:
+      - value: "Chemicals & More Inc."
+  model:
+    range: string
+    description: Model, product, catalogue or part number.
+    examples:
+      - value: "PT111-10"
+  lot:
+    range: string
+    description: LOT or batch number.
+    examples:
+      - value: "LOT-2024-PT111"
+
+classes:
+  ProductSource:
+    description: Information about the manufacturer and supplier of a product.
+    slots:
+      - comment
+      - manufacturer
+      - supplier
+      - model
+      - lot
+    attributes:
+      url:
+        range: HttpUrl
+        description: URL of the product page, datasheet or technical documentation.
+        examples:
+          - value: "https://your-crystal-supplier.com/product/pt111"

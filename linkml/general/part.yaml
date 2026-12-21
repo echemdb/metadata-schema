@@ -8,8 +8,8 @@ prefixes:
 
 imports:
   - linkml:types
-  - ./url
   - ./comment
+  - ./product_source
 
 default_range: string
 
@@ -78,37 +78,6 @@ classes:
         examples:
           - value: "Cation exchange membrane."
       source:
-        range: PartComponentSource
+        range: ProductSource
         description: Source and supplier information for the component.
         inlined: true
-
-  PartComponentSource:
-    description: Information about the source and supplier of a component of a part.
-    slots:
-      - comment
-    attributes:
-      manufacturer:
-        range: string
-        description: Name of the manufacturer.
-        examples:
-          - value: "Chemours"
-      supplier:
-        range: string
-        description: Name of the supplier.
-        examples:
-          - value: "Chemicals & More Inc."
-      model:
-        range: string
-        description: Model, product or part number.
-        examples:
-          - value: "N117"
-      lot:
-        range: string
-        description: LOT or batch number.
-        examples:
-          - value: "LOT-2024-117"
-      url:
-        range: HttpUrl
-        description: URL to the product page or datasheet.
-        examples:
-          - value: "https://your-membrane-supplier.com/product/n117"

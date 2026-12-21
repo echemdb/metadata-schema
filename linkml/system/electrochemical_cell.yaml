@@ -13,6 +13,7 @@ imports:
   - ../general/part
   - ../general/comment
   - ../general/references
+  - ../general/product_source
 
 default_range: string
 
@@ -60,19 +61,8 @@ classes:
         examples:
           - value: "{steps: ['Cleaned with aqua regia', 'Rinsed with ultrapure water', 'Dried in Ar stream']}"
       source:
-        range: ElectrochemicalCellSource
-        description: Source and supplier information for the cell.
-        inlined: true
-
-  ElectrochemicalCellSource:
-    description: Source information for the electrochemical cell.
-    slots:
-      - comment
-    attributes:
-      url:
-        range: HttpUrl
+        range: ProductSource
         description: >-
-          URL of the product page or technical documentation of a commercial cell.
-          Publications that describe the cell belong to the references of the cell.
-        examples:
-          - value: "https://your-cell-supplier.com/product/h-cell"
+          Manufacturer and supplier of a commercial cell. Publications that describe the cell
+          belong to references.
+        inlined: true
