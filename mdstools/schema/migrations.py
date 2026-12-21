@@ -515,7 +515,7 @@ MIGRATIONS: list[Migration] = [
         apply=_preparation_description_to_steps,
     ),
     Migration(
-        to_version=UNRELEASED,
+        to_version="0.11.0",
         description=(
             "Replace url by references in preparationProcedure and experimental, "
             "and move a DOI URL of system.electrochemicalCell.source to "

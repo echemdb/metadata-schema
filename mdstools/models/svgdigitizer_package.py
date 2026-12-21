@@ -731,7 +731,7 @@ class SvgdigitizerEchemdbMetadata(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": ["SvgdigitizerEchemdbMetadata"],
-                "examples": [{"value": "0.10.0"}],
+                "examples": [{"value": "0.11.0"}],
             }
         },
     )

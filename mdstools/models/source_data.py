@@ -5092,7 +5092,7 @@ class SourceData(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": ["SourceData"],
-                "examples": [{"value": "0.10.0"}],
+                "examples": [{"value": "0.11.0"}],
             }
         },
     )

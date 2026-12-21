@@ -4609,7 +4609,7 @@ class MinimumEchemdb(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": ["MinimumEchemdb"],
-                "examples": [{"value": "0.10.0"}],
+                "examples": [{"value": "0.11.0"}],
             }
         },
     )

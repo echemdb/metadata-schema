@@ -4,6 +4,26 @@ echemdb-metadata-schema Change Log
 
 .. current developments
 
+v0.11.0
+====================
+
+**Added:**
+
+* Added ``manufacturer``, ``supplier``, ``model`` and ``lot`` to ``system.electrochemicalCell.source``, so that a commercial cell is described like the other products in the schema.
+* Added ``model`` and ``url`` to the ``source`` of the electrolyte components.
+* Added ``system.electrochemicalCell.references``, a list of the DOI URLs of the publications that describe the cell. ``system.electrochemicalCell.source.url`` is now only for the product page or technical documentation of a commercial cell.
+
+**Changed:**
+
+* Changed the sources of electrodes, electrolyte components, cells and the components of cell parts to share the class ``ProductSource`` (``manufacturer``, ``supplier``, ``model``, ``lot``, ``url``, ``comment``). ``ElectrodeSource`` and ``ComponentSource`` extend it, ``ElectrochemicalCellSource`` and ``PartComponentSource`` are replaced by it. ``Instrumentation`` uses the same ``manufacturer``, ``supplier`` and ``model`` slots. Field names are unchanged, so existing files stay valid.
+* Changed ``preparationProcedure.url`` (electrodes, electrolyte and electrochemical cell) and ``experimental.url`` to the list ``references``, so that an object can cite several publications. This is a breaking change; run ``mdstools update`` to migrate existing files. The migration also moves a DOI URL in ``system.electrochemicalCell.source.url`` to ``system.electrochemicalCell.references``.
+
+**Fixed:**
+
+* Fixed the empty notes of the GitHub releases. The release workflow now takes them from the ``ChangeLog`` instead of ``rever/LATEST``, which is not part of the repository.
+
+
+
 v0.10.0
 ====================
 

@@ -4657,7 +4657,7 @@ class EchemdbMetadata(ConfiguredBaseModel):
         json_schema_extra={
             "linkml_meta": {
                 "domain_of": ["EchemdbMetadata"],
-                "examples": [{"value": "0.10.0"}],
+                "examples": [{"value": "0.11.0"}],
             }
         },
     )
