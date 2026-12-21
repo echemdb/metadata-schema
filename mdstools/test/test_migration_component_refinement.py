@@ -126,22 +126,47 @@ def test_transform_removes_empty_refinement():
 
 
 def test_transform_quality_to_grade():
-    """A quality takes the place of source.purity.grade."""
+    """With a supplier, a quality takes the place of source.purity.grade."""
     after = _refinement_to_preparation_procedure(
-        _system({"name": "X", "source": {"quality": "p.a.", "lot": "1"}})
+        _system({"name": "X", "source": {"quality": "p.a.", "supplier": "Merck"}})
+    )
+    migrated = after["system"]["electrolyte"]["components"][0]
+    assert list(migrated["source"].items()) == [
+        ("purity", {"grade": "p.a."}),
+        ("supplier", "Merck"),
+    ]
+
+
+@pytest.mark.parametrize("key", ["supplier", "manufacturer"])
+def test_transform_supplied_quality_stays_in_source(key):
+    """A manufacturer is enough to keep the grade as supplied in the source."""
+    after = _refinement_to_preparation_procedure(
+        _system({"name": "X", "source": {key: "Wako", "quality": "Superior"}})
     )
     assert after == _system(
-        {"name": "X", "source": {"purity": {"grade": "p.a."}, "lot": "1"}}
+        {"name": "X", "source": {key: "Wako", "purity": {"grade": "Superior"}}}
     )
 
 
 def test_transform_quality_fills_missing_grade():
     """A quality fills an empty grade of an existing source.purity."""
     after = _refinement_to_preparation_procedure(
-        _system({"name": "X", "source": {"quality": "p.a.", "purity": {"value": 99}}})
+        _system(
+            {
+                "name": "X",
+                "source": {
+                    "supplier": "Merck",
+                    "quality": "p.a.",
+                    "purity": {"value": 99},
+                },
+            }
+        )
     )
     assert after == _system(
-        {"name": "X", "source": {"purity": {"value": 99, "grade": "p.a."}}}
+        {
+            "name": "X",
+            "source": {"supplier": "Merck", "purity": {"grade": "p.a.", "value": 99}},
+        }
     )
 
 
@@ -149,16 +174,29 @@ def test_transform_quality_fills_missing_grade():
     "source, expected",
     [
         (
-            {"quality": "p.a.", "purity": {"grade": "p.a."}},
-            {"purity": {"grade": "p.a."}},
+            {"supplier": "Merck", "quality": "p.a.", "purity": {"grade": "p.a."}},
+            {"supplier": "Merck", "purity": {"grade": "p.a."}},
         ),
         (
-            {"quality": "p.a.", "purity": {"grade": "Suprapur"}},
-            {"purity": {"grade": "Suprapur"}, "comment": "Quality: p.a."},
+            {"supplier": "Merck", "quality": "p.a.", "purity": {"grade": "Suprapur"}},
+            {
+                "supplier": "Merck",
+                "purity": {"grade": "Suprapur"},
+                "comment": "Quality: p.a.",
+            },
         ),
         (
-            {"comment": "Note.", "quality": "p.a.", "purity": {"grade": "Suprapur"}},
-            {"comment": "Note. Quality: p.a.", "purity": {"grade": "Suprapur"}},
+            {
+                "supplier": "Merck",
+                "comment": "Note.",
+                "quality": "p.a.",
+                "purity": {"grade": "Suprapur"},
+            },
+            {
+                "supplier": "Merck",
+                "comment": "Note. Quality: p.a.",
+                "purity": {"grade": "Suprapur"},
+            },
         ),
     ],
 )
@@ -168,6 +206,112 @@ def test_transform_quality_next_to_grade(source, expected):
         _system({"name": "X", "source": source})
     )
     assert after == _system({"name": "X", "source": expected})
+
+
+def _component(material):
+    """Return the migrated first component of the electrolyte."""
+    after = _refinement_to_preparation_procedure(_system(material))
+    return after["system"]["electrolyte"]["components"][0]
+
+
+def test_transform_lab_quality_with_refinement():
+    """Without supplier the quality is the purity after the preparation."""
+    migrated = _component(
+        {
+            "name": "H2O",
+            "source": {"quality": "ultrapure water", "refinement": "Millipore Milli-Q"},
+            "type": "solvent",
+        }
+    )
+    assert list(migrated.items()) == [
+        ("name", "H2O"),
+        ("preparationProcedure", {"steps": ["Millipore Milli-Q"]}),
+        ("purity", {"grade": "ultrapure water"}),
+        ("type", "solvent"),
+    ]
+
+
+def test_transform_lab_quality_without_refinement():
+    """A new purity takes the place of the removed source."""
+    migrated = _component(
+        {"name": "H2O", "source": {"quality": "ultrapure water"}, "type": "solvent"}
+    )
+    assert list(migrated.items()) == [
+        ("name", "H2O"),
+        ("purity", {"grade": "ultrapure water"}),
+        ("type", "solvent"),
+    ]
+
+
+def test_transform_lab_quality_after_kept_source():
+    """A source that keeps other fields stays, the new purity follows it."""
+    migrated = _component(
+        {"name": "H2O", "source": {"quality": "ultrapure water", "lot": "1"}}
+    )
+    assert list(migrated.items()) == [
+        ("name", "H2O"),
+        ("source", {"lot": "1"}),
+        ("purity", {"grade": "ultrapure water"}),
+    ]
+
+
+def test_transform_lab_quality_into_existing_purity():
+    """The quality becomes the first key of an existing purity without grade."""
+    toc = {"value": 3, "unit": "ppb"}
+    migrated = _component(
+        {
+            "name": "H2O",
+            "source": {"quality": "ultrapure water", "refinement": "Milli-Q"},
+            "purity": {"totalOrganicCarbon": toc},
+        }
+    )
+    assert list(migrated.items()) == [
+        ("name", "H2O"),
+        ("preparationProcedure", {"steps": ["Milli-Q"]}),
+        ("purity", {"grade": "ultrapure water", "totalOrganicCarbon": toc}),
+    ]
+    assert list(migrated["purity"]) == ["grade", "totalOrganicCarbon"]
+
+
+def test_transform_lab_quality_conflicting_grade():
+    """A different grade is kept, the quality goes to the comment of the material."""
+    migrated = _component(
+        {
+            "name": "H2O",
+            "comment": "Note.",
+            "source": {"quality": "ultrapure water"},
+            "purity": {"grade": "Type I"},
+        }
+    )
+    assert migrated == {
+        "name": "H2O",
+        "comment": "Note. Quality: ultrapure water",
+        "purity": {"grade": "Type I"},
+    }
+
+
+@pytest.mark.parametrize(
+    "refinement",
+    ["as-received", "As received", "used as received.", " Used as received. "],
+)
+def test_transform_drops_as_received(refinement):
+    """A refinement that says nothing was done gives no step."""
+    migrated = _component(
+        {"name": "X", "source": {"supplier": "Merck", "refinement": refinement}}
+    )
+    assert migrated == {"name": "X", "source": {"supplier": "Merck"}}
+
+
+def test_transform_lab_quality_is_idempotent():
+    """Migrating a migrated lab-made component again changes nothing."""
+    before = _system(
+        {
+            "name": "H2O",
+            "source": {"quality": "ultrapure water", "refinement": "Milli-Q"},
+        }
+    )
+    after = _refinement_to_preparation_procedure(before)
+    assert _refinement_to_preparation_procedure(after) == after
 
 
 def test_transform_is_idempotent():
@@ -205,8 +349,9 @@ def test_fixture_fails_current_schema_but_validates_after_migration(monkeypatch)
     migrated = MetadataMigrator(data, "0.12.0").migrated()
 
     water, salt = migrated["system"]["electrolyte"]["components"]
-    assert water["source"] == {"purity": {"grade": "ultrapure water"}}
+    assert "source" not in water
     assert water["preparationProcedure"] == {"steps": ["Sartorius Arium 611UV"]}
+    assert water["purity"] == {"grade": "ultrapure water"}
     assert salt["source"] == {
         "supplier": "Merck",
         "purity": {"grade": "Suprapur"},

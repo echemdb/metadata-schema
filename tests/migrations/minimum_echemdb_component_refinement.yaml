@@ -1,7 +1,8 @@
 # Fixture: minimum_echemdb metadata in the 0.11.x layout, i.e. with `refinement` in the source and
 # in the purity of components and electrodes, and with `quality` in the source of a component.
 # It fails validation against the current schema and must validate after the migration moves
-# the refinements to `preparationProcedure.steps` and the quality to `source.purity.grade`.
+# the refinements to `preparationProcedure.steps` and the quality of the water made in the lab
+# (no manufacturer or supplier) to its `purity.grade`.
 echemdbSchemaVersion: 0.11.0
 curation:
   process:
@@ -20,7 +21,7 @@ system:
           unit: volume percent
         source:
           refinement: Sartorius Arium 611UV # old field, moved to preparationProcedure.steps
-          quality: ultrapure water # old field, moved to source.purity.grade
+          quality: ultrapure water # old field, moved to purity.grade (no supplier: made in the lab)
       - name: NaCl
         type: salt
         concentration:

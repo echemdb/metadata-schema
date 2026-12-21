@@ -509,11 +509,17 @@ def _materials(system: dict) -> list:
     return [material for material in materials if isinstance(material, dict)]
 
 
+_AS_RECEIVED = {"as-received", "as received", "used as received"}
+
+
 def _pop_refinement(owner) -> list:
     r"""Remove ``refinement`` from ``owner`` and return it as a list of steps.
 
     Helper of :func:`_refinement_to_preparation_procedure`; changes ``owner``
-    in place. An empty refinement gives no step.
+    in place. An empty refinement gives no step, and neither does a refinement
+    that only says the material was used as received (``as-received``, ``as
+    received`` or ``used as received``, in any case, with or without a final
+    period), since nothing was done to it.
 
     EXAMPLES::
 
@@ -521,6 +527,9 @@ def _pop_refinement(owner) -> list:
         >>> purity = {"refinement": " Dried. ", "grade": "p.a."}
         >>> _pop_refinement(purity), purity
         (['Dried.'], {'grade': 'p.a.'})
+        >>> source = {"refinement": "Used as received.", "supplier": "Merck"}
+        >>> _pop_refinement(source), source
+        ([], {'supplier': 'Merck'})
         >>> _pop_refinement(None)
         []
 
@@ -530,16 +539,81 @@ def _pop_refinement(owner) -> list:
     refinement = owner.pop("refinement")
     if refinement is None or not str(refinement).strip():
         return []
-    return [str(refinement).strip()]
+    refinement = str(refinement).strip()
+    if refinement.rstrip(".").strip().lower() in _AS_RECEIVED:
+        return []
+    return [refinement]
+
+
+def _pop_quality(source: dict):
+    r"""Remove ``quality`` from ``source`` and return it stripped, or ``None``.
+
+    Helper of :func:`_refinement_to_preparation_procedure`; changes ``source``
+    in place. An empty quality gives ``None``.
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _pop_quality
+        >>> source = {"quality": " p.a. ", "lot": "1"}
+        >>> _pop_quality(source), source
+        ('p.a.', {'lot': '1'})
+        >>> _pop_quality({"quality": " "}) is None
+        True
+
+    """
+    quality = source.pop("quality", None)
+    if quality is None or not str(quality).strip():
+        return None
+    return str(quality).strip()
+
+
+def _add_grade(owner: dict, grade: str, position: int) -> None:
+    r"""Add ``grade`` to ``owner["purity"]``.
+
+    Helper of :func:`_quality_to_grade` and
+    :func:`_refinement_to_preparation_procedure`; changes ``owner`` in place.
+    A new ``purity`` is inserted at ``position`` among the keys of ``owner``.
+    In an existing ``purity`` without grade, the grade becomes the first key.
+    If ``purity.grade`` already holds another value, ``Quality: <grade>`` is
+    appended to ``owner["comment"]`` instead.
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _add_grade
+        >>> owner = {"name": "H2O", "source": {}}
+        >>> _add_grade(owner, "ultrapure", 1); owner
+        {'name': 'H2O', 'purity': {'grade': 'ultrapure'}, 'source': {}}
+        >>> owner = {"purity": {"value": 99}}
+        >>> _add_grade(owner, "p.a.", 0); owner
+        {'purity': {'grade': 'p.a.', 'value': 99}}
+        >>> owner = {"purity": {"grade": "Suprapur"}}
+        >>> _add_grade(owner, "p.a.", 0); owner
+        {'purity': {'grade': 'Suprapur'}, 'comment': 'Quality: p.a.'}
+
+    """
+    purity = owner.get("purity")
+    if purity is None:
+        items = list(owner.items())
+        items.insert(position, ("purity", {"grade": grade}))
+        owner.clear()
+        owner.update(items)
+    elif isinstance(purity, dict) and not purity.get("grade"):
+        purity.pop("grade", None)
+        owner["purity"] = {"grade": grade, **purity}
+    elif not isinstance(purity, dict) or purity["grade"] != grade:
+        note = f"Quality: {grade}"
+        comment = owner.get("comment")
+        owner["comment"] = f"{comment} {note}" if comment else note
 
 
 def _quality_to_grade(source: dict) -> None:
     r"""Move ``quality`` of a component's ``source`` to ``source.purity.grade``.
 
     Helper of :func:`_refinement_to_preparation_procedure`; changes ``source``
-    in place. A new ``purity`` takes the position of ``quality``. If
-    ``source.purity.grade`` already holds another value, the quality is
-    appended to ``source.comment`` instead.
+    in place. Only used for a source with ``manufacturer`` or ``supplier``,
+    i.e., for the grade as supplied. A new ``purity`` takes the position of
+    ``quality``. If ``source.purity.grade`` already holds another value, the
+    quality is appended to ``source.comment`` instead.
 
     EXAMPLES::
 
@@ -547,37 +621,34 @@ def _quality_to_grade(source: dict) -> None:
         >>> source = {"supplier": "Merck", "quality": "p.a."}
         >>> _quality_to_grade(source); source
         {'supplier': 'Merck', 'purity': {'grade': 'p.a.'}}
-        >>> source = {"quality": "p.a.", "purity": {"grade": "Suprapur"}}
+        >>> source = {"supplier": "Merck", "quality": "p.a.",
+        ...     "purity": {"grade": "Suprapur"}}
         >>> _quality_to_grade(source); source
-        {'purity': {'grade': 'Suprapur'}, 'comment': 'Quality: p.a.'}
+        {'supplier': 'Merck', 'purity': {'grade': 'Suprapur'}, 'comment': 'Quality: p.a.'}
 
     """
     if "quality" not in source:
         return
-    quality = source["quality"]
-    if quality is None or not str(quality).strip():
-        del source["quality"]
-        return
-    quality = str(quality).strip()
+    position = list(source).index("quality")
+    quality = _pop_quality(source)
+    if quality is not None:
+        _add_grade(source, quality, position)
 
-    purity = source.get("purity")
-    if purity is None:
-        # Rebuild the mapping to keep the position of the replaced key.
-        items = [
-            ("purity", {"grade": quality}) if key == "quality" else (key, value)
-            for key, value in source.items()
-        ]
-        source.clear()
-        source.update(items)
-        return
 
-    del source["quality"]
-    if isinstance(purity, dict) and not purity.get("grade"):
-        purity["grade"] = quality
-    elif not isinstance(purity, dict) or purity["grade"] != quality:
-        note = f"Quality: {quality}"
-        comment = source.get("comment")
-        source["comment"] = f"{comment} {note}" if comment else note
+def _is_supplied(source: dict) -> bool:
+    r"""Return whether ``source`` names a ``manufacturer`` or a ``supplier``.
+
+    Without either, the material was made or purified in the lab, so a
+    quality given in its source describes the material as it was used.
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _is_supplied
+        >>> _is_supplied({"supplier": "Merck"}), _is_supplied({"quality": "ultrapure"})
+        (True, False)
+
+    """
+    return bool(source.get("manufacturer") or source.get("supplier"))
 
 
 def _refinement_to_preparation_procedure(data: dict) -> dict:
@@ -588,12 +659,20 @@ def _refinement_to_preparation_procedure(data: dict) -> dict:
     the text in ``source.refinement``, ``source.purity.refinement`` and
     ``purity.refinement`` becomes one step each, appended in this order to
     ``preparationProcedure.steps`` of the material. A step that is already
-    listed is not repeated. A new ``preparationProcedure`` is placed after
-    ``source``, or before ``purity`` if there is no ``source``. A ``purity``
+    listed is not repeated. A refinement that only says the material was used
+    as received gives no step. A new ``preparationProcedure`` is placed after
+    ``source``, or where ``source`` was if it is removed, or before ``purity``
+    if there is no ``source``. A ``purity``
     or ``source`` left empty is removed.
 
-    ``source.quality`` of a component moves to ``source.purity.grade``. If a
-    different grade is already given, it is appended to ``source.comment``
+    ``source.quality`` of a component with ``manufacturer`` or ``supplier`` is
+    the grade as supplied and moves to ``source.purity.grade``. Without either,
+    the material was made or purified in the lab, and the quality moves to the
+    ``purity.grade`` of the material, i.e., its purity after the
+    ``preparationProcedure``. A new ``purity`` of the material is placed after
+    ``preparationProcedure``, else after ``source``, else where ``source``
+    was. If a different grade is already given, the quality is appended to the
+    ``comment`` next to that ``purity`` (of the source or of the material)
     instead.
 
     Pure ``dict -> dict``: the input is not mutated. Idempotent: materials
@@ -604,11 +683,14 @@ def _refinement_to_preparation_procedure(data: dict) -> dict:
         >>> from mdstools.schema.migrations import (
         ...     _refinement_to_preparation_procedure as migrate)
         >>> before = {"system": {"electrolyte": {"components": [{"name": "H2O",
-        ...     "source": {"refinement": "Milli-Q", "quality": "ultrapure"}}]}}}
+        ...     "source": {"refinement": "Milli-Q", "quality": "ultrapure"}},
+        ...     {"name": "NaCl", "source": {"supplier": "Merck", "quality": "p.a.",
+        ...     "refinement": "as received"}}]}}}
         >>> after = migrate(before)
-        >>> after["system"]["electrolyte"]["components"][0]  # doctest: +NORMALIZE_WHITESPACE
-        {'name': 'H2O', 'source': {'purity': {'grade': 'ultrapure'}},
-         'preparationProcedure': {'steps': ['Milli-Q']}}
+        >>> after["system"]["electrolyte"]["components"]  # doctest: +NORMALIZE_WHITESPACE
+        [{'name': 'H2O', 'preparationProcedure': {'steps': ['Milli-Q']},
+          'purity': {'grade': 'ultrapure'}},
+         {'name': 'NaCl', 'source': {'supplier': 'Merck', 'purity': {'grade': 'p.a.'}}}]
         >>> migrate(after) == after      # idempotent
         True
 
@@ -621,10 +703,15 @@ def _refinement_to_preparation_procedure(data: dict) -> dict:
 
     for material in _materials(system):
         source = material.get("source")
+        source_position = list(material).index("source") if source else None
         steps = _pop_refinement(source)
+        quality = None
         if isinstance(source, dict):
             steps += _pop_refinement(source.get("purity"))
-            _quality_to_grade(source)
+            if _is_supplied(source):
+                _quality_to_grade(source)
+            else:
+                quality = _pop_quality(source)
             if source.get("purity") == {}:
                 del source["purity"]
         steps += _pop_refinement(material.get("purity"))
@@ -633,31 +720,78 @@ def _refinement_to_preparation_procedure(data: dict) -> dict:
             if material.get(key) == {}:
                 del material[key]
 
-        if not steps:
-            continue
+        if steps:
+            _add_steps(material, steps, source_position)
 
-        procedure = material.get("preparationProcedure")
-        if isinstance(procedure, dict):
-            existing = procedure.get("steps") or []
-            if isinstance(existing, str):
-                existing = [existing]
-            procedure["steps"] = existing + [
-                step for step in steps if step not in existing
-            ]
-            continue
-
-        keys = list(material)
-        if "source" in keys:
-            position = keys.index("source") + 1
-        elif "purity" in keys:
-            position = keys.index("purity")
-        else:
-            position = len(keys)
-        items = list(material.items())
-        items.insert(position, ("preparationProcedure", {"steps": steps}))
-        material.clear()
-        material.update(items)
+        if quality is not None:
+            _add_material_grade(material, quality, source_position)
     return result
+
+
+def _add_material_grade(material: dict, grade: str, source_position: int) -> None:
+    r"""Add ``grade`` to the ``purity`` of ``material`` with :func:`_add_grade`.
+
+    Helper of :func:`_refinement_to_preparation_procedure`; changes
+    ``material`` in place. A new ``purity`` is placed after
+    ``preparationProcedure``, else after ``source``, else at
+    ``source_position`` (where a removed ``source`` was).
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _add_material_grade
+        >>> material = {"name": "H2O", "preparationProcedure": {}, "type": "solvent"}
+        >>> _add_material_grade(material, "ultrapure", 1); list(material)
+        ['name', 'preparationProcedure', 'purity', 'type']
+
+    """
+    keys = list(material)
+    if "preparationProcedure" in keys:
+        position = keys.index("preparationProcedure") + 1
+    elif "source" in keys:
+        position = keys.index("source") + 1
+    else:
+        position = source_position
+    _add_grade(material, grade, position)
+
+
+def _add_steps(material: dict, steps: list, source_position=None) -> None:
+    r"""Append ``steps`` to the ``preparationProcedure`` of ``material``.
+
+    Helper of :func:`_refinement_to_preparation_procedure`; changes
+    ``material`` in place. A step that is already listed is not repeated. A
+    new ``preparationProcedure`` is placed after ``source``, else at
+    ``source_position`` (where a removed ``source`` was), else before
+    ``purity``, else at the end.
+
+    EXAMPLES::
+
+        >>> from mdstools.schema.migrations import _add_steps
+        >>> material = {"name": "Pt", "purity": {"value": 99}}
+        >>> _add_steps(material, ["Annealed."]); material
+        {'name': 'Pt', 'preparationProcedure': {'steps': ['Annealed.']}, 'purity': {'value': 99}}
+
+    """
+    procedure = material.get("preparationProcedure")
+    if isinstance(procedure, dict):
+        existing = procedure.get("steps") or []
+        if isinstance(existing, str):
+            existing = [existing]
+        procedure["steps"] = existing + [step for step in steps if step not in existing]
+        return
+
+    keys = list(material)
+    if "source" in keys:
+        position = keys.index("source") + 1
+    elif source_position is not None:
+        position = source_position
+    elif "purity" in keys:
+        position = keys.index("purity")
+    else:
+        position = len(keys)
+    items = list(material.items())
+    items.insert(position, ("preparationProcedure", {"steps": steps}))
+    material.clear()
+    material.update(items)
 
 
 #: Registered migrations, in ascending ``to_version`` order.
@@ -707,8 +841,9 @@ MIGRATIONS: list[Migration] = [
         description=(
             "Move refinement of components and electrodes (source.refinement, "
             "source.purity.refinement, purity.refinement) to "
-            "preparationProcedure.steps, and quality of a component's source "
-            "to source.purity.grade"
+            "preparationProcedure.steps (dropping 'as received'), and quality of "
+            "a component's source to source.purity.grade, or to purity.grade "
+            "if the source has no manufacturer or supplier"
         ),
         apply=_refinement_to_preparation_procedure,
     ),
